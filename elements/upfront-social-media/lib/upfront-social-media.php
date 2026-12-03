@@ -14,21 +14,23 @@ class Upfront_SocialMediaView extends Upfront_Object {
 
 	public static function services() {
 		return array(
-			'facebook' => array('id' => 'facebook', 'name' => 'Facebook', 'modes' => array('share', 'profile')),
-			'twitter' => array('id' => 'twitter', 'name' => 'X', 'modes' => array('share', 'profile')),
-			'instagram' => array('id' => 'instagram', 'name' => 'Instagram', 'modes' => array('profile')),
+			'mastodon' => array('id' => 'mastodon', 'name' => 'Mastodon', 'modes' => array('share', 'profile')),
+			'peertube' => array('id' => 'peertube', 'name' => 'PeerTube', 'modes' => array('profile')),
+			'pixelfed' => array('id' => 'pixelfed', 'name' => 'Pixelfed', 'modes' => array('profile')),
+			'bluesky' => array('id' => 'bluesky', 'name' => 'Bluesky', 'modes' => array('share', 'profile')),
+			'email' => array('id' => 'email', 'name' => 'E-Mail', 'modes' => array('share', 'profile')),
+			'telegram' => array('id' => 'telegram', 'name' => 'Telegram', 'modes' => array('share', 'profile')),
+			'github' => array('id' => 'github', 'name' => 'GitHub', 'modes' => array('profile')),
+			'whatsapp' => array('id' => 'whatsapp', 'name' => 'WhatsApp', 'modes' => array('share', 'profile')),
+			'reddit' => array('id' => 'reddit', 'name' => 'Reddit', 'modes' => array('share', 'profile')),
 			'linkedin' => array('id' => 'linkedin', 'name' => 'LinkedIn', 'modes' => array('share', 'profile')),
 			'youtube' => array('id' => 'youtube', 'name' => 'YouTube', 'modes' => array('profile')),
+			'instagram' => array('id' => 'instagram', 'name' => 'Instagram', 'modes' => array('profile')),
+			'facebook' => array('id' => 'facebook', 'name' => 'Facebook', 'modes' => array('share', 'profile')),
+			'twitter' => array('id' => 'twitter', 'name' => 'X', 'modes' => array('share', 'profile')),
 			'pinterest' => array('id' => 'pinterest', 'name' => 'Pinterest', 'modes' => array('profile')),
 			'tiktok' => array('id' => 'tiktok', 'name' => 'TikTok', 'modes' => array('profile')),
 			'threads' => array('id' => 'threads', 'name' => 'Threads', 'modes' => array('profile')),
-			'bluesky' => array('id' => 'bluesky', 'name' => 'Bluesky', 'modes' => array('share', 'profile')),
-			'mastodon' => array('id' => 'mastodon', 'name' => 'Mastodon', 'modes' => array('profile')),
-			'reddit' => array('id' => 'reddit', 'name' => 'Reddit', 'modes' => array('share', 'profile')),
-			'whatsapp' => array('id' => 'whatsapp', 'name' => 'WhatsApp', 'modes' => array('share', 'profile')),
-			'telegram' => array('id' => 'telegram', 'name' => 'Telegram', 'modes' => array('share', 'profile')),
-			'github' => array('id' => 'github', 'name' => 'GitHub', 'modes' => array('profile')),
-			'email' => array('id' => 'email', 'name' => 'E-Mail', 'modes' => array('share', 'profile')),
 		);
 	}
 
@@ -43,10 +45,36 @@ class Upfront_SocialMediaView extends Upfront_Object {
 		return isset($service[$key]) ? $service[$key] : $default;
 	}
 
-	private static function share_url($id, $url, $title) {
+	private static function mastodon_instance_url($instance) {
+		$instance = is_string($instance) ? trim($instance) : '';
+		$parts = $instance ? wp_parse_url($instance) : false;
+		if (
+			!is_array($parts) ||
+			empty($parts['scheme']) ||
+			'https' !== strtolower($parts['scheme']) ||
+			empty($parts['host']) ||
+			isset($parts['user']) ||
+			isset($parts['pass']) ||
+			isset($parts['query']) ||
+			isset($parts['fragment']) ||
+			(isset($parts['port']) && ((int) $parts['port'] < 1 || (int) $parts['port'] > 65535))
+		) {
+			return '';
+		}
+		$path = isset($parts['path']) ? trim($parts['path'], '/') : '';
+		$path = $path ? '/' . $path : '';
+		$port = isset($parts['port']) ? ':' . (int) $parts['port'] : '';
+		return 'https://' . $parts['host'] . $port . $path;
+	}
+
+	private static function share_url($id, $url, $title, $instance = '') {
 		$encoded_url = rawurlencode($url);
 		$encoded_title = rawurlencode($title);
 		$encoded_text = rawurlencode(trim($title . ' ' . $url));
+		if ('mastodon' === $id) {
+			$instance_url = self::mastodon_instance_url($instance);
+			return $instance_url ? $instance_url . '/share?text=' . $encoded_text : '';
+		}
 		$urls = array(
 			'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . $encoded_url,
 			'twitter' => 'https://twitter.com/intent/tweet?text=' . $encoded_title . '&url=' . $encoded_url,
@@ -71,10 +99,18 @@ class Upfront_SocialMediaView extends Upfront_Object {
 			if (!self::service_value($service, 'active', false)) continue;
 			$id = self::canonical_id(self::service_value($service, 'id'));
 			if (!isset($registry[$id]) || !in_array($mode, $registry[$id]['modes'], true)) continue;
-			$href = 'share' === $mode ? self::share_url($id, $url, $title) : self::service_value($service, 'url');
-			if (!$href) continue;
-			if ('profile' === $mode && 'email' === $id && false === strpos($href, ':')) $href = 'mailto:' . $href;
 			$icon = '<svg class="usocial-icon" aria-hidden="true" focusable="false"><use href="' . esc_url($icon_url) . '#social-' . esc_attr($id) . '" xlink:href="' . esc_url($icon_url) . '#social-' . esc_attr($id) . '"></use></svg>';
+			$href = 'share' === $mode
+				? self::share_url($id, $url, $title, self::service_value($service, 'instance'))
+				: self::service_value($service, 'url');
+			if (!$href) {
+				if ('share' === $mode && 'mastodon' === $id) {
+					$message = self::_get_l10n('mastodon_instance_missing');
+					$output .= '<span class="upfront-social-icon usocial-missing-url usocial-mastodon" title="' . esc_attr($message) . '" aria-label="' . esc_attr($message) . '">' . $icon . '<span class="alert-url">!</span></span>';
+				}
+				continue;
+			}
+			if ('profile' === $mode && 'email' === $id && false === strpos($href, ':')) $href = 'mailto:' . $href;
 			$output .= '<a class="upfront-social-icon usocial-' . esc_attr($id) . '" href="' . esc_url($href) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr($registry[$id]['name']) . '">' . $icon . '</a>';
 		}
 		return $output;
@@ -88,8 +124,9 @@ class Upfront_SocialMediaView extends Upfront_Object {
 		$output = array();
 		foreach (self::services() as $service) {
 			if (!in_array($mode, $service['modes'], true)) continue;
-			$service['active'] = 'share' === $mode && in_array($service['id'], array('facebook', 'twitter', 'linkedin'), true);
+			$service['active'] = false;
 			$service['url'] = '';
+			$service['instance'] = '';
 			$service['meta'] = array();
 			$output[] = $service;
 		}
@@ -104,6 +141,7 @@ class Upfront_SocialMediaView extends Upfront_Object {
 					'id' => self::service_value($service, 'id'),
 					'name' => self::service_value($service, 'name'),
 					'url' => self::service_value($service, 'url'),
+					'instance' => self::service_value($service, 'instance'),
 					'active' => (bool) self::service_value($service, 'active', false),
 				);
 			}, $globals['services']);
@@ -119,7 +157,7 @@ class Upfront_SocialMediaView extends Upfront_Object {
 
 	public static function default_properties() {
 		return array(
-			'social_type' => 'likes',
+			'social_type' => 'buttons',
 			'services' => self::default_service_list('share'),
 			'button_services' => self::default_service_list('profile'),
 			'button_size' => 'medium',
@@ -147,6 +185,10 @@ class Upfront_SocialMediaView extends Upfront_Object {
 			'profiles' => __('Profil-Links', 'upfront'),
 			'services' => __('Dienste', 'upfront'),
 			'appearance' => __('Darstellung', 'upfront'),
+			'preset_colors' => __('Social-Links', 'upfront'),
+			'preset_icon_background' => __('Hintergrundfarbe der Links', 'upfront'),
+			'preset_icon_text' => __('Symbol- und Textfarbe', 'upfront'),
+			'preset_border' => __('Rahmen der Links', 'upfront'),
 			'size' => __('Größe', 'upfront'),
 			'shape' => __('Form', 'upfront'),
 			'small' => __('Klein', 'upfront'),
@@ -157,11 +199,18 @@ class Upfront_SocialMediaView extends Upfront_Object {
 			'circle' => __('Rund', 'upfront'),
 			'select_some' => __('Bitte wähle mindestens einen Dienst.', 'upfront'),
 			'url_missing' => __('Bitte hinterlege eine Profil-URL.', 'upfront'),
+			'mastodon_instance' => __('Mastodon-Instanz für Teilen', 'upfront'),
+			'mastodon_instance_help' => __('Gib deine Mastodon-Instanz an, zum Beispiel https://mastodon.social.', 'upfront'),
+			'mastodon_instance_missing' => __('Bitte gib eine gültige HTTPS-Mastodon-Instanz an.', 'upfront'),
 			'css' => array(
 				'container_label' => __('Social-Container', 'upfront'),
 				'container_info' => __('Enthält alle Social-Media-Links', 'upfront'),
 				'box_label' => __('Social-Link', 'upfront'),
 				'box_info' => __('Ein einzelner Social-Media-Link', 'upfront'),
+				'icon_label' => __('Social-Symbol', 'upfront'),
+				'icon_info' => __('Das Symbol innerhalb eines Social-Links.', 'upfront'),
+				'empty_label' => __('Leerer Social-Bereich', 'upfront'),
+				'empty_info' => __('Der Hinweis, wenn keine Dienste ausgewählt sind.', 'upfront'),
 			),
 		);
 		return $key ? (isset($l10n[$key]) ? $l10n[$key] : $key) : $l10n;

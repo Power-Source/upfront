@@ -1,8 +1,8 @@
 <?php
 /*
-Plugin Name: YouTube module
+Plugin Name: Video module
 Plugin URI: https://psource.eimen.net/wiki/upfront-dokumentation/
-Description: Complex Upfront module for adding and editing YouTube videos and lists
+Description: Upfront module for local videos with optional YouTube embeds
 Version: 0.1
 Text Domain: uyoutube
 Author: PSOURCE
@@ -30,6 +30,8 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 function uyoutube_initialize () {
 	// Include the backend support stuff
 	require_once (dirname(__FILE__) . '/lib/uyoutube.php');
+	require_once (dirname(__FILE__) . '/lib/class_upfront_uyoutube_presets_server.php');
+	Upfront_Uyoutube_Presets_Server::serve();
 	
 	add_filter('upfront_l10n', array('Upfront_UyoutubeView', 'add_l10n_strings'));
 

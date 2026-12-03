@@ -4,6 +4,8 @@ function upfront_social_media_initialize(){
 
 	// Include the backend support stuff
 	require_once(dirname(__FILE__) . '/lib/upfront-social-media.php');
+	require_once(dirname(__FILE__) . '/lib/class_upfront_social_media_presets_server.php');
+	Upfront_SocialMedia_Presets_Server::serve();
 
 	// Expose our JavaScript definitions to the Upfront API
 	upfront_add_layout_editor_entity('upfront-social_media', upfront_relative_element_url('js/upfront-social-media', __FILE__));

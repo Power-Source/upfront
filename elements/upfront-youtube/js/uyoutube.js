@@ -2,17 +2,74 @@
 define([
 	'scripts/upfront/element-settings/settings',
 	'scripts/upfront/element-settings/root-settings-panel',
+	'scripts/upfront/preset-settings/util',
+	'scripts/upfront/video-selector',
 	'text!elements/upfront-youtube/tpl/youtube.html',
-	'text!elements/upfront-youtube/tpl/clonevideo.html'
-], function(ElementSettings, RootSettingsPanel, youtubeTpl, cloneTpl) {
+	'text!elements/upfront-youtube/tpl/clonevideo.html',
+	'text!elements/upfront-youtube/tpl/preset-style.html'
+], function(ElementSettings, RootSettingsPanel, PresetUtil, VideoSelector, youtubeTpl, cloneTpl, presetTpl) {
 
 var l10n = Upfront.Settings.l10n.youtube_element;
+
+function parseExternalVideoUrl(provider, value) {
+	var url, id, secret = '';
+	try {
+		url = new URL($.trim(value || ''));
+	} catch (error) {
+		return null;
+	}
+	if (url.protocol !== 'https:' || url.port || url.username || url.password) return null;
+
+	if (provider === 'youtube') {
+		if (url.hostname === 'youtu.be' || url.hostname === 'www.youtu.be') {
+			id = url.pathname.match(/^\/([A-Za-z0-9_-]{11})\/?$/);
+			id = id && id[1];
+		} else if (_.contains(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com'], url.hostname)) {
+			if (url.pathname === '/watch') id = url.searchParams.get('v');
+			else {
+				var pathMatch = url.pathname.match(/^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})\/?$/);
+				id = pathMatch && pathMatch[1];
+			}
+		}
+		if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) return null;
+		return {
+			id: id,
+			embedUrl: 'https://www.youtube-nocookie.com/embed/' + id,
+			watchUrl: 'https://www.youtube.com/watch?v=' + id
+		};
+	}
+
+	if (provider !== 'vimeo') return null;
+	if (url.hostname === 'player.vimeo.com') {
+		var playerMatch = url.pathname.match(/^\/video\/([0-9]+)\/?$/);
+		id = playerMatch && playerMatch[1];
+	} else if (url.hostname === 'vimeo.com' || url.hostname === 'www.vimeo.com') {
+		var vimeoMatch = url.pathname.match(/^\/(?:video\/)?([0-9]+)(?:\/([A-Za-z0-9]+))?\/?$/);
+		id = vimeoMatch && vimeoMatch[1];
+		secret = vimeoMatch && vimeoMatch[2] || '';
+	} else {
+		return null;
+	}
+	if (!/^[0-9]+$/.test(id || '')) return null;
+	secret = secret || url.searchParams.get('h') || '';
+	if (secret && !/^[A-Za-z0-9]+$/.test(secret)) return null;
+	return {
+		id: id,
+		embedUrl: 'https://player.vimeo.com/video/' + id + '?dnt=1' + (secret ? '&h=' + encodeURIComponent(secret) : ''),
+		watchUrl: 'https://vimeo.com/' + id + (secret ? '/' + encodeURIComponent(secret) : '')
+	};
+}
 
 var UyoutubeModel = Upfront.Models.ObjectModel.extend({
 	init: function () {
 		var properties = _.clone(Upfront.data.uyoutube.defaults);
 		properties.element_id = Upfront.Util.get_unique_id("youtube-object");
 		this.init_properties(properties);
+		var source = this.get_property_value_by_name('video_source');
+		if (!source) {
+			var videos = this.get_property_value_by_name('multiple_videos');
+			this.set_property('video_source', videos && videos.length ? 'youtube' : 'local', true);
+		}
 	}
 });
 
@@ -22,9 +79,14 @@ var UyoutubeView = Upfront.Views.ObjectView.extend({
 	elementSize: {width: 0, height: 0},
 
 	initialize: function(){
-		var me = this;
+		var me = this,
+			videos;
 		if(! (this.model instanceof UyoutubeModel)){
 			this.model = new UyoutubeModel({properties: this.model.get('properties')});
+		}
+		if (!this.model.get_property_value_by_name('video_source')) {
+			videos = this.model.get_property_value_by_name('multiple_videos');
+			this.model.set_property('video_source', videos && videos.length ? 'youtube' : 'local', true);
 		}
 
 		var parent = this.parent_module_view;
@@ -64,16 +126,46 @@ var UyoutubeView = Upfront.Views.ObjectView.extend({
 		this.trimListTitle();
 
 		var multiple_videos = this.model.get_property_value_by_name('multiple_videos');
-		var video_id = multiple_videos.length > 0 ? multiple_videos[0]['id'] : '';
+		if (!$.isArray(multiple_videos)) multiple_videos = [];
+		props.multiple_videos = multiple_videos;
+		var source = props.video_source || (multiple_videos && multiple_videos.length ? 'youtube' : 'local');
+		var local_video = props.local_video || {};
+		var local_video_aspect = parseFloat(local_video.aspect);
+		var external_video = null;
+		if (source === 'youtube') {
+			var youtube_url = props.multiple_source_1 || (multiple_videos[0] && multiple_videos[0].video_url) || '';
+			if (!youtube_url && multiple_videos[0] && multiple_videos[0].id) youtube_url = 'https://youtu.be/' + multiple_videos[0].id;
+			external_video = parseExternalVideoUrl('youtube', youtube_url);
+		} else if (source === 'vimeo') {
+			external_video = parseExternalVideoUrl('vimeo', props.vimeo_url);
+		}
+		props.video_source = source;
+		props.local_video_embed = local_video.embed || '';
+		props.local_video_cover = local_video.cover || '';
+		props.local_video_title = local_video.title || '';
+		props.local_video_aspect = isFinite(local_video_aspect) && local_video_aspect > 0 ? local_video_aspect : 1.7778;
+		props.editor_mode = Upfront.Application.user_can_modify_layout();
+		props.close_overlay = l10n.close_overlay;
+		props.playback_mode = props.playback_mode === 'overlay' ? 'overlay' : 'inline';
+		props.external_video_valid = !!external_video;
+		props.external_video_id = external_video ? external_video.id : '';
+		props.external_video_provider = source;
+		props.external_embed_url = external_video ? external_video.embedUrl : '';
+		props.external_watch_url = external_video ? external_video.watchUrl : '';
+		props.external_video_title = source === 'youtube' && multiple_videos[0] && multiple_videos[0].title
+			? multiple_videos[0].title
+			: source === 'vimeo' ? l10n.vimeo_video_title : l10n.youtube_video_title;
+		props.video_provider_label = source === 'vimeo' ? 'Vimeo' : 'YouTube';
+		var video_id = external_video && source === 'youtube' ? external_video.id : '';
 		var loop = (this.model.get_property_value_by_name('loop') && this.model.get_property_value_by_name('loop').length > 0) ? true : false;
-		var autoplay = (this.model.get_property_value_by_name('autoplay') && this.model.get_property_value_by_name('autoplay').length > 0) ? true : false;
-		// Enable or Disable Looping/Autoplay.
 		props.loop_string = loop ? '&loop=1&playlist=' + video_id : '';
-		// Autoplay should never happen in editor! This is called only in editor
-		// props.autoplay_string = autoplay ? '&autoplay=1' : '';
 		props.autoplay_string = '';
-		props.embed_url = video_id ? 'https://www.youtube-nocookie.com/embed/' + video_id + '?modestbranding=1' + props.loop_string : '';
-		props.privacy_blocked = false;
+		props.embed_url = external_video
+			? external_video.embedUrl + (source === 'youtube' ? '?modestbranding=1' + props.loop_string : '')
+			: '';
+		if (external_video && source === 'vimeo' && props.autoplay) props.embed_url += '&autoplay=1';
+		props.external_embed_url = props.embed_url;
+		props.privacy_blocked = !!(external_video && props.privacy_consent);
 		props.privacy_placeholder = '';
 		props.play_video_label = l10n.play_video;
 		props.privacy_title = l10n.privacy_title;
@@ -81,18 +173,19 @@ var UyoutubeView = Upfront.Views.ObjectView.extend({
 		props.privacy_button = l10n.privacy_button;
 		props.privacy_external_link = l10n.privacy_external_link;
 		props.noscript_message = l10n.noscript_message;
+		props.local_video_empty = l10n.local_video_empty;
+		props.external_video_empty = l10n.external_video_empty;
+		props.upload_video_label = l10n.upload_video;
 		props.escape_attr = _.escape;
 		props.escape_html = _.escape;
 
 		rendered = this.youtubeTpl(props);
 
-		if(this.property('youtube_status') === 'starting' && !props.multiple_videos && Upfront.Application.user_can_modify_layout()){
-		rendered += '<div class="upfront-youtube-starting-select upfront-initial-overlay-wrapper">' +
-			'<div class="upfront-youtube-starting-wrapper upfront-initial-overlay-wrapper" style="height: 110px;">' +
-			'<div class="upfront-youtube-starting-text">'+ l10n.enter_url +'</div>'+
-			'<div class="upfront-youtube-box-wrapper"><input type="text" class="upfront-youtube-url" placeholder="'+ l10n.url_placeholder +'" /></div>' +
-			'<div class="upfront-youtube-button-wrapper"><button type="button" class="upfront-youtube-button">'+ l10n.submit_button +'</button></div>'+
-			'</div></div>';
+		if (source !== 'local' && !external_video && Upfront.Application.user_can_modify_layout()) {
+			rendered += '<div class="upfront-video-starting-select upfront-initial-overlay-wrapper">' +
+				'<div class="upfront-video-starting-text">' + l10n.external_video_empty + '</div>' +
+				'<button type="button" class="upfront-video-open-settings">' + l10n.open_video_settings + '</button>' +
+				'</div>';
 		}
 
 		return rendered;
@@ -129,58 +222,21 @@ var UyoutubeView = Upfront.Views.ObjectView.extend({
 		}
 	},
 
-	addVideo: function(videoInput) {
-		me.property('youtube_status', 'ok');
-		//Add first video
-		me.property('multiple_source_1', videoInput);
-
-		Upfront.Events.trigger("entity:settings:activate", me);
-
-		//Call resize function to match player width with object width
-		me.onResizeStop();
-
-		// wait for the video to be added before showing the settings
-		this.listenTo(Upfront.Events, "upfront:youtube:added:done", function(){
-			me.on_settings_click();
-			me.stopListening(Upfront.Events, "upfront:youtube:added:done");
-		});
-		Upfront.Events.trigger("upfront:youtube:added");
-	},
-
 	on_render: function() {
-		me = this;
+		var me = this;
 		this.apply_dimensions();
-
-		this.$el.find('.upfront-youtube-button').on('click', function(e) {
-
-			var videoInput = $(this).parents().find('input.upfront-youtube-url').val();
-
-			//Check if video is valid
-			if(videoInput) {
-				if (videoInput.match(/youtu\.be/)) {
-					videoMatch = videoInput.match(/^(https?:\/\/)?youtu.be\/([0-9a-zA-Z\-_]{11})/);
-					if(videoMatch !== null && videoMatch.length > 0) {
-						me.addVideo(videoInput);
-					} else {
-						Upfront.Views.Editor.notify(l10n.validMessage, 'error');
-					}
-				} else {
-					videoMatch = videoInput.match(/^(https?:\/\/(www\.)?)?youtube\.com\/watch\?v=([0-9a-zA-Z\-_]{11}).*/);
-					if(videoMatch !== null && videoMatch.length > 0) {
-						me.addVideo(videoInput);
-					} else {
-						Upfront.Views.Editor.notify(l10n.validMessage, 'error');
-					}
-				}
-			}
-
+		this.$el.find('.upfront-video-open-settings').on('click', function(event) {
+			event.preventDefault();
+			me.on_settings_click();
 		});
-
-		this.$el.find('.upfront-youtube-url').on('keydown', function(e) {
-			if(e.which == 13) {
-				me.$el.find('.upfront-youtube-button').click();
-				Upfront.Events.trigger("upfront:element:edit:stop");
-			}
+		this.$el.find('.upfront-video-upload-trigger').on('click', function(event) {
+			event.preventDefault();
+			var videoSelector = new VideoSelector();
+			videoSelector.open({multiple: false}).done(function(videoData) {
+				videoSelector.close();
+				me.model.set_property('local_video', videoData);
+				me.model.set_property('video_source', 'local');
+			});
 		});
 
 		Upfront.Events.trigger('entity:object:refresh', this);
@@ -234,8 +290,8 @@ var UyoutubeView = Upfront.Views.ObjectView.extend({
 var YoutubeElement = Upfront.Views.Editor.Sidebar.Element.extend({
 	priority: 90,
 	render: function () {
-		this.$el.addClass('upfront-icon-element upfront-icon-element-youtube');
-		this.$el.html('YouTube');
+		this.$el.addClass('upfront-icon-element upfront-icon-element-video');
+		this.$el.html(l10n.element_name);
 	},
 	add_element: function () {
 		var object = new UyoutubeModel(),
@@ -291,14 +347,78 @@ var BehaviorPanel = RootSettingsPanel.extend({
 		},
 		me = this,
 		SettingsItem =  Upfront.Views.Editor.Settings.Item,
-		Fields = Upfront.Views.Editor.Field
+		Fields = Upfront.Views.Editor.Field,
+		videoSelector = new VideoSelector()
 		;
 
 		this.model.on('doit', render_all, this);
 
 		this.settings = _([
 			new SettingsItem({
-				className: 'optional-field align-center general_settings_item',
+				className: 'video-source-settings general_settings_item',
+				title: l10n.video_source,
+				fields: [
+					new Fields.Select({
+						model: this.model,
+						property: 'video_source',
+						label: l10n.video_source,
+						values: [
+							{ label: l10n.local_library, value: 'local' },
+							{ label: l10n.youtube_source, value: 'youtube' },
+							{ label: l10n.vimeo_source, value: 'vimeo' }
+						]
+					})
+				]
+			}),
+			new SettingsItem({
+				className: 'local-video-settings general_settings_item',
+				title: l10n.local_library,
+				fields: [
+					new Fields.Button({
+						model: this.model,
+						label: l10n.choose_local_video,
+						compact: true,
+						on_click: function() {
+							videoSelector.open({multiple: false}).done(function(videoData) {
+								videoSelector.close();
+								me.model.set_property('local_video', videoData);
+								me.model.set_property('video_source', 'local');
+								me.toggleSourceSettings();
+							});
+						}
+					})
+				]
+			}),
+			new SettingsItem({
+				className: 'vimeo-settings general_settings_item',
+				title: l10n.vimeo_source,
+				fields: [
+					new Fields.Text({
+						model: this.model,
+						property: 'vimeo_url',
+						label: l10n.vimeo_url,
+						placeholder: l10n.vimeo_placeholder,
+						compact: true
+					})
+				]
+			}),
+			new SettingsItem({
+				className: 'video-playback-settings general_settings_item',
+				title: l10n.playback,
+				fields: [
+					new Fields.Radios_Inline({
+						model: this.model,
+						property: 'playback_mode',
+						label: l10n.playback_mode,
+						values: [
+							{ label: l10n.inline_mode, value: 'inline' },
+							{ label: l10n.overlay_mode, value: 'overlay' }
+						]
+					})
+				]
+			}),
+			new SettingsItem({
+				className: 'youtube-settings optional-field align-center general_settings_item',
 				title: l10n.apperance_title,
 				fields: [
 					new Fields.Radios_Inline({
@@ -379,7 +499,7 @@ var BehaviorPanel = RootSettingsPanel.extend({
 			new SettingsItem({
 				model: this.model,
 				title: l10n.playback,
-				className: 'loop-video general_settings_item',
+				className: 'external-playback-settings general_settings_item',
 				fields: [
 					new Fields.Toggle({
 						model: this.model,
@@ -430,7 +550,7 @@ var BehaviorPanel = RootSettingsPanel.extend({
 			new SettingsItem({
 				model: this.model,
 				title: l10n.videos_title,
-				className: 'multiple_video_section general_settings_item',
+				className: 'youtube-settings multiple_video_section general_settings_item',
 				fields: [
 					new Fields.Text({
 						model: this.model,
@@ -443,7 +563,7 @@ var BehaviorPanel = RootSettingsPanel.extend({
 			}),
 			new SettingsItem({
 				model: this.model,
-				className: 'upfront-add-another-wrapper general_settings_item',
+				className: 'youtube-settings upfront-add-another-wrapper general_settings_item',
 				fields: [
 				new Fields.Button({
 					className: 'upfront-small-button',
@@ -467,6 +587,12 @@ var BehaviorPanel = RootSettingsPanel.extend({
 		.on('change', 'input[name=thumbWidth]', function(e) {
 			me.onThumbChangeSize(e);
 		})
+		.on('change', 'select[name=video_source]', function() {
+			me.toggleSourceSettings();
+		})
+		.on('change', 'input[name=vimeo_url]', function(event) {
+			me.validateVimeoUrl(event);
+		})
 		;
 		this.on('concealed', this.setFieldEvents, this);
 	},
@@ -486,12 +612,37 @@ var BehaviorPanel = RootSettingsPanel.extend({
 		this.listMultipleVideos();
 		setTimeout(function(){
 			me.toggleMultipleSettings();
+			me.toggleSourceSettings();
 		}, 50);
 
 		// Inline checkboxes
 		this.$el.find('[name^=multiple_show_title], [name^=show_title], [name^=show_description]').parent().css({
 		'float': 'left',
 		});
+	},
+
+	toggleSourceSettings: function() {
+		var source = this.model.get_property_value_by_name('video_source');
+		this.$el.find('.local-video-settings').toggle(source === 'local');
+		this.$el.find('.youtube-settings').toggle(source === 'youtube');
+		this.$el.find('.vimeo-settings').toggle(source === 'vimeo');
+		this.$el.find('.external-playback-settings').toggle(source !== 'local');
+	},
+
+	validateVimeoUrl: function(event) {
+		var input = $(event.currentTarget),
+			value = $.trim(input.val());
+		if (!value) {
+			this.property('vimeo_url', '', false);
+			return;
+		}
+		if (!parseExternalVideoUrl('vimeo', value)) {
+			Upfront.Views.Editor.notify(l10n.valid_vimeo_url, 'error');
+			this.property('vimeo_url', '', false);
+			input.val('');
+			return;
+		}
+		this.property('vimeo_url', value, false);
 	},
 
 	toggleMultipleSettings: function() {
@@ -592,7 +743,61 @@ var BehaviorPanel = RootSettingsPanel.extend({
 
 var YoutubeSettings = ElementSettings.extend({
 	panels: {
-		'Behavior': BehaviorPanel
+		'Behavior': BehaviorPanel,
+		Appearance: {
+			mainDataCollection: 'youtubePresets',
+			styleElementPrefix: 'youtube-preset',
+			ajaxActionSlug: 'youtube',
+			panelTitle: l10n.appearance,
+			presetDefaults: Upfront.mainData.presetDefaults.youtube,
+			styleTpl: presetTpl,
+			stateModules: {
+				Global: [
+					{
+						moduleType: 'Colors',
+						options: {
+							title: l10n.preset_colors,
+							multiple: false,
+							single: true,
+							abccolors: [
+								{name: 'video-background', label: l10n.preset_background},
+								{name: 'video-text', label: l10n.preset_text}
+							]
+						}
+					},
+					{
+						moduleType: 'Border',
+						options: {
+							state: 'global',
+							title: l10n.preset_border,
+							fields: {
+								use: 'useborder',
+								width: 'borderwidth',
+								type: 'bordertype',
+								color: 'bordercolor'
+							}
+						}
+					},
+					{
+						moduleType: 'Radius',
+						options: {
+							state: 'global',
+							max_value: 100,
+							fields: {
+								use: 'useradius',
+								lock: 'borderradiuslock',
+								radius: 'radius',
+								radius_number: 'radius_number',
+								radius1: 'borderradius1',
+								radius2: 'borderradius2',
+								radius3: 'borderradius3',
+								radius4: 'borderradius4'
+							}
+						}
+					}
+				]
+			}
+		}
 	},
 	events: {
 		'click .upfront-save_settings' : 'saveSettings',
@@ -635,29 +840,21 @@ var YoutubeSettings = ElementSettings.extend({
 		});
 
 		// Get video settings
-		var videoId;
-		var videoMatch;
 		if(!changed_url) return;
-
-		if (changed_url.match(/youtu\.be/)) {
-			videoMatch = changed_url.match(/^(https?:\/\/)?youtu.be\/([0-9a-zA-Z\-_]{11})/);
-			if(videoMatch !== null && videoMatch.length > 0) {
-				videoId = videoMatch[2];
-			} else {
-				Upfront.Views.Editor.notify(l10n.validMessage, 'error');
-			}
-		} else {
-			videoMatch = changed_url.match(/^(https?:\/\/(www\.)?)?youtube\.com\/watch\?v=([0-9a-zA-Z\-_]{11}).*/);
-			if(videoMatch !== null && videoMatch.length > 0) {
-				videoId = videoMatch[3];
-			} else {
-				Upfront.Views.Editor.notify(l10n.validMessage, 'error');
-			}
+		var external_video = parseExternalVideoUrl('youtube', changed_url);
+		if (!external_video) {
+			Upfront.Views.Editor.notify(l10n.valid_youtube_url, 'error');
+			return;
 		}
+		var videoId = external_video.id;
 		var data = {'video_id': changed_url};
 
 		Upfront.Util.post({"action": me.actions.single, "data": data})
 			.done(function (response) {
+				if (!response || !response.data || !response.data.video) {
+					Upfront.Views.Editor.notify(l10n.valid_youtube_url, 'error');
+					return;
+				}
 				me.video_data[changed_index] = {
 					order: changed_index + 1,
 					title: response.data.video.title,
@@ -670,7 +867,7 @@ var YoutubeSettings = ElementSettings.extend({
 				Upfront.Events.trigger("upfront:youtube:added:done");
 			})
 			.fail(function () {
-				Upfront.Util.log("error single video");
+				Upfront.Views.Editor.notify(l10n.valid_youtube_url, 'error');
 			});
 	},
 
@@ -690,12 +887,28 @@ Upfront.Application.LayoutEditor.add_object("Uyoutube", {
 	},
 	cssSelectors: {
 		'.upfront-youtube-container': { label: l10n.css.global_wrapper_label, info: l10n.css.global_wrapper_info },
-		'.uyoutube-thumbnails': { label: l10n.css.thumbnails_wrapper_label, info: l10n.css.thumbnails_wrapper_info},
-		'.uyoutube-thumbnail': { label: l10n.css.thumbnail_label, info: l10n.css.thumbnail_info }
+		'.uyoutube-main-video': { label: l10n.css.main_video_label, info: l10n.css.main_video_info },
+		'.upfront-video-local': { label: l10n.css.local_video_label, info: l10n.css.local_video_info },
+		'.upfront-video-overlay-trigger': { label: l10n.css.overlay_label, info: l10n.css.overlay_info },
+		'.upfront-video-poster': { label: l10n.css.poster_label, info: l10n.css.poster_info },
+		'.upfront-video-overlay-play': { label: l10n.css.play_button_label, info: l10n.css.play_button_info },
+		'.uyoutube-consent-placeholder': { label: l10n.css.consent_label, info: l10n.css.consent_info },
+		'.uyoutube-consent-content': { label: l10n.css.consent_content_label, info: l10n.css.consent_content_info },
+		'.uyoutube-consent-button': { label: l10n.css.consent_button_label, info: l10n.css.consent_button_info },
+		'.upfront-external-video-placeholder': { label: l10n.css.external_placeholder_label, info: l10n.css.external_placeholder_info },
+		'.upfront-external-video-play': { label: l10n.css.external_play_label, info: l10n.css.external_play_info },
+		'.uyoutube-thumbnails': { label: l10n.css.thumbnails_wrapper_label, info: l10n.css.thumbnails_wrapper_info },
+		'.uyoutube-thumbnail': { label: l10n.css.thumbnail_label, info: l10n.css.thumbnail_info },
+		'.uyoutube-thumb-mask': { label: l10n.css.thumbnail_mask_label, info: l10n.css.thumbnail_mask_info },
+		'.uyoutube-thumb': { label: l10n.css.thumbnail_image_label, info: l10n.css.thumbnail_image_info },
+		'.uyoutube-title': { label: l10n.css.title_label, info: l10n.css.title_info },
+		'.ufyt_main-video-title': { label: l10n.css.main_title_label, info: l10n.css.main_title_info },
+		'.upfront-video-empty': { label: l10n.css.empty_label, info: l10n.css.empty_info }
 	},
 	cssSelectorsId: 'UyoutubeModel'
 });
 
+PresetUtil.generatePresetsToPage('youtube', presetTpl);
 Upfront.Models.UyoutubeModel = UyoutubeModel;
 Upfront.Views.UyoutubeView = UyoutubeView;
 

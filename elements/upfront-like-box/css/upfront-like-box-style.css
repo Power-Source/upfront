@@ -1,87 +1,66 @@
-.upfront-like-box iframe {
+.upfront-like-box {
+	box-sizing: border-box;
 	width: 100%;
 }
 
-.upfront-settings-item .show-friends {
-	margin-top: 15px;
+.upfront-community-card {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-height: 100%;
+	padding: 20px;
+	border: 1px solid #dfe5e9;
+	border-radius: 12px;
+	background: #fff;
+	color: #263238;
 }
 
-.upfront-like-box, .upfront-output-Like-box-object {
-	min-height: 200px;
+.upfront-community-card__title,
+.upfront-community-card__description {
+	margin: 0;
 }
 
-.upfront-likebox-overlay {
-	border: 1px #dddddd solid;
+.upfront-community-card__title {
+	font-size: 1.25em;
+	line-height: 1.3;
 }
 
-.upfront-like-box_placeholder {
-  padding: 15px;
+.upfront-community-card__description {
+	line-height: 1.55;
 }
 
-.upfront-like-box_url_wrapper {
-  background: #cfd3d7;
-  width: auto;
-  border: 1px solid #ccc;
-  padding: 0 10px;
-  margin-bottom: 10px;
+.upfront-community-card__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-input.upfront-like-box_url {
-  font-size: 1em;
-  padding: 10px 0;
-  outline: none;
-  width: 100%;
-  display: block;
-  background-color:transparent;
-  font-size: 14px;
+.upfront-community-card__links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	box-sizing: border-box;
+	padding: 7px 12px;
+	border: 1px solid #c8d3d9;
+	border-radius: 999px;
+	color: #263238;
+	font-weight: 600;
+	text-decoration: none;
 }
 
-input.upfront-like-box_url::-webkit-input-placeholder {
-   color: #999;
+.upfront-community-card__links a:hover,
+.upfront-community-card__links a:focus {
+	border-color: #376b62;
+	background: #f0f7f5;
+	color: #204c44;
 }
 
-input.upfront-like-box_url:-moz-placeholder { /* Firefox 18- */
-   color: #999;  
-}
-
-input.upfront-like-box_url::-moz-placeholder {  /* Firefox 19+ */
-   color: #999;  
-}
-
-input.upfront-like-box_url:-ms-input-placeholder {  
-   color: #99;  
-}
-
-.facebook-url {
-	width: 225px;
-	margin-top: 10px;
-}
-
-.upfront-like-box_button {
-  width: 100%;
-  padding: 10px 0;
-  box-sizing: border-box;
-  background-color: #21cf8e;
-  color: #fff;
-  text-align: center;
-  height: 40px;
-}
-
-div.upfront-like-box_placeholder_guide {
-  margin-bottom: 10px;
-  font-size: 14px;
-}
-
-.upfront-like-box_overlay {
-  position: absolute;
-  display: block;
-  height:92%;
-  width: 95%;
-  background-color:transparent;
-  top: 4%;
-  z-index: 1;
-}
-
-.upfront-output-Like-box-object iframe {
-	max-width: 100%;	
+.upfront-community-card__empty {
+	margin: 0;
+	color: #596a75;
+	font-size: 0.9em;
 }

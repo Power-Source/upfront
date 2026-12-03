@@ -296,6 +296,7 @@ class Upfront_UimageView extends Upfront_Object {
 			'template' => array(
 				'drop_files' => __('Dateien hierher ziehen, um sie hochzuladen', 'upfront'),
 				'select_files' => __('Datei hochladen', 'upfront'),
+				'upload_video' => __('Video hochladen', 'upfront'),
 				'max_file_size' => sprintf(__('Maximale Upload-Dateigröße: %s', 'upfront'), upfront_max_upload_size_human()),
 				'or_browse' => __('oder durchsuchen Sie Ihre', 'upfront'),
 				'media_gallery' => __('Medien durchsuchen', 'upfront'),

@@ -558,7 +558,7 @@ class Upfront_EditorL10n_Server implements IUpfront_Server {
 				'gallery' => __('Galerie', 'upfront'),
 				'image' => __('Bild', 'upfront'),
 				'login' => __('Anmelden', 'upfront'),
-				'like_box' => __('Gefällt mir Box', 'upfront'),
+				'like_box' => __('Community-Karte', 'upfront'),
 				'map' => __('Karte', 'upfront'),
 				'navigation' => __('Navigation', 'upfront'),
 				'button' => __('Schaltfläche', 'upfront'),

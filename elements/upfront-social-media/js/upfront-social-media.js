@@ -2,25 +2,29 @@
 define([
 	'require',
 	'scripts/upfront/element-settings/settings',
-	'scripts/upfront/element-settings/root-settings-panel'
-], function (localRequire, ElementSettings, RootSettingsPanel) {
+	'scripts/upfront/element-settings/root-settings-panel',
+	'scripts/upfront/preset-settings/util',
+	'text!elements/upfront-social-media/tpl/preset-style.html'
+], function (localRequire, ElementSettings, RootSettingsPanel, PresetUtil, presetTpl) {
 	var l10n = Upfront.Settings.l10n.social_element,
 		fallbackRegistry = {
-			facebook: {id: 'facebook', name: 'Facebook', modes: ['share', 'profile']},
-			twitter: {id: 'twitter', name: 'X', modes: ['share', 'profile']},
-			instagram: {id: 'instagram', name: 'Instagram', modes: ['profile']},
+			mastodon: {id: 'mastodon', name: 'Mastodon', modes: ['share', 'profile']},
+			peertube: {id: 'peertube', name: 'PeerTube', modes: ['profile']},
+			pixelfed: {id: 'pixelfed', name: 'Pixelfed', modes: ['profile']},
+			bluesky: {id: 'bluesky', name: 'Bluesky', modes: ['share', 'profile']},
+			email: {id: 'email', name: 'E-Mail', modes: ['share', 'profile']},
+			telegram: {id: 'telegram', name: 'Telegram', modes: ['share', 'profile']},
+			github: {id: 'github', name: 'GitHub', modes: ['profile']},
+			whatsapp: {id: 'whatsapp', name: 'WhatsApp', modes: ['share', 'profile']},
+			reddit: {id: 'reddit', name: 'Reddit', modes: ['share', 'profile']},
 			linkedin: {id: 'linkedin', name: 'LinkedIn', modes: ['share', 'profile']},
 			youtube: {id: 'youtube', name: 'YouTube', modes: ['profile']},
+			instagram: {id: 'instagram', name: 'Instagram', modes: ['profile']},
+			facebook: {id: 'facebook', name: 'Facebook', modes: ['share', 'profile']},
+			twitter: {id: 'twitter', name: 'X', modes: ['share', 'profile']},
 			pinterest: {id: 'pinterest', name: 'Pinterest', modes: ['profile']},
 			tiktok: {id: 'tiktok', name: 'TikTok', modes: ['profile']},
 			threads: {id: 'threads', name: 'Threads', modes: ['profile']},
-			bluesky: {id: 'bluesky', name: 'Bluesky', modes: ['share', 'profile']},
-			mastodon: {id: 'mastodon', name: 'Mastodon', modes: ['profile']},
-			reddit: {id: 'reddit', name: 'Reddit', modes: ['share', 'profile']},
-			whatsapp: {id: 'whatsapp', name: 'WhatsApp', modes: ['share', 'profile']},
-			telegram: {id: 'telegram', name: 'Telegram', modes: ['share', 'profile']},
-			github: {id: 'github', name: 'GitHub', modes: ['profile']},
-			email: {id: 'email', name: 'E-Mail', modes: ['share', 'profile']}
 		},
 		registry = (Upfront.data.usocial && Upfront.data.usocial.services) || fallbackRegistry,
 		iconUrl = (Upfront.data.usocial && Upfront.data.usocial.icon_url) || localRequire.toUrl('elements/upfront-social-media/images/social-icons.svg');
@@ -40,7 +44,7 @@ define([
 		return _.chain(registry)
 			.filter(function (service) { return _.contains(service.modes, mode); })
 			.map(function (service) {
-				return _.extend({active: false, url: '', meta: []}, service, saved[service.id] || {});
+				return _.extend({active: false, url: '', instance: '', meta: []}, service, saved[service.id] || {});
 			})
 			.value();
 	}
@@ -56,7 +60,7 @@ define([
 			defaults.services = mergeServices(defaultServices.length ? defaultServices : globalServices, 'share');
 			defaults.button_services = mergeServices(defaultButtonServices.length ? defaultButtonServices : globalServices, 'profile');
 			defaults.id_slug = defaults.id_slug || 'SocialMedia';
-			defaults.social_type = defaults.social_type || 'likes';
+			defaults.social_type = defaults.social_type || 'buttons';
 			defaults.button_size = defaults.button_size || 'medium';
 			defaults.button_style = defaults.button_style || 'button-style-3';
 			defaults.element_id = Upfront.Util.get_unique_id(defaults.id_slug + '-object');
@@ -75,7 +79,16 @@ define([
 		property: function (name) {
 			return this.model.get_property_value_by_name(name);
 		},
-		shareUrl: function (id) {
+		mastodonInstanceUrl: function (instance) {
+			instance = $.trim(instance || '');
+			if (!/^https:\/\//i.test(instance) || /[\s?#]/.test(instance)) return '';
+			var parsed = document.createElement('a');
+			parsed.href = instance;
+			if (parsed.protocol.toLowerCase() !== 'https:' || !parsed.hostname || parsed.username || parsed.password) return '';
+			if (parsed.port && (+parsed.port < 1 || +parsed.port > 65535)) return '';
+			return 'https://' + parsed.host + parsed.pathname.replace(/\/+$/, '');
+		},
+		shareUrl: function (id, service) {
 			var url = encodeURIComponent(window.location.href),
 				title = encodeURIComponent(document.title || ''),
 				text = encodeURIComponent((document.title || '') + ' ' + window.location.href),
@@ -89,6 +102,10 @@ define([
 					telegram: 'https://t.me/share/url?url=' + url + '&text=' + title,
 					email: 'mailto:?subject=' + title + '&body=' + text
 				};
+			if (canonicalId(id) === 'mastodon') {
+				var instanceUrl = this.mastodonInstanceUrl(service && service.instance);
+				return instanceUrl ? instanceUrl + '/share?text=' + text : '';
+			}
 			return urls[canonicalId(id)] || '';
 		},
 		icon: function (id) {
@@ -101,10 +118,11 @@ define([
 			_.each(services || [], function (service) {
 				if (!service.active) return;
 				var id = canonicalId(service.id),
-					href = mode === 'share' ? me.shareUrl(id) : service.url,
+					href = mode === 'share' ? me.shareUrl(id, service) : service.url,
 					name = service.name || (registry[id] ? registry[id].name : id);
 				if (!href) {
-					markup += '<span class="upfront-social-icon usocial-missing-url usocial-' + _.escape(id) + '" title="' + _.escape(l10n.url_missing) + '">' + me.icon(id) + '<span class="alert-url">!</span></span>';
+					var missingText = mode === 'share' && id === 'mastodon' ? l10n.mastodon_instance_missing : l10n.url_missing;
+					markup += '<span class="upfront-social-icon usocial-missing-url usocial-' + _.escape(id) + '" title="' + _.escape(missingText) + '" aria-label="' + _.escape(missingText) + '">' + me.icon(id) + '<span class="alert-url">!</span></span>';
 					return;
 				}
 				markup += '<a class="upfront-social-icon usocial-' + _.escape(id) + '" href="' + _.escape(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + _.escape(name) + '">' + me.icon(id) + '</a>';
@@ -143,7 +161,7 @@ define([
 
 	var SocialServicesField = Upfront.Views.Editor.Field.Field.extend({
 		className: 'usocial-services-field',
-		events: {'change input[type=checkbox]': 'toggleService', 'change input[type=url]': 'updateUrl'},
+		events: {'change input[type=checkbox]': 'toggleService', 'change input[data-service]': 'updateUrl', 'change input[data-service-instance]': 'updateInstance'},
 		mode: function () { return this.model.get_property_value_by_name('social_type') === 'likes' ? 'share' : 'profile'; },
 		propertyName: function () { return this.mode() === 'share' ? 'services' : 'button_services'; },
 		services: function () { return mergeServices(this.model.get_property_value_by_name(this.propertyName()), this.mode()); },
@@ -152,6 +170,9 @@ define([
 			_.each(this.services(), function (service) {
 				markup += '<div class="usocial-service-row"><label><input type="checkbox" value="' + _.escape(service.id) + '"' + (service.active ? ' checked="checked"' : '') + '> <span>' + _.escape(service.name) + '</span></label>';
 				if (mode === 'profile') markup += '<input type="url" data-service="' + _.escape(service.id) + '" value="' + _.escape(service.url || '') + '" placeholder="https://">';
+				if (mode === 'share' && service.id === 'mastodon') {
+					markup += '<label class="usocial-instance-label"><span>' + _.escape(l10n.mastodon_instance) + '</span><input type="url" data-service-instance="' + _.escape(service.id) + '" value="' + _.escape(service.instance || '') + '" placeholder="https://"></label><small>' + _.escape(l10n.mastodon_instance_help) + '</small>';
+				}
 				markup += '</div>';
 			});
 			this.$el.html(markup + '</div>');
@@ -171,6 +192,10 @@ define([
 		updateUrl: function (event) {
 			var input = $(event.currentTarget);
 			this.saveService(input.data('service'), function (service) { service.url = input.val(); });
+		},
+		updateInstance: function (event) {
+			var input = $(event.currentTarget);
+			this.saveService(input.data('service-instance'), function (service) { service.instance = input.val(); });
 		}
 	});
 
@@ -208,15 +233,77 @@ define([
 		get_title: function () { return l10n.settings; }
 	});
 
-	var SocialSettings = ElementSettings.extend({panels: {Settings: SocialSettingsPanel}, title: l10n.settings});
+	var SocialSettings = ElementSettings.extend({
+		panels: {
+			Settings: SocialSettingsPanel,
+			Appearance: {
+				mainDataCollection: 'socialPresets',
+				styleElementPrefix: 'social-preset',
+				ajaxActionSlug: 'social',
+				panelTitle: l10n.appearance,
+				presetDefaults: Upfront.mainData.presetDefaults.social,
+				styleTpl: presetTpl,
+				stateModules: {
+					Global: [
+						{
+							moduleType: 'Colors',
+							options: {
+								title: l10n.preset_colors,
+								multiple: false,
+								single: true,
+								abccolors: [
+									{name: 'icon-background', label: l10n.preset_icon_background},
+									{name: 'icon-text', label: l10n.preset_icon_text}
+								]
+							}
+						},
+						{
+							moduleType: 'Border',
+							options: {
+								state: 'global',
+								title: l10n.preset_border,
+								fields: {
+									use: 'useborder',
+									width: 'borderwidth',
+									type: 'bordertype',
+									color: 'bordercolor'
+								}
+							}
+						},
+						{
+							moduleType: 'Radius',
+							options: {
+								state: 'global',
+								max_value: 100,
+								fields: {
+									use: 'useradius',
+									lock: 'borderradiuslock',
+									radius: 'radius',
+									radius_number: 'radius_number',
+									radius1: 'borderradius1',
+									radius2: 'borderradius2',
+									radius3: 'borderradius3',
+									radius4: 'borderradius4'
+								}
+							}
+						}
+					]
+				}
+			}
+		},
+		title: l10n.settings
+	});
 	Upfront.Application.LayoutEditor.add_object('SocialMedia', {
 		Model: SocialMediaModel, View: SocialMediaView, Element: SocialMediaElement, Settings: SocialSettings,
 		cssSelectors: {
 			'.upfront-social': {label: l10n.css.container_label, info: l10n.css.container_info},
-			'.upfront-social-icon': {label: l10n.css.box_label, info: l10n.css.box_info}
+			'.upfront-social-icon': {label: l10n.css.box_label, info: l10n.css.box_info},
+			'.usocial-icon': {label: l10n.css.icon_label, info: l10n.css.icon_info},
+			'.upfront-general-notice': {label: l10n.css.empty_label, info: l10n.css.empty_info}
 		},
 		cssSelectorsId: Upfront.data.usocial.defaults.type
 	});
+	PresetUtil.generatePresetsToPage('social', presetTpl);
 	Upfront.Models.SocialMediaModel = SocialMediaModel;
 	Upfront.Views.SocialMediaView = SocialMediaView;
 });

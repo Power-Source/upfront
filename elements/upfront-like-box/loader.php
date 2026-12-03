@@ -4,6 +4,8 @@ function upfront_like_box_initialize(){
 
 	// Include the backend support stuff
 	require_once(dirname(__FILE__) . '/lib/upfront-like-box.php');
+	require_once(dirname(__FILE__) . '/lib/class_upfront_community_presets_server.php');
+	Upfront_Community_Presets_Server::serve();
 
 	// Expose our JavaScript definitions to the Upfront API
 	upfront_add_layout_editor_entity('upfront-like-box', upfront_relative_element_url('js/upfront-like-box', __FILE__));

@@ -651,7 +651,7 @@ abstract class Upfront_Presets_Server extends Upfront_Server {
 			'gallery' => __('Galerie', 'upfront'),
 			'image' => __('Bild', 'upfront'),
 			'login' => __('Anmelden', 'upfront'),
-			'like_box' => __('Like Box', 'upfront'),
+			'like_box' => __('Community-Karte', 'upfront'),
 			'map' => __('Karte', 'upfront'),
 			'navigation' => __('Navigation', 'upfront'),
 			'button' => __('Schaltfläche', 'upfront'),

@@ -1,6 +1,6 @@
 <?php
 /**
- * YouTube element for Upfront
+ * Video element with local media and YouTube fallback support.
  */
 class Upfront_UyoutubeView extends Upfront_Object {
 	public static function default_properties(){
@@ -10,6 +10,10 @@ class Upfront_UyoutubeView extends Upfront_Object {
 			'has_settings' => 1,
 			'class' =>  'upfront-youtube',
 			'id_slug' => 'uyoutube',
+			'video_source' => '',
+			'local_video' => false,
+			'vimeo_url' => '',
+			'playback_mode' => 'inline',
 			'videoType' => false,
 			'display_style' => 'gallery',
 			'multiple_source' => 'user_channel',
@@ -38,8 +42,69 @@ class Upfront_UyoutubeView extends Upfront_Object {
 			'youtube_status' => 'starting',
 			'loop' => false,
 			'autoplay' => false,
-			'privacy_consent' => false,
+			'privacy_consent' => array('privacy_consent'),
 			'fullscreen' => array('fullscreen')
+		);
+	}
+
+	public static function parse_external_video_url($provider, $value) {
+		if (!is_string($value) || !in_array($provider, array('youtube', 'vimeo'), true)) return false;
+		$parts = wp_parse_url(trim($value));
+		if (
+			!is_array($parts) ||
+			empty($parts['scheme']) ||
+			'https' !== strtolower($parts['scheme']) ||
+			empty($parts['host']) ||
+			isset($parts['user']) ||
+			isset($parts['pass']) ||
+			isset($parts['port'])
+		) {
+			return false;
+		}
+
+		$host = strtolower($parts['host']);
+		$path = isset($parts['path']) ? $parts['path'] : '';
+		$query = array();
+		if (!empty($parts['query'])) parse_str($parts['query'], $query);
+
+		if ('youtube' === $provider) {
+			$id = '';
+			if (in_array($host, array('youtu.be', 'www.youtu.be'), true) && preg_match('#^/([A-Za-z0-9_-]{11})/?$#', $path, $match)) {
+				$id = $match[1];
+			} elseif (in_array($host, array('youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com'), true)) {
+				if ('/watch' === $path && !empty($query['v'])) {
+					$id = $query['v'];
+				} elseif (preg_match('#^/(?:embed|shorts|live)/([A-Za-z0-9_-]{11})/?$#', $path, $match)) {
+					$id = $match[1];
+				}
+			}
+			if (!preg_match('/^[A-Za-z0-9_-]{11}$/', $id)) return false;
+			return array(
+				'id' => $id,
+				'provider' => 'youtube',
+				'embed_url' => 'https://www.youtube-nocookie.com/embed/' . $id,
+				'watch_url' => 'https://www.youtube.com/watch?v=' . $id,
+			);
+		}
+
+		if (in_array($host, array('player.vimeo.com'), true)) {
+			if (!preg_match('#^/video/([0-9]+)/?$#', $path, $match)) return false;
+			$id = $match[1];
+		} elseif (in_array($host, array('vimeo.com', 'www.vimeo.com'), true)) {
+			if (!preg_match('#^/(?:video/)?([0-9]+)(?:/([A-Za-z0-9]+))?/?$#', $path, $match)) return false;
+			$id = $match[1];
+			if (!empty($match[2])) $query['h'] = $match[2];
+		} else {
+			return false;
+		}
+
+		$secret = isset($query['h']) && preg_match('/^[A-Za-z0-9]+$/', $query['h']) ? $query['h'] : '';
+		if (isset($query['h']) && !$secret) return false;
+		return array(
+			'id' => $id,
+			'provider' => 'vimeo',
+			'embed_url' => 'https://player.vimeo.com/video/' . $id . '?dnt=1' . ($secret ? '&h=' . rawurlencode($secret) : ''),
+			'watch_url' => 'https://vimeo.com/' . $id . ($secret ? '/' . rawurlencode($secret) : ''),
 		);
 	}
 
@@ -73,25 +138,86 @@ class Upfront_UyoutubeView extends Upfront_Object {
 
 			$data['wrapper_id'] = str_replace('youtube-object-', 'wrapper-', $data['element_id']);
 			$videos = !empty($data['multiple_videos']) && is_array($data['multiple_videos']) ? $data['multiple_videos'] : array();
-			$video_id = !empty($videos[0]['id']) ? $videos[0]['id'] : '';
-			$data['loop_string'] = $data['loop'] ? "&loop=1&playlist=$video_id" : '';
+			$data['multiple_videos'] = $videos;
+			$data['video_source'] = !empty($data['video_source'])
+				? $data['video_source']
+				: (!empty($videos) ? 'youtube' : 'local');
+			if (!in_array($data['video_source'], array('local', 'youtube', 'vimeo'), true)) {
+				$data['video_source'] = !empty($videos) ? 'youtube' : 'local';
+			}
+			$data['playback_mode'] = isset($data['playback_mode']) && $data['playback_mode'] === 'overlay'
+				? 'overlay'
+				: 'inline';
+			$data['local_video_embed'] = '';
+			$data['local_video_cover'] = '';
+			$data['local_video_title'] = '';
+			$data['local_video_aspect'] = '1.7778';
+			$local_video = !empty($data['local_video']) && is_array($data['local_video'])
+				? $data['local_video']
+				: array();
+			$local_video_id = !empty($local_video['id']) ? absint($local_video['id']) : 0;
+			$local_video_url = $local_video_id ? wp_get_attachment_url($local_video_id) : false;
+			$local_video_type = $local_video_id ? get_post_mime_type($local_video_id) : '';
+			if ($local_video_url && is_string($local_video_type) && strpos($local_video_type, 'video/') === 0) {
+				$video_info = get_post_meta($local_video_id, 'videoinfo', true);
+				$cover = !empty($video_info['cover']) ? $video_info['cover'] : '';
+				$aspect = !empty($video_info['aspect']) && is_numeric($video_info['aspect'])
+					? (float) $video_info['aspect']
+					: 0;
+				if ($aspect > 0) {
+					$data['local_video_aspect'] = number_format($aspect, 4, '.', '');
+				}
+				$data['local_video_cover'] = $cover ? esc_url($cover) : '';
+				$data['local_video_title'] = get_the_title($local_video_id);
+				$data['local_video_embed'] = '<video class="upfront-local-video-player" controls="controls" preload="none" playsinline="playsinline"' .
+					($cover ? ' poster="' . esc_url($cover) . '"' : '') .
+					'><source src="' . esc_url($local_video_url) . '" type="' . esc_attr($local_video_type) . '"></video>';
+			}
+			$external_video = false;
+			if ('youtube' === $data['video_source']) {
+				$youtube_url = !empty($data['multiple_source_1'])
+					? $data['multiple_source_1']
+					: (!empty($videos[0]['video_url']) ? $videos[0]['video_url'] : '');
+				if ($youtube_url) $external_video = self::parse_external_video_url('youtube', $youtube_url);
+				if (!$external_video && !empty($videos[0]['id']) && preg_match('/^[A-Za-z0-9_-]{11}$/', $videos[0]['id'])) {
+					$external_video = self::parse_external_video_url('youtube', 'https://youtu.be/' . $videos[0]['id']);
+				}
+			} elseif ('vimeo' === $data['video_source'] && !empty($data['vimeo_url'])) {
+				$external_video = self::parse_external_video_url('vimeo', $data['vimeo_url']);
+			}
+			$data['external_video_id'] = $external_video ? $external_video['id'] : '';
+			$data['external_video_provider'] = $data['video_source'];
+			$data['external_embed_url'] = $external_video ? $external_video['embed_url'] : '';
+			$data['external_watch_url'] = $external_video ? $external_video['watch_url'] : '';
+			$data['external_video_title'] = 'youtube' === $data['video_source'] && !empty($videos[0]['title'])
+				? $videos[0]['title']
+				: self::_get_l10n('vimeo' === $data['video_source'] ? 'vimeo_video_title' : 'youtube_video_title');
+			$video_id = 'youtube' === $data['video_source'] ? $data['external_video_id'] : '';
+			$data['loop_string'] = !empty($data['loop']) ? "&loop=1&playlist=$video_id" : '';
 			$data['autoplay_string'] = $data['autoplay'] ? "&autoplay=1" : '';
-			$data['embed_url'] = $video_id
-				? 'https://www.youtube-nocookie.com/embed/' . rawurlencode($video_id) . '?modestbranding=1' . $data['loop_string'] . $data['autoplay_string']
+			$data['embed_url'] = $external_video
+				? $external_video['embed_url'] . ('youtube' === $data['video_source'] ? '?modestbranding=1' . $data['loop_string'] . $data['autoplay_string'] : '')
 				: '';
+			if ($external_video && 'vimeo' === $data['video_source'] && !empty($data['autoplay'])) {
+				$data['embed_url'] .= '&autoplay=1';
+			}
+			$data['external_embed_url'] = $data['embed_url'];
+			$data['external_video_valid'] = (bool) $external_video;
 			$data['privacy_blocked'] = false;
 			$data['privacy_placeholder'] = '';
 			$element_privacy = !empty($data['privacy_consent']);
-			$psdsgvo_consent = isset($_COOKIE['psdsgvo_embed_youtube']) && $_COOKIE['psdsgvo_embed_youtube'] === '1';
-			$local_consent = isset($_COOKIE['upfront_youtube_consent']) && $_COOKIE['upfront_youtube_consent'] === '1';
+			$provider = $data['video_source'];
+			$psdsgvo_cookie = 'youtube' === $provider ? 'psdsgvo_embed_youtube' : 'psdsgvo_embed_vimeo';
+			$local_cookie = 'youtube' === $provider ? 'upfront_youtube_consent' : 'upfront_vimeo_consent';
+			$psdsgvo_consent = isset($_COOKIE[$psdsgvo_cookie]) && '1' === $_COOKIE[$psdsgvo_cookie];
+			$local_consent = isset($_COOKIE[$local_cookie]) && '1' === $_COOKIE[$local_cookie];
 
-			if ($video_id && class_exists('PSDSGVO\\Includes\\Extensions\\ContentEmbeds')) {
-				$psdsgvo_url = str_replace('youtube-nocookie.com', 'youtube.com', $data['embed_url']);
-				$probe = '<iframe src="' . esc_url($psdsgvo_url) . '"></iframe>';
+			if ($external_video && class_exists('PSDSGVO\\Includes\\Extensions\\ContentEmbeds')) {
+				$probe = '<iframe src="' . esc_url($data['embed_url']) . '"></iframe>';
 				$filtered = \PSDSGVO\Includes\Extensions\ContentEmbeds::getInstance()->filterContent($probe);
 				if ($filtered !== $probe) {
 					$data['privacy_blocked'] = true;
-					$data['privacy_placeholder'] = str_replace('youtube.com', 'youtube-nocookie.com', $filtered);
+					$data['privacy_placeholder'] = $filtered;
 				}
 			}
 
@@ -104,6 +230,11 @@ class Upfront_UyoutubeView extends Upfront_Object {
 			$data['privacy_button'] = self::_get_l10n('privacy_button');
 			$data['privacy_external_link'] = self::_get_l10n('privacy_external_link');
 			$data['noscript_message'] = self::_get_l10n('noscript_message');
+			$data['close_overlay'] = self::_get_l10n('close_overlay');
+			$data['local_video_empty'] = self::_get_l10n('local_video_empty');
+			$data['external_video_empty'] = self::_get_l10n('external_video_empty');
+			$data['upload_video_label'] = self::_get_l10n('upload_video');
+			$data['video_provider_label'] = 'vimeo' === $data['video_source'] ? 'Vimeo' : 'YouTube';
 			$data['escape_attr'] = 'esc_attr';
 			$data['escape_html'] = 'esc_html';
 
@@ -138,11 +269,28 @@ class Upfront_UyoutubeView extends Upfront_Object {
 
 	private static function _get_l10n ($key=false) {
 		$l10n = array(
-			'element_name' => __('YouTube', 'upfront'),
+			'element_name' => __('Video', 'upfront'),
 			'enter_url' => __('Gib die YouTube-Video-URL ein', 'upfront'),
 			'url_placeholder' => __('YouTube URL', 'upfront'),
 			'submit_button' => __('Go', 'upfront'),
-			'element_settings' => __('YouTube-Einstellungen', 'upfront'),
+			'element_settings' => __('Video-Einstellungen', 'upfront'),
+			'video_source' => __('Videoquelle', 'upfront'),
+			'local_library' => __('Eigene Mediathek', 'upfront'),
+			'youtube_source' => __('YouTube (externer Fallback)', 'upfront'),
+			'vimeo_source' => __('Vimeo (externer Anbieter)', 'upfront'),
+			'choose_local_video' => __('Video aus der Mediathek wählen oder hochladen', 'upfront'),
+			'local_video_empty' => __('Noch kein Video ausgewählt. Lade eines hoch oder wähle eines aus der Mediathek.', 'upfront'),
+			'external_video_empty' => __('Gib eine gültige HTTPS-Video-URL des gewählten Anbieters ein.', 'upfront'),
+			'open_video_settings' => __('Video auswählen', 'upfront'),
+			'upload_video' => __('Video hochladen', 'upfront'),
+			'vimeo_url' => __('Vimeo-Video-URL', 'upfront'),
+			'vimeo_placeholder' => __('https://vimeo.com/...', 'upfront'),
+			'valid_vimeo_url' => __('Bitte gib eine gültige HTTPS-Vimeo-Video-URL ein.', 'upfront'),
+			'valid_youtube_url' => __('Bitte gib eine gültige HTTPS-YouTube-Video-URL ein.', 'upfront'),
+			'playback_mode' => __('Darstellung', 'upfront'),
+			'inline_mode' => __('Im Element', 'upfront'),
+			'overlay_mode' => __('Vollbild-Overlay', 'upfront'),
+			'close_overlay' => __('Video schließen', 'upfront'),
 			'apperance_title' => __('ERSCHEINUNGSBILD', 'upfront'),
 			'title_limit' => __('Videotitel begrenzen auf', 'upfront'),
 			'characters_label' => __('Zeichen.', 'upfront'),
@@ -153,21 +301,28 @@ class Upfront_UyoutubeView extends Upfront_Object {
 			'autoplay' => __('Video beim Laden der Seite abspielen', 'upfront'),
 			'loop' => __('Schleife', 'upfront'),
 			'fullscreen' => __('Vollbild erlauben', 'upfront'),
-			'privacy_consent' => __('YouTube-Inhalte bis zur ausdrücklichen Zustimmung blockieren', 'upfront'),
-			'privacy_title' => __('Externer Inhalt von YouTube', 'upfront'),
-			'privacy_message' => __('Beim Laden des Videos werden Daten an YouTube übertragen. Bitte bestätige, dass Du diesen Inhalt laden möchtest.', 'upfront'),
-			'privacy_button' => __('YouTube-Video laden', 'upfront'),
-			'privacy_external_link' => __('Video direkt auf YouTube öffnen', 'upfront'),
-			'noscript_message' => __('JavaScript ist deaktiviert. Du kannst das Video direkt auf YouTube öffnen.', 'upfront'),
+			'privacy_consent' => __('Externe Videos erst nach ausdrücklicher Zustimmung laden', 'upfront'),
+			'privacy_title' => __('Externer Videoinhalt', 'upfront'),
+			'privacy_message' => __('Beim Laden werden Daten an den jeweiligen Videoanbieter übertragen. Bitte bestätige, dass du diesen Inhalt laden möchtest.', 'upfront'),
+			'privacy_button' => __('Externes Video laden', 'upfront'),
+			'privacy_external_link' => __('Video direkt beim Anbieter öffnen', 'upfront'),
+			'noscript_message' => __('JavaScript ist deaktiviert. Du kannst das Video direkt beim Anbieter öffnen.', 'upfront'),
 			'playback' => __('Wiedergabe', 'upfront'),
 			'play_video' => __('Video abspielen', 'upfront'),
+			'youtube_video_title' => __('YouTube-Video', 'upfront'),
+			'vimeo_video_title' => __('Vimeo-Video', 'upfront'),
 			'thumbnail_size' => __('Thumbnail-Größe', 'upfront'),
 			'thumbnail_size_info' => __('Schiebe, um die Thumbnails zu skalieren.', 'upfront'),
-			'videos_title' => __('VIDEO', 'upfront'),
-			'default_video' => __('Video 1 URL', 'upfront'),
+			'videos_title' => __('YOUTUBE-VIDEOS', 'upfront'),
+			'default_video' => __('YouTube-Video-URL', 'upfront'),
 			'video_placeholder' => __('YouTube Video URL', 'upfront'),
 			'add_video' => __('Weiteres Video hinzufügen', 'upfront'),
-			'settings' => __('Einstellungen', 'upfront'),
+			'settings' => __('Video-Einstellungen', 'upfront'),
+			'appearance' => __('Darstellung', 'upfront'),
+			'preset_colors' => __('Videobereich', 'upfront'),
+			'preset_background' => __('Hintergrundfarbe', 'upfront'),
+			'preset_text' => __('Textfarbe', 'upfront'),
+			'preset_border' => __('Rahmen', 'upfront'),
 			'general_settings' => __('Allgemeine Einstellungen', 'upfront'),
 			'validMessage' => __('Bitte gib eine gültige YouTube-Video-URL ein', 'upfront'),
 			'template' => array(
@@ -178,10 +333,40 @@ class Upfront_UyoutubeView extends Upfront_Object {
 			'css' => array(
 				'global_wrapper_label' => __('Globaler Container', 'upfront'),
 				'global_wrapper_info' => __('Die Ebene, die alle Inhalte des Elements enthält.', 'upfront'),
+				'main_video_label' => __('Hauptvideo', 'upfront'),
+				'main_video_info' => __('Der Bereich mit dem aktuell gewählten Video.', 'upfront'),
+				'local_video_label' => __('Lokales Video', 'upfront'),
+				'local_video_info' => __('Der Player für Videos aus der Mediathek.', 'upfront'),
+				'overlay_label' => __('Video-Overlay', 'upfront'),
+				'overlay_info' => __('Die Schaltfläche zum Öffnen eines Videos im Overlay.', 'upfront'),
+				'poster_label' => __('Video-Vorschaubild', 'upfront'),
+				'poster_info' => __('Das Vorschaubild für Videos im Overlay.', 'upfront'),
+				'play_button_label' => __('Video-Play-Symbol', 'upfront'),
+				'play_button_info' => __('Das Play-Symbol im Video-Overlay.', 'upfront'),
+				'consent_label' => __('Datenschutz-Hinweis', 'upfront'),
+				'consent_info' => __('Der Hinweis vor dem Laden eines externen Videos.', 'upfront'),
+				'consent_content_label' => __('Inhalt des Datenschutz-Hinweises', 'upfront'),
+				'consent_content_info' => __('Text und Schaltflächen im Datenschutz-Hinweis.', 'upfront'),
+				'consent_button_label' => __('Zustimmungsschaltfläche', 'upfront'),
+				'consent_button_info' => __('Die Schaltfläche zum Laden eines externen Videos.', 'upfront'),
+				'external_placeholder_label' => __('Externer Video-Platzhalter', 'upfront'),
+				'external_placeholder_info' => __('Der Platzhalter für externe Videos vor dem Abspielen.', 'upfront'),
+				'external_play_label' => __('Externe Video-Schaltfläche', 'upfront'),
+				'external_play_info' => __('Die Schaltfläche zum Starten eines externen Videos.', 'upfront'),
 				'thumbnails_wrapper_label' => __('Thumbnails-Container', 'upfront'),
 				'thumbnails_wrapper_info' => __('Die Ebene, die die Thumbnails enthält.', 'upfront'),
 				'thumbnail_label' => __('Thumbnail', 'upfront'),
-				'thumbnail_info' => __('Die Ebene, die das Thumbnail-Bild und den Titel enthält.', 'upfront'),
+				'thumbnail_info' => __('Ein einzelnes Video-Thumbnail.', 'upfront'),
+				'thumbnail_mask_label' => __('Thumbnail-Ausschnitt', 'upfront'),
+				'thumbnail_mask_info' => __('Der Bildausschnitt eines Video-Thumbnails.', 'upfront'),
+				'thumbnail_image_label' => __('Thumbnail-Bild', 'upfront'),
+				'thumbnail_image_info' => __('Das Bild innerhalb eines Video-Thumbnails.', 'upfront'),
+				'title_label' => __('Videotitel', 'upfront'),
+				'title_info' => __('Der Titel eines Videos in der Galerie.', 'upfront'),
+				'main_title_label' => __('Titel des Hauptvideos', 'upfront'),
+				'main_title_info' => __('Der Titel des aktuell abgespielten Videos.', 'upfront'),
+				'empty_label' => __('Hinweis bei fehlendem Video', 'upfront'),
+				'empty_info' => __('Der Hinweis, wenn keine Videoquelle verfügbar ist.', 'upfront'),
 			),
 
 			'edit_text' => __('Text bearbeiten', 'upfront'),

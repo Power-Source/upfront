@@ -150,6 +150,160 @@
     background: #ccc;
 }
 
+.upfront-video-local {
+	position: relative;
+}
+
+.upfront-video-local .wp-video {
+	width: 100% !important;
+	max-width: 100%;
+}
+
+.upfront-video-local video {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+	max-width: 100%;
+	background: #000;
+}
+
+.upfront-local-video-player {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: 100%;
+	background: #000;
+}
+
+.upfront-video-overlay-trigger {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	min-height: 180px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	background: #17191b;
+	cursor: pointer;
+}
+
+.upfront-video-poster {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.upfront-video-overlay-play {
+	position: relative;
+	z-index: 1;
+	width: 68px;
+	height: 48px;
+	border-radius: 12px;
+	background: rgba(31, 31, 30, .85);
+}
+
+.upfront-video-overlay-play:after {
+	position: absolute;
+	top: 12px;
+	left: 28px;
+	width: 0;
+	height: 0;
+	border-top: 12px solid transparent;
+	border-bottom: 12px solid transparent;
+	border-left: 18px solid #fff;
+	content: "";
+}
+
+.upfront-video-overlay {
+	position: fixed;
+	z-index: 2147483000;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 24px 24px;
+	background: rgba(0, 0, 0, .92);
+}
+
+.upfront-video-overlay video {
+	display: block;
+	width: 100%;
+	max-width: 1280px;
+	max-height: 90vh;
+	background: #000;
+}
+
+.upfront-video-overlay-content {
+	width: min(100%, 1280px);
+	height: min(90vh, 720px);
+}
+
+.upfront-video-overlay-content iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background: #000;
+}
+
+.upfront-external-video-placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 225px;
+	background: #17191b;
+}
+
+.upfront-external-video-play {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 225px;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.upfront-video-overlay-close {
+	position: absolute;
+	top: 16px;
+	right: 20px;
+	padding: 10px 14px;
+	border: 1px solid rgba(255, 255, 255, .7);
+	background: #111;
+	color: #fff;
+	cursor: pointer;
+}
+
+.upfront-video-starting-select {
+	padding: 18px;
+	color: #666;
+	text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.upfront-video-overlay,
+	.upfront-video-overlay * {
+		scroll-behavior: auto !important;
+		animation-duration: .01ms !important;
+		transition-duration: .01ms !important;
+	}
+}
+
+@supports not (width: min(100%, 1280px)) {
+	.upfront-video-overlay-content {
+		width: 100%;
+		max-width: 1280px;
+		height: 90vh;
+	}
+}
+
 .upfront-field-wrap-disabled {
 	color: rgb(171, 177, 184);
 }

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T02:53:53+00:00\n"
+"POT-Creation-Date: 2026-12-03T05:24:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: upfront\n"
@@ -110,10 +110,10 @@ msgstr ""
 #: elements/upfront-code/lib/upfront_code.php:139
 #: elements/upfront-comment/lib/upfront_comment.php:256
 #: elements/upfront-gallery/lib/ugallery.php:377
+#: elements/upfront-like-box/lib/upfront-like-box.php:109
 #: elements/upfront-newnavigation/lib/unewnavigation.php:306
 #: elements/upfront-slider/lib/upfront_slider.php:180
 #: elements/upfront-tabs/lib/utabs.php:138
-#: elements/upfront-youtube/lib/uyoutube.php:170
 #: library/servers/class_upfront_editor_l10n_server.php:537
 msgid "Einstellungen"
 msgstr ""
@@ -171,6 +171,7 @@ msgstr ""
 #: elements/upfront-button/lib/ubutton.php:104
 #: elements/upfront-contact-form/lib/contact_form.php:538
 #: elements/upfront-image/lib/uimage.php:268
+#: elements/upfront-like-box/lib/upfront-like-box.php:112
 #: elements/upfront-newnavigation/lib/unewnavigation.php:302
 #: elements/upfront-slider/lib/upfront_slider.php:210
 #: elements/upfront-tabs/lib/utabs.php:143
@@ -300,6 +301,7 @@ msgstr ""
 
 #: elements/upfront-button/lib/upfront_button.php:128
 #: elements/upfront-text/lib/upfront_text.php:144
+#: elements/upfront-youtube/lib/uyoutube.php:323
 #: library/servers/class_upfront_editor_l10n_server.php:690
 #: library/servers/class_upfront_editor_l10n_server.php:691
 #: library/servers/class_upfront_presets_server.php:628
@@ -308,7 +310,7 @@ msgstr ""
 
 #: elements/upfront-button/lib/upfront_button.php:129
 #: elements/upfront-text/lib/upfront_text.php:145
-#: elements/upfront-youtube/lib/uyoutube.php:187
+#: elements/upfront-youtube/lib/uyoutube.php:372
 #: library/servers/class_upfront_presets_server.php:629
 msgid "Text bearbeiten"
 msgstr ""
@@ -919,7 +921,7 @@ msgstr ""
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:179
 #: elements/upfront-slider/lib/upfront_slider.php:181
 #: elements/upfront-widget/lib/class_upfront_widget_view.php:91
-#: elements/upfront-youtube/lib/uyoutube.php:171
+#: elements/upfront-youtube/lib/uyoutube.php:326
 #: library/admin/class_upfront_admin_general.php:7
 #: library/admin/class_upfront_admin_general.php:26
 #: library/class_upfront_admin.php:79
@@ -997,7 +999,10 @@ msgid "Position der Feldbeschriftung:"
 msgstr ""
 
 #: elements/upfront-contact-form/lib/contact_form.php:532
-#: elements/upfront-social-media/lib/upfront-social-media.php:149
+#: elements/upfront-like-box/lib/upfront-like-box.php:111
+#: elements/upfront-social-media/lib/upfront-social-media.php:187
+#: elements/upfront-youtube/lib/uyoutube.php:290
+#: elements/upfront-youtube/lib/uyoutube.php:321
 #: library/servers/class_upfront_presets_server.php:606
 msgid "Darstellung"
 msgstr ""
@@ -1118,7 +1123,7 @@ msgid "SMTP-Authentifizierung aktivieren"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:334
-#: elements/upfront-youtube/lib/uyoutube.php:150
+#: elements/upfront-youtube/lib/uyoutube.php:298
 #: library/servers/class_upfront_editor_l10n_server.php:558
 #: library/servers/class_upfront_presets_server.php:651
 msgid "Galerie"
@@ -1358,8 +1363,7 @@ msgstr ""
 #: elements/upfront-gallery/lib/ugallery.php:439
 #: elements/upfront-image/lib/uimage.php:263
 #: elements/upfront-image/lib/uimage.php:277
-#: elements/upfront-image/lib/uimage.php:308
-#: elements/upfront-like-box/lib/upfront-like-box.php:110
+#: elements/upfront-image/lib/uimage.php:309
 #: elements/upfront-slider/lib/upfront_slider.php:226
 #: library/servers/class_upfront_editor_l10n_server.php:214
 #: library/servers/class_upfront_editor_l10n_server.php:288
@@ -1467,24 +1471,24 @@ msgid "Bilder auswählen"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:426
-#: elements/upfront-image/lib/uimage.php:299
+#: elements/upfront-image/lib/uimage.php:300
 #, php-format
 msgid "Maximale Upload-Dateigröße: %s"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:427
-#: elements/upfront-image/lib/uimage.php:300
+#: elements/upfront-image/lib/uimage.php:301
 msgid "oder durchsuchen Sie Ihre"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:428
-#: elements/upfront-image/lib/uimage.php:301
+#: elements/upfront-image/lib/uimage.php:302
 #: library/media/class_upfront_media_server.php:106
 msgid "Medien durchsuchen"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:429
-#: elements/upfront-image/lib/uimage.php:302
+#: elements/upfront-image/lib/uimage.php:303
 msgid "Wird hochgeladen..."
 msgstr ""
 
@@ -1841,123 +1845,153 @@ msgstr ""
 msgid "Datei hochladen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:303
-msgid "Verlinkt mit:"
+#: elements/upfront-image/lib/uimage.php:299
+#: elements/upfront-youtube/lib/uyoutube.php:285
+msgid "Video hochladen"
 msgstr ""
 
 #: elements/upfront-image/lib/uimage.php:304
+msgid "Verlinkt mit:"
+msgstr ""
+
+#: elements/upfront-image/lib/uimage.php:305
 #: library/servers/class_upfront_editor_l10n_server.php:223
 msgid "Kein Link"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:305
+#: elements/upfront-image/lib/uimage.php:306
 #: library/servers/class_upfront_editor_l10n_server.php:310
 msgid "Externer Link"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:306
+#: elements/upfront-image/lib/uimage.php:307
 msgid "Link zu einem Beitrag oder einer Seite"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:307
+#: elements/upfront-image/lib/uimage.php:308
 msgid "Größeres Bild anzeigen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:309
+#: elements/upfront-image/lib/uimage.php:310
 msgid "Um ein Bild in voller Breite zu erhalten, verschieben Sie es bitte zuerst, sodass keine anderen Elemente im Weg sind."
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:310
+#: elements/upfront-image/lib/uimage.php:311
 msgid "Diese Meldung nicht erneut anzeigen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:311
+#: elements/upfront-image/lib/uimage.php:312
 msgid "Unterstützte Formate: mp4/webm"
 msgstr ""
 
-#: elements/upfront-like-box/lib/upfront-like-box.php:103
+#: elements/upfront-like-box/lib/upfront-like-box.php:42
+#: elements/upfront-like-box/lib/upfront-like-box.php:101
+msgid "Eigene Community"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:88
+#: elements/upfront-like-box/lib/upfront-like-box.php:89
+#: library/servers/class_upfront_editor_l10n_server.php:561
 #: library/servers/class_upfront_presets_server.php:654
-msgid "Like Box"
+msgid "Community-Karte"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:90
+msgid "Überschrift, Beschreibung und Community-Links"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:91
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:88
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:140
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:160
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:218
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:265
+#: elements/upfront-posts/lib/class_upfront_posts_data.php:197
+#: elements/upfront-posts/lib/class_upfront_posts_data.php:217
+#: elements/upfront-tabs/lib/utabs.php:118
+msgid "Inhalt"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:92
+msgid "Kanäle und Links"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:93
+#: library/admin/class_upfront_admin_codepen.php:94
+msgid "Überschrift"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:94
+msgid "Kurzbeschreibung"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:95
+msgid "Link-Beschriftung"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:96
+msgid "Community-Links"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:97
+msgid "Hinweis bei fehlenden Links"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:98
+msgid "Füge in den Einstellungen mindestens einen HTTPS-Link hinzu."
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:99
+msgid "Folge uns"
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:100
+msgid "Verbinde dich mit uns auf unseren Kanälen."
+msgstr ""
+
+#: elements/upfront-like-box/lib/upfront-like-box.php:103
+msgid "Mastodon-Profil"
 msgstr ""
 
 #: elements/upfront-like-box/lib/upfront-like-box.php:104
-msgid "You need to set a Facebook URL in your global social settings."
+msgid "PeerTube-Kanal"
 msgstr ""
 
 #: elements/upfront-like-box/lib/upfront-like-box.php:105
-msgid "Container"
+msgid "Pixelfed-Profil"
 msgstr ""
 
 #: elements/upfront-like-box/lib/upfront-like-box.php:106
-msgid "Facebook Account"
+msgid "Bluesky-Profil"
 msgstr ""
 
 #: elements/upfront-like-box/lib/upfront-like-box.php:107
-msgid "Facebook box wrapper layer."
+msgid "Eigener Community-Link"
 msgstr ""
 
-#: elements/upfront-like-box/lib/upfront-like-box.php:108
-msgid "Enter your Facebook Page URL:"
+#: elements/upfront-like-box/lib/upfront-like-box.php:110
+msgid "Community-Karten-Einstellungen"
 msgstr ""
 
-#: elements/upfront-like-box/lib/upfront-like-box.php:109
-msgid "facebook.com/yourPageName"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:111
-msgid "You need to set a Facebook URL in your"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:112
-msgid "global social settings"
+#: elements/upfront-like-box/lib/upfront-like-box.php:113
+msgid "Kartenhintergrund"
 msgstr ""
 
 #: elements/upfront-like-box/lib/upfront-like-box.php:114
-msgid "Layout Style"
+msgid "Kartentext"
 msgstr ""
 
 #: elements/upfront-like-box/lib/upfront-like-box.php:115
-msgid "Layout Style settings"
+msgid "Link-Hintergrund"
 msgstr ""
 
 #: elements/upfront-like-box/lib/upfront-like-box.php:116
-msgid "Your Facebook Page URL"
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:44
+msgid "Link-Text"
 msgstr ""
 
 #: elements/upfront-like-box/lib/upfront-like-box.php:117
-msgid "https://www.facebook.com/YourPage"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:118
-msgid "Back to your"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:119
-msgid "global settings"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:120
-msgid "Show Friend's Faces"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:121
-msgid "Use Small Header"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:122
-msgid "Hide Cover Photo"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:123
-msgid "Show Page Posts"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:125
-msgid "General Settings"
-msgstr ""
-
-#: elements/upfront-like-box/lib/upfront-like-box.php:126
-msgid "LikeBox settings"
+msgid "Kartenrahmen"
 msgstr ""
 
 #: elements/upfront-login/lib/upfront_login.php:165
@@ -2662,7 +2696,7 @@ msgid "Email"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:28
-#: elements/upfront-youtube/lib/uyoutube.php:175
+#: elements/upfront-youtube/lib/uyoutube.php:330
 #: library/media/class_upfront_media_server.php:103
 #: library/servers/class_upfront_editor_l10n_server.php:232
 msgid "URL"
@@ -2716,10 +2750,6 @@ msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:42
 msgid "Email Text Label"
-msgstr ""
-
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:44
-msgid "Link-Text"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:46
@@ -2866,17 +2896,6 @@ msgstr ""
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:86
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:211
 msgid "Veröffentlichungsdatum"
-msgstr ""
-
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:88
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:140
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:160
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:218
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:265
-#: elements/upfront-posts/lib/class_upfront_posts_data.php:197
-#: elements/upfront-posts/lib/class_upfront_posts_data.php:217
-#: elements/upfront-tabs/lib/utabs.php:118
-msgid "Inhalt"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:90
@@ -3223,6 +3242,7 @@ msgid "Der Bereich, der das Beitragsbild enthält"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:190
+#: elements/upfront-youtube/lib/uyoutube.php:362
 msgid "Thumbnail-Bild"
 msgstr ""
 
@@ -3759,23 +3779,23 @@ msgid "Sticky-Beiträge ausschließen"
 msgstr ""
 
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:241
-#: elements/upfront-youtube/lib/uyoutube.php:164
+#: elements/upfront-youtube/lib/uyoutube.php:314
 msgid "Thumbnail-Größe"
 msgstr ""
 
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:242
-#: elements/upfront-youtube/lib/uyoutube.php:183
+#: elements/upfront-youtube/lib/uyoutube.php:358
 msgid "Thumbnail"
 msgstr ""
 
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:243
-#: elements/upfront-social-media/lib/upfront-social-media.php:153
+#: elements/upfront-social-media/lib/upfront-social-media.php:195
 #: library/servers/class_upfront_editor_l10n_server.php:848
 msgid "Mittel"
 msgstr ""
 
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:244
-#: elements/upfront-social-media/lib/upfront-social-media.php:154
+#: elements/upfront-social-media/lib/upfront-social-media.php:196
 msgid "Groß"
 msgstr ""
 
@@ -4127,83 +4147,127 @@ msgstr ""
 msgid "Bist Du sicher, dass Du diese Folie löschen möchtest?"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:142
+#: elements/upfront-social-media/lib/upfront-social-media.php:180
 #: library/servers/class_upfront_presets_server.php:661
 msgid "Social"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:143
+#: elements/upfront-social-media/lib/upfront-social-media.php:181
 msgid "Soziale Netzwerke"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:144
+#: elements/upfront-social-media/lib/upfront-social-media.php:182
 msgid "Social-Media-Einstellungen"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:145
+#: elements/upfront-social-media/lib/upfront-social-media.php:183
 msgid "Verwendung"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:146
+#: elements/upfront-social-media/lib/upfront-social-media.php:184
 msgid "Teilen"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:147
+#: elements/upfront-social-media/lib/upfront-social-media.php:185
 msgid "Profil-Links"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:148
+#: elements/upfront-social-media/lib/upfront-social-media.php:186
 msgid "Dienste"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:150
+#: elements/upfront-social-media/lib/upfront-social-media.php:188
+msgid "Social-Links"
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:189
+msgid "Hintergrundfarbe der Links"
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:190
+msgid "Symbol- und Textfarbe"
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:191
+msgid "Rahmen der Links"
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:192
 #: library/admin/class_upfront_admin_codepen.php:85
 #: library/servers/class_upfront_editor_l10n_server.php:496
 msgid "Größe"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:151
+#: elements/upfront-social-media/lib/upfront-social-media.php:193
 msgid "Form"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:152
+#: elements/upfront-social-media/lib/upfront-social-media.php:194
 msgid "Klein"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:155
+#: elements/upfront-social-media/lib/upfront-social-media.php:197
 msgid "Eckig"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:156
+#: elements/upfront-social-media/lib/upfront-social-media.php:198
 msgid "Gerundet"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:157
+#: elements/upfront-social-media/lib/upfront-social-media.php:199
 msgid "Rund"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:158
+#: elements/upfront-social-media/lib/upfront-social-media.php:200
 msgid "Bitte wähle mindestens einen Dienst."
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:159
+#: elements/upfront-social-media/lib/upfront-social-media.php:201
 msgid "Bitte hinterlege eine Profil-URL."
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:161
+#: elements/upfront-social-media/lib/upfront-social-media.php:202
+msgid "Mastodon-Instanz für Teilen"
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:203
+msgid "Gib deine Mastodon-Instanz an, zum Beispiel https://mastodon.social."
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:204
+msgid "Bitte gib eine gültige HTTPS-Mastodon-Instanz an."
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:206
 msgid "Social-Container"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:162
+#: elements/upfront-social-media/lib/upfront-social-media.php:207
 msgid "Enthält alle Social-Media-Links"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:163
+#: elements/upfront-social-media/lib/upfront-social-media.php:208
 msgid "Social-Link"
 msgstr ""
 
-#: elements/upfront-social-media/lib/upfront-social-media.php:164
+#: elements/upfront-social-media/lib/upfront-social-media.php:209
 msgid "Ein einzelner Social-Media-Link"
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:210
+msgid "Social-Symbol"
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:211
+msgid "Das Symbol innerhalb eines Social-Links."
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:212
+msgid "Leerer Social-Bereich"
+msgstr ""
+
+#: elements/upfront-social-media/lib/upfront-social-media.php:213
+msgid "Der Hinweis, wenn keine Dienste ausgewählt sind."
 msgstr ""
 
 #: elements/upfront-spacer/lib/upfront_spacer.php:27
@@ -4322,6 +4386,7 @@ msgid "Doppelklick zum Bearbeiten des Textes"
 msgstr ""
 
 #: elements/upfront-text/lib/upfront_text.php:137
+#: elements/upfront-youtube/lib/uyoutube.php:325
 #: library/servers/class_upfront_presets_server.php:621
 #: library/servers/class_upfront_presets_server.php:631
 msgid "Rahmen"
@@ -4550,145 +4615,341 @@ msgstr ""
 msgid "Wir konnten keine Felder für das ausgewählte Widget finden. Etwas könnte nicht stimmen."
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:141
-#: library/servers/class_upfront_editor_l10n_server.php:575
-#: library/servers/class_upfront_presets_server.php:666
-msgid "YouTube"
+#: elements/upfront-youtube/lib/uyoutube.php:272
+#: library/servers/class_upfront_editor_l10n_server.php:621
+msgid "Video"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:142
+#: elements/upfront-youtube/lib/uyoutube.php:273
 msgid "Gib die YouTube-Video-URL ein"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:143
+#: elements/upfront-youtube/lib/uyoutube.php:274
 msgid "YouTube URL"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:144
+#: elements/upfront-youtube/lib/uyoutube.php:275
 msgid "Go"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:145
-msgid "YouTube-Einstellungen"
+#: elements/upfront-youtube/lib/uyoutube.php:276
+#: elements/upfront-youtube/lib/uyoutube.php:320
+msgid "Video-Einstellungen"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:146
+#: elements/upfront-youtube/lib/uyoutube.php:277
+#: library/servers/class_upfront_editor_l10n_server.php:622
+msgid "Videoquelle"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:278
+msgid "Eigene Mediathek"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:279
+msgid "YouTube (externer Fallback)"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:280
+msgid "Vimeo (externer Anbieter)"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:281
+msgid "Video aus der Mediathek wählen oder hochladen"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:282
+msgid "Noch kein Video ausgewählt. Lade eines hoch oder wähle eines aus der Mediathek."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:283
+msgid "Gib eine gültige HTTPS-Video-URL des gewählten Anbieters ein."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:284
+#: library/servers/class_upfront_editor_l10n_server.php:695
+msgid "Video auswählen"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:286
+msgid "Vimeo-Video-URL"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:287
+msgid "https://vimeo.com/..."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:288
+msgid "Bitte gib eine gültige HTTPS-Vimeo-Video-URL ein."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:289
+msgid "Bitte gib eine gültige HTTPS-YouTube-Video-URL ein."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:291
+msgid "Im Element"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:292
+msgid "Vollbild-Overlay"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:293
+msgid "Video schließen"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:294
 msgid "ERSCHEINUNGSBILD"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:147
+#: elements/upfront-youtube/lib/uyoutube.php:295
 msgid "Videotitel begrenzen auf"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:148
+#: elements/upfront-youtube/lib/uyoutube.php:296
 msgid "Zeichen."
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:149
+#: elements/upfront-youtube/lib/uyoutube.php:297
 msgid "Anzeigestil:"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:151
+#: elements/upfront-youtube/lib/uyoutube.php:299
 msgid "Liste"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:152
+#: elements/upfront-youtube/lib/uyoutube.php:300
 msgid "Erstes Video zu den Thumbnails hinzufügen"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:153
+#: elements/upfront-youtube/lib/uyoutube.php:301
 msgid "Video beim Laden der Seite abspielen"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:154
+#: elements/upfront-youtube/lib/uyoutube.php:302
 #: library/servers/class_upfront_editor_l10n_server.php:739
 msgid "Schleife"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:155
+#: elements/upfront-youtube/lib/uyoutube.php:303
 msgid "Vollbild erlauben"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:156
-msgid "YouTube-Inhalte bis zur ausdrücklichen Zustimmung blockieren"
+#: elements/upfront-youtube/lib/uyoutube.php:304
+msgid "Externe Videos erst nach ausdrücklicher Zustimmung laden"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:157
-msgid "Externer Inhalt von YouTube"
+#: elements/upfront-youtube/lib/uyoutube.php:305
+msgid "Externer Videoinhalt"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:158
-msgid "Beim Laden des Videos werden Daten an YouTube übertragen. Bitte bestätige, dass Du diesen Inhalt laden möchtest."
+#: elements/upfront-youtube/lib/uyoutube.php:306
+msgid "Beim Laden werden Daten an den jeweiligen Videoanbieter übertragen. Bitte bestätige, dass du diesen Inhalt laden möchtest."
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:159
-msgid "YouTube-Video laden"
+#: elements/upfront-youtube/lib/uyoutube.php:307
+msgid "Externes Video laden"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:160
-msgid "Video direkt auf YouTube öffnen"
+#: elements/upfront-youtube/lib/uyoutube.php:308
+msgid "Video direkt beim Anbieter öffnen"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:161
-msgid "JavaScript ist deaktiviert. Du kannst das Video direkt auf YouTube öffnen."
+#: elements/upfront-youtube/lib/uyoutube.php:309
+msgid "JavaScript ist deaktiviert. Du kannst das Video direkt beim Anbieter öffnen."
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:162
+#: elements/upfront-youtube/lib/uyoutube.php:310
 msgid "Wiedergabe"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:163
+#: elements/upfront-youtube/lib/uyoutube.php:311
 msgid "Video abspielen"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:165
+#: elements/upfront-youtube/lib/uyoutube.php:312
+msgid "YouTube-Video"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:313
+msgid "Vimeo-Video"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:315
 msgid "Schiebe, um die Thumbnails zu skalieren."
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:166
-msgid "VIDEO"
+#: elements/upfront-youtube/lib/uyoutube.php:316
+msgid "YOUTUBE-VIDEOS"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:167
-msgid "Video 1 URL"
+#: elements/upfront-youtube/lib/uyoutube.php:317
+msgid "YouTube-Video-URL"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:168
-#: elements/upfront-youtube/lib/uyoutube.php:176
+#: elements/upfront-youtube/lib/uyoutube.php:318
+#: elements/upfront-youtube/lib/uyoutube.php:331
 msgid "YouTube Video URL"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:169
+#: elements/upfront-youtube/lib/uyoutube.php:319
 msgid "Weiteres Video hinzufügen"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:172
+#: elements/upfront-youtube/lib/uyoutube.php:322
+msgid "Videobereich"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:324
+#: library/servers/class_upfront_editor_l10n_server.php:318
+#: library/servers/class_upfront_editor_l10n_server.php:334
+msgid "Textfarbe"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:327
 msgid "Bitte gib eine gültige YouTube-Video-URL ein"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:174
+#: elements/upfront-youtube/lib/uyoutube.php:329
 #: library/media/class_upfront_media_server.php:150
 msgid "Videos"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:179
+#: elements/upfront-youtube/lib/uyoutube.php:334
 msgid "Globaler Container"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:180
+#: elements/upfront-youtube/lib/uyoutube.php:335
 msgid "Die Ebene, die alle Inhalte des Elements enthält."
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:181
+#: elements/upfront-youtube/lib/uyoutube.php:336
+msgid "Hauptvideo"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:337
+msgid "Der Bereich mit dem aktuell gewählten Video."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:338
+msgid "Lokales Video"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:339
+msgid "Der Player für Videos aus der Mediathek."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:340
+msgid "Video-Overlay"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:341
+msgid "Die Schaltfläche zum Öffnen eines Videos im Overlay."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:342
+msgid "Video-Vorschaubild"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:343
+msgid "Das Vorschaubild für Videos im Overlay."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:344
+msgid "Video-Play-Symbol"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:345
+msgid "Das Play-Symbol im Video-Overlay."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:346
+msgid "Datenschutz-Hinweis"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:347
+msgid "Der Hinweis vor dem Laden eines externen Videos."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:348
+msgid "Inhalt des Datenschutz-Hinweises"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:349
+msgid "Text und Schaltflächen im Datenschutz-Hinweis."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:350
+msgid "Zustimmungsschaltfläche"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:351
+msgid "Die Schaltfläche zum Laden eines externen Videos."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:352
+msgid "Externer Video-Platzhalter"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:353
+msgid "Der Platzhalter für externe Videos vor dem Abspielen."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:354
+msgid "Externe Video-Schaltfläche"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:355
+msgid "Die Schaltfläche zum Starten eines externen Videos."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:356
 msgid "Thumbnails-Container"
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:182
+#: elements/upfront-youtube/lib/uyoutube.php:357
 msgid "Die Ebene, die die Thumbnails enthält."
 msgstr ""
 
-#: elements/upfront-youtube/lib/uyoutube.php:184
-msgid "Die Ebene, die das Thumbnail-Bild und den Titel enthält."
+#: elements/upfront-youtube/lib/uyoutube.php:359
+msgid "Ein einzelnes Video-Thumbnail."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:360
+msgid "Thumbnail-Ausschnitt"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:361
+msgid "Der Bildausschnitt eines Video-Thumbnails."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:363
+msgid "Das Bild innerhalb eines Video-Thumbnails."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:364
+msgid "Videotitel"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:365
+msgid "Der Titel eines Videos in der Galerie."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:366
+msgid "Titel des Hauptvideos"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:367
+msgid "Der Titel des aktuell abgespielten Videos."
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:368
+msgid "Hinweis bei fehlendem Video"
+msgstr ""
+
+#: elements/upfront-youtube/lib/uyoutube.php:369
+msgid "Der Hinweis, wenn keine Videoquelle verfügbar ist."
 msgstr ""
 
 #: functions.php:420
@@ -4873,10 +5134,6 @@ msgstr ""
 
 #: library/admin/class_upfront_admin_codepen.php:93
 msgid "Die Vorlage wurde aus dem Theme gelöscht."
-msgstr ""
-
-#: library/admin/class_upfront_admin_codepen.php:94
-msgid "Überschrift"
 msgstr ""
 
 #: library/admin/class_upfront_admin_codepen.php:95
@@ -7155,11 +7412,6 @@ msgstr ""
 msgid "Anker auswählen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:318
-#: library/servers/class_upfront_editor_l10n_server.php:334
-msgid "Textfarbe"
-msgstr ""
-
 #: library/servers/class_upfront_editor_l10n_server.php:319
 #: library/servers/class_upfront_editor_l10n_server.php:335
 msgid "Hintergrundfarbe des Textes"
@@ -7923,10 +8175,6 @@ msgstr ""
 msgid "Akkordion"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:561
-msgid "Gefällt mir Box"
-msgstr ""
-
 #: library/servers/class_upfront_editor_l10n_server.php:568
 #, php-format
 msgid "Zeige %s Ergebnisse für"
@@ -7953,6 +8201,11 @@ msgstr ""
 #: library/servers/class_upfront_presets_server.php:664
 #: library/servers/class_upfront_presets_server.php:670
 msgid "Beitrag"
+msgstr ""
+
+#: library/servers/class_upfront_editor_l10n_server.php:575
+#: library/servers/class_upfront_presets_server.php:666
+msgid "YouTube"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:578
@@ -8086,14 +8339,6 @@ msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:620
 msgid "Einfarbig"
-msgstr ""
-
-#: library/servers/class_upfront_editor_l10n_server.php:621
-msgid "Video"
-msgstr ""
-
-#: library/servers/class_upfront_editor_l10n_server.php:622
-msgid "Videoquelle"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:623
@@ -8327,10 +8572,6 @@ msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:694
 msgid "Bild auswählen"
-msgstr ""
-
-#: library/servers/class_upfront_editor_l10n_server.php:695
-msgid "Video auswählen"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:696

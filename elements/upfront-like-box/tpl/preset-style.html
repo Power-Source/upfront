@@ -1,0 +1,21 @@
+#page .upfront-output-object.<?php echo sanitize_html_class($properties['id']); ?> .upfront-community-card {
+	<?php if (!empty($properties['card-background'])) { ?>background-color: <?php echo esc_attr($properties['card-background']); ?>;<?php } ?>
+	<?php if (!empty($properties['card-text'])) { ?>color: <?php echo esc_attr($properties['card-text']); ?>;<?php } ?>
+	<?php if (!empty($properties['useborder'])) { ?>
+		border: <?php echo esc_attr($properties['borderwidth']); ?>px <?php echo esc_attr($properties['bordertype']); ?> <?php echo esc_attr($properties['bordercolor']); ?>;
+	<?php } else { ?>
+		border: none;
+	<?php } ?>
+	<?php if (!empty($properties['useradius'])) { ?>
+		border-radius: <?php echo esc_attr($properties['borderradius1']); ?>px <?php echo esc_attr($properties['borderradius2']); ?>px <?php echo esc_attr($properties['borderradius4']); ?>px <?php echo esc_attr($properties['borderradius3']); ?>px;
+	<?php } else { ?>
+		border-radius: 0;
+	<?php } ?>
+}
+
+#page .upfront-output-object.<?php echo sanitize_html_class($properties['id']); ?> .upfront-community-card__links a {
+	<?php if (!empty($properties['link-background'])) { ?>background-color: <?php echo esc_attr($properties['link-background']); ?>;<?php } ?>
+	<?php if (!empty($properties['link-text'])) { ?>color: <?php echo esc_attr($properties['link-text']); ?>;<?php } ?>
+}
+
+<?php if (!empty($properties['preset_style'])) { ?><?php echo $properties['preset_style']; ?><?php } ?>

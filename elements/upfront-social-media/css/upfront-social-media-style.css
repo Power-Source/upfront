@@ -52,6 +52,8 @@
 .usocial-threads { --usocial-color: #111; }
 .usocial-bluesky { --usocial-color: #1686f7; }
 .usocial-mastodon { --usocial-color: #6364ff; }
+.usocial-peertube { --usocial-color: #f1680d; }
+.usocial-pixelfed { --usocial-color: #d10067; }
 .usocial-reddit { --usocial-color: #ff4500; }
 .usocial-whatsapp { --usocial-color: #25d366; }
 .usocial-telegram { --usocial-color: #229ed9; }
@@ -104,4 +106,13 @@
 	height: 30px;
 	border: 1px solid #b8c6d1;
 	padding: 4px 7px;
+}
+
+.usocial-settings-panel .usocial-service-row small {
+	color: #596a75;
+}
+
+.usocial-settings-panel .usocial-service-row .usocial-instance-label {
+	display: grid;
+	gap: 5px;
 }
