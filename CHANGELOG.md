@@ -1,10 +1,14 @@
 Change Log
 ============
 
-1.3.10 - 2026-12-03
+1.4.0 - 2026-12-03
 -------------------------------------------------------------------------------
-- Neu: Widgetbereiche unter Design → Widgets anlegen und befüllen; das neue Widgetbereich-Element zeigt die ausgewählte Liste im Layout an.
+- Neu: Widgetbereiche unter Design → Widgets anlegen und benennen; das Widgetbereich-Element bietet Auswahl, Einstellungen, Presets und passende CSS-Selektoren.
 - Fix: Ein vorhandener Widgetbereich verhindert den JavaScript-Fehler der klassischen Widgetverwaltung bei Upfront-Themes.
+- Verbesserung: Die Code-Editor-Toolbar ist kompakter; Datei- und Schriftaktionen liegen griffbereit neben dem Farbpicker, CodePen-Aktionen sind in einem Menü zusammengefasst.
+- Fix: E-Mail-Profile im Social-Element werden als `mailto:`-Links ausgegeben; WhatsApp erhält ein passendes Symbol und wird bei Profil-Links korrekt angezeigt.
+- Fix: Video- und Community-Karten-Presets werden im Editor korrekt kompiliert und greifen sowohl im Editor als auch im Frontend; das Video-Preset wird als „Video“ bezeichnet.
+- Fix: Der Editor berücksichtigt die tatsächliche Inhaltsbreite einer Region bei Raster- und Drop-Berechnungen, damit Elemente dort korrekt platziert werden.
 
 1.3.9 - 2026-12-03
 -------------------------------------------------------------------------------

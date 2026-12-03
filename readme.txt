@@ -6,7 +6,7 @@ Requires at least: 5.0
 Requires CP: 2.7
 Tested up to: 7.1.4
 ClassicPress: 2.7.4
-Stable tag: 1.3.9
+Stable tag: 1.4.0
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -42,8 +42,12 @@ OpenFreeMap funktioniert mit Koordinaten ohne Schlüssel; für die Adresssuche m
 == ChangeLog ==
 
 = 1.4.0 =
-* Neu: Widgetbereiche direkt unter Design → Widgets anlegen und befüllen; das neue Widgetbereich-Element zeigt die ausgewählte Widgetliste im Layout an.
+* Neu: Widgetbereiche lassen sich unter Design → Widgets anlegen und benennen; das Widgetbereich-Element bietet Auswahl, Einstellungen, Presets und passende CSS-Selektoren.
 * Fix: Ein vorhandener Widgetbereich verhindert den JavaScript-Fehler der klassischen Widgetverwaltung bei Upfront-Themes.
+* Verbesserung: Die Code-Editor-Toolbar ist kompakter; Datei- und Schriftaktionen liegen griffbereit neben dem Farbpicker, CodePen-Aktionen sind in einem Menü zusammengefasst.
+* Fix: E-Mail-Profile im Social-Element werden als `mailto:`-Links ausgegeben; WhatsApp erhält ein passendes Symbol und wird bei Profil-Links korrekt angezeigt.
+* Fix: Video- und Community-Karten-Presets werden im Editor korrekt kompiliert und greifen sowohl im Editor als auch im Frontend; das Video-Preset wird als „Video“ bezeichnet.
+* Fix: Der Editor berücksichtigt die tatsächliche Inhaltsbreite einer Region bei Raster- und Drop-Berechnungen, damit Elemente dort korrekt platziert werden.
 
 = 1.3.9 =
 * Neu: Karten-Element und Regionshintergründe verwenden MapLibre mit OpenFreeMap, Geoapify oder MapTiler statt Google Maps. OpenFreeMap benötigt keinen Schlüssel; die Adresssuche ist mit Geoapify oder MapTiler und entsprechendem Schlüssel verfügbar.

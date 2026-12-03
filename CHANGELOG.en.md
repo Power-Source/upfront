@@ -1,10 +1,14 @@
 Change Log
 ==========
 
-1.3.10 - 2026-12-03
+1.4.0 - 2026-12-03
 -------------------------------------------------------------------------------
-- New: Create and populate widget areas under Appearance → Widgets and display a selected area with the new widget-area element.
+- New: Create and name widget areas under Appearance → Widgets; the widget-area element provides selection, settings, presets, and matching CSS selectors.
 - Fix: A default widget area prevents the classic widget screen's JavaScript error with Upfront themes.
+- Improvement: The code-editor toolbar is more compact; file and font actions sit beside the color picker, and CodePen actions are grouped in a menu.
+- Fix: Social email profiles use `mailto:` links; WhatsApp has a matching icon and displays correctly for profile links.
+- Fix: Video and community-card presets compile correctly in the editor and apply in both editor and frontend; the video preset is labeled “Video”.
+- Fix: The editor uses a region's actual content width for grid and drop calculations, improving element placement.
 
 1.3.9 - 2026-12-03
 -------------------------------------------------------------------------------
