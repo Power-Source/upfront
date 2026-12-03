@@ -6,7 +6,7 @@ var ps = require('../main');
 
 if (typeof define === 'function' && define.amd) {
   // AMD
-  define(ps);
+  define('scripts/perfect-scrollbar/perfect-scrollbar-library', ps);
 } else {
   // Add to a global object.
   window.PerfectScrollbar = ps;

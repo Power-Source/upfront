@@ -1,7 +1,7 @@
 Change Log
 ============
 
-Noch nicht veröffentlicht
+1.3.8 - 2026-11-15
 -------------------------------------------------------------------------------
 - Fix: Das Multisite-Menü der Admin-Leiste zieht Seiten auf kleinen Bildschirmen bei langen Website-Namen nicht mehr über die Bildschirmbreite hinaus.
 - Fix: Videos mit aktiviertem Autostart starten stumm, damit Browser die automatische Wiedergabe erlauben; der Ton kann bei Videos mit Steuerung eingeschaltet werden.

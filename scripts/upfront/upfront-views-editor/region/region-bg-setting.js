@@ -194,11 +194,40 @@
 							var collection = this.model.collection,
 								prev_title = this.model.get('title'),
 								prev_name = this.model.get('name'),
-								title = $.trim(this.get_value().replace(/[^A-Za-z0-9\s_-]/g, '')), // strict filtering to prevent unwanted character
+								is_global = this.model.get('scope') == 'global',
+								title = $.trim(is_global ? this.get_value() : this.get_value().replace(/[^A-Za-z0-9\s_-]/g, '')), // strict filtering to prevent unwanted character
 								name = title.toLowerCase().replace(/\s/g, '-'),
 								new_title, sub_regions, region_css
 							;
 							if ( prev_title != title ) {
+								if ( is_global ) {
+									if ( !title ) {
+										this.set_value(prev_title);
+										return;
+									}
+
+									var model = this.model;
+									Upfront.Util.post({
+										action: 'upfront_rename_scoped_region',
+										scope: 'global',
+										name: prev_name,
+										title: title,
+										storage_key: _upfront_save_storage_key
+									}).done(function () {
+										model.set({title: title}, {silent: true});
+										$region_name.find('.upfront-region-name-edit-value').text(title);
+										model.get('properties').trigger('change');
+
+										var global_region = Upfront.data.global_regions
+											? _.findWhere(Upfront.data.global_regions, {name: prev_name})
+											: false;
+										if ( global_region ) global_region.title = title;
+									}).fail(function () {
+										Upfront.Views.Editor.notify(Upfront.Settings.l10n.global.application.saving_error, 'error');
+									});
+									return;
+								}
+
 								// Check if the region name exists
 								if ( collection.get_by_name(name) ) {
 									new_title = collection.get_new_title(title + " ", 2);
@@ -284,7 +313,7 @@
 						compact: true,
 						classname: 'upfront-region-bg-setting-name-save',
 						on_click: function () {
-							//region_name.trigger('blur');
+							region_name.trigger('blur');
 							$region_name.find('.upfront-region-bg-setting-name-wrap').show();
 							$region_auto.show();
 							$region_name.find('.upfront-region-bg-setting-name-edit').hide();
@@ -347,10 +376,7 @@
 					// Make panels un-editable.
 					me.toggle_editable_region_panels(false);
 					$region_name.find('.upfront-region-bg-setting-name-edit').show();
-					if ( me.model.get('scope') != 'global' )
-						region_name.get_field().prop('disabled', false).trigger('focus').select();
-					else
-						region_name.get_field().prop('disabled', true);
+					region_name.get_field().prop('disabled', false).trigger('focus').select();
 				});
 				//}
 
@@ -406,6 +432,31 @@
 							// Re-toggle editing
 							Upfront.Events.trigger('command:region:edit_toggle', false);
 							Upfront.Events.trigger('command:region:edit_toggle', true);
+						}
+					}),
+					content_width = new Fields.Number({
+						model: this.model,
+						name: 'content_width',
+						default_value: this.model.get_property_value_by_name('content_width') || '',
+						label: l10n.region_content_width,
+						label_style: 'inline',
+						min: 1,
+						max: 100,
+						step: 1,
+						suffix: '%',
+						change: function () {
+							var value = this.get_value();
+							if (value === '') {
+								me.model.remove_property('content_width');
+								return;
+							}
+
+							value = Number(value);
+							if (!isFinite(value)) return;
+
+							value = Math.min(100, Math.max(1, Math.round(value)));
+							me.model.set_property('content_width', value);
+							this.set_value(value);
 						}
 					}),
 					// backward compatible with old nav_region property
@@ -492,6 +543,8 @@
 				;
 
 				if ( !is_responsive && this.model.is_main() ) {
+					content_width.render();
+					$content.find('.upfront-region-bg-setting-content-width').append(content_width.$el);
 					region_type.render();
 					$region_type.append(region_type.$el);
 					region_nav.render();

@@ -1,7 +1,7 @@
 Change Log
 ==========
 
-Unreleased
+1.3.8 - 2026-11-15
 -------------------------------------------------------------------------------
 - Fix: Long site names in the multisite admin-bar menu no longer make pages overflow on small screens.
 - Fix: Videos with autoplay enabled start muted so browsers can allow automatic playback; audio can be enabled using the video controls.

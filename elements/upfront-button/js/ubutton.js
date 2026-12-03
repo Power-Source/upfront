@@ -389,7 +389,9 @@ Upfront.Application.LayoutEditor.add_object("Button", {
 	"Element": ButtonElement,
 	"Settings": ButtonSettings,
 	cssSelectors: {
-		'.upfront_cta': {label: l10n.css.container_label, info: l10n.css.container_info}
+		'.upfront_cta': {label: l10n.element_name},
+		'.upfront_cta:hover': {label: l10n.element_name + ':hover'},
+		'.upfront_cta:focus': {label: l10n.element_name + ':focus'}
 	},
 	cssSelectorsId: Upfront.data.ubutton.defaults.type
 });

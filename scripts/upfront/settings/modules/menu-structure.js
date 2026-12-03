@@ -21,11 +21,11 @@
 				var me = this;
 				this.options = options || {};
 
-				this.listenTo(this.model.get('properties'), 'change', function() {
-					me.reloadItems();
+				this.listenTo(this.model.get('properties'), 'change', function(property) {
+					if (property && property.get('name') === 'menu_id') me.reloadItems();
 				});
 
-				Upfront.Events.on('menu_element:edit', function(menuData) {
+				this.listenTo(Upfront.Events, 'menu_element:edit', function() {
 					me.reloadItems();
 				});
 
@@ -105,6 +105,8 @@
 
 				promise
 					.done(function (response) {
+						me._drop_promise(args);
+						if (String(me.menuId) !== args.data) return;
 						me.menuItems = response.data || [];
 						_.each(me.menuItems, function(itemOptions, index) {
 							var menuStructureItem = new MenuStructureItem({
@@ -122,9 +124,9 @@
 							me.model.trigger('change'); // do not trigger change on this.model.get('properties') it will cause endless recursion
 						// this is needed for menu element to re-render on item position change
 						me.render();
-						me._drop_promise(args); // And pop it off the stack once we're done
 					})
 					.fail(function (response) {
+						me._drop_promise(args);
 						Upfront.Util.log("Error loading menu items");
 					})
 				;
@@ -170,7 +172,7 @@
 				if (this.sortingInProggres === true) return;
 				// highlight all sortables
 				var $items = this.$el.find('.menu-structure-module-item'),
-					hoveredItem = $(event.target).parent(),
+					hoveredItem = $(event.currentTarget).parent(),
 					addedChildren = false,
 					me = this,
 					hoveredItemDepth;
@@ -204,7 +206,7 @@
 				});
 				this.$el.find('.hovered-item-group-member').wrapAll('<div class="menu-structure-sortable-item"></div>');
 
-				this.$el.sortable({
+				this.$el.find('.menu-structure-body').sortable({
 					axis: "y",
 					items: '.menu-structure-sortable-item',
 					start: function(event, ui) {
@@ -233,7 +235,7 @@
 				$hoveredItems.unwrap();
 				$hoveredItems.removeClass('hovered-item-group-member');
 				$items.removeClass('menu-structure-sortable-item');
-				this.$el.sortable('destroy');
+				this.$el.find('.menu-structure-body').sortable('destroy');
 			},
 
 			watchItemDepth: function(movedItem) {
@@ -410,6 +412,7 @@
 
 			addItem: function() {
 				var me = this,
+					menuId = this.menuId,
 					newItem = {
 						'menu-item-object': 'custom',
 						'menu-item-parent-id': 0,
@@ -417,39 +420,24 @@
 						'menu-item-target': '',
 						'menu-item-title': 'New Item',
 						'menu-item-type': 'custom',
-						'menu-item-url': ''
+						'menu-item-url': '',
+						'menu-item-status': 'publish'
 					};
 
 				Upfront.Util.post({
 					action: 'upfront_update_single_menu_item',
-					menuId: this.menuId,
+					menuId: menuId,
 					menuItemData: newItem
 				}).done(
 					function(response) {
-						newItem['menu-item-db-id'] = response.data.itemId;
-						newItem['menu-item-object-id'] = response.data.itemId + '';
-
-						// Gotta do this to save item now with id to make it published
-						Upfront.Util.post({
-							action: 'upfront_update_single_menu_item',
-							menuId: me.menuId,
-							menuItemData: newItem
-						}).done(function() {
-							me.model.get_property_value_by_name('menu_items').unshift(newItem);
-							me.model.get('properties').trigger('change');
-
-							/**
-							 * This will flag the settings panel to scroll down
-							 * to the position of the newly added menu item i.e.,
-							 * at the bottom of the list
-							 */
-							scrollDown = true;
-						});
-
+						if (String(me.menuId) !== String(menuId)) return;
+						scrollDown = true;
+						me.reloadItems();
 					}
 				).fail(
 					function(response) {
 						Upfront.Util.log('Failed saving menu items.');
+						Upfront.Views.Editor.notify(Upfront.Settings.l10n.global.application.saving_error, 'error');
 					}
 				);
 

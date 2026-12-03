@@ -632,6 +632,12 @@ class Upfront_newMenuSetting extends Upfront_Server {
 		if (!isset($item_data['menu-item-db-id'])) $item_data['menu-item-db-id'] = 0;
 
 		$itemId = wp_update_nav_menu_item(intval($menuId), intval($item_data['menu-item-db-id']), $item_data);
+		if (is_wp_error($itemId)) {
+			$this->_out(new Upfront_JsonResponse_Error($itemId->get_error_message()));
+		}
+		if (!$itemId) {
+			$this->_out(new Upfront_JsonResponse_Error(Upfront_UnewnavigationView::_get_l10n('cant_update')));
+		}
 		$this->_out(new Upfront_JsonResponse_Success(array('itemId' => $itemId)));
 	}
 }

@@ -274,7 +274,12 @@ define([
 				$editor.show();
 
 				this.resizeHandler = this.resizeHandler || function () {
-					$editor.width($(window).width() - $('#sidebar-ui').width() -1);
+					var $sidebar = $('#sidebar-ui'),
+						left = $sidebar.length ? $sidebar.offset().left + $sidebar.outerWidth() : 0;
+					$editor.css({
+						left: left,
+						width: $(window).width() - left - 1
+					});
 				};
 				$(window).on('resize', this.resizeHandler);
 				this.resizeHandler();
@@ -367,15 +372,65 @@ define([
 					me.editors[syntax].resize();
 					me.currentEditor = me.editors[syntax];
 
-					if(syntax == 'script') {
-						$editor.find('upfront-css-image').hide();
-					} else {
-						$editor.find('upfront-css-image').show();
+					$editor.find('.upfront-css-image').toggle(syntax !== 'script');
+				});
+
+				$editor.find('.upfront_code-file-load').on('click', function(e){
+					e.preventDefault();
+					$editor.find('.upfront_code-file-input').trigger('click');
+				});
+				$editor.find('.upfront_code-file-input').on('change', function(){
+					var input = this,
+						file = input.files && input.files[0],
+						syntax = false,
+						reader;
+
+					if (!file) return;
+					if (/\.html?$/i.test(file.name)) syntax = 'markup';
+					else if (/\.css$/i.test(file.name)) syntax = 'style';
+					else if (/\.js$/i.test(file.name)) syntax = 'script';
+					if (!syntax) {
+						me.showCodepenStatus(l10n.errors.file_type, true);
+						input.value = '';
+						return;
+					}
+
+					reader = new FileReader();
+					reader.onload = function(event){
+						var value = event.target.result;
+						if (typeof value !== 'string') {
+							me.showCodepenStatus(l10n.errors.file_read, true);
+							input.value = '';
+							return;
+						}
+
+						if (!me.editors || !me.editors[syntax]) {
+							input.value = '';
+							return;
+						}
+
+						me.editors[syntax].setValue(value, -1);
+						me.property(syntax, value, false);
+						$editor.find('.upfront_code-switch[data-for="' + syntax + '"]').trigger('click');
+						me.showCodepenStatus(l10n.template.file_loaded);
+						input.value = '';
+					};
+					reader.onerror = function(){
+						me.showCodepenStatus(l10n.errors.file_read, true);
+						input.value = '';
+					};
+					try {
+						reader.readAsText(file);
+					} catch (error) {
+						me.showCodepenStatus(l10n.errors.file_read, true);
+						input.value = '';
 					}
 				});
 
+				this.prepareFontPicker($editor);
+
 				//save edition
-				$editor.find('button').on('click', function(e){
+				$editor.find('button.upfront_code-save').on('click', function(e){
 					var has_errors = false;
 					_.each(me.editors, function(editor, type){
 						var value = editor.getValue(),
@@ -394,6 +449,7 @@ define([
 					me.$("section.upfront_code-element").replaceWith(me.get_content_markup()).end();
 					me.is_editing = false;
 					me.destroyEditor();
+					me.trigger("code:model:updated");
 				});
 
 				$editor.find('.upfront_code-codepen-export').on('click', function (e) {
@@ -646,6 +702,30 @@ define([
 				$editor.find(".upfront-css-color").empty().append(fld.$el);
 			},
 
+			prepareFontPicker: function ($editor) {
+				var fonts = Upfront.Views.Editor.Fonts.theme_fonts_collection.get_fonts_for_select(),
+					$select = $editor.find('.upfront_code-font-select'),
+					me = this;
+
+				_.each(fonts, function (font) {
+					if (!font.value) return;
+					$('<option></option>')
+						.val(font.value)
+						.text(font.label || font.value)
+						.appendTo($select);
+				});
+
+				$editor.find('.upfront_code-font-insert').on('click', function (e) {
+					var font = $select.val();
+					e.preventDefault();
+					if (!font) return;
+					font = font.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+					$editor.find('.upfront_code-switch[data-for="style"]').trigger('click');
+					me.editors.style.insert('font-family: "' + font + '";');
+					me.editors.style.focus();
+				});
+			},
+
 			open_theme_image_picker: function () {
 				return this._open_image_picker({themeImages: true});
 			},
@@ -696,15 +776,21 @@ define([
 			},
 
 			destroyEditor: function () {
-				var me = this;
-				if (this.editors && this.editors.length) {
+				if (this.timers) {
+					_.each(this.timers, function (timer) {
+						clearTimeout(timer);
+					});
+					this.timers = {};
+				}
+				if (this.editors) {
 					_.each(this.editors, function (ed) {
 						ed.destroy();
 					});
-					me.editors = false;
+					this.editors = false;
 				}
 				this.currentEditor = false;
 				$('#upfront_code-editor').html('').hide();
+				$('#page').css('padding-bottom', 0);
 				$(window).off('resize', this.resizeHandler);
 				this.is_editing = false;
 			},
@@ -734,7 +820,11 @@ define([
 			},
 
 			fallback: function (attribute) {
-				return this.model.get_property_value_by_name(attribute) || Upfront.data.upfront_code.defaults.fallbacks[attribute];
+				var value = this.model.get_property_value_by_name(attribute);
+				return false === value || "undefined" === typeof value || null === value
+					? Upfront.data.upfront_code.defaults.fallbacks[attribute]
+					: value
+				;
 			},
 
 			property: function (name, value, silent) {
@@ -808,7 +898,17 @@ define([
 						})
 						.focus()
 					.end()
-					.find("button").on("click", function () {
+					.find(".upfront_code-switch-to-code").on("click", function (e) {
+						var code_view;
+						e.preventDefault();
+						me.property("markup", me.$el.find("textarea").val(), false);
+						me.property("code_selection_type", "Create", false);
+						me.is_editing = false;
+						code_view = me.codeContainer.render_code_view();
+						code_view.on_edit_settings();
+					})
+					.end()
+					.find("button.upfront_code-embed-save").on("click", function () {
 						me.$el.find("pre code").each(function () {
 							me.update_property.apply(this, [me.model]);
 						});
@@ -821,8 +921,21 @@ define([
 					})
 				;
 			},
+
+			open_code_editor: function () {
+				var code_view;
+				if (!Upfront.Application.user_can_modify_layout()) return false;
+				this.model.set_property("code_selection_type", "Create", true);
+				code_view = this.codeContainer.render_code_view();
+				return code_view.on_edit_settings();
+			},
+
 			fallback: function (attribute) {
-				return this.model.get_property_value_by_name(attribute) || Upfront.data.upfront_code.defaults.fallbacks[attribute];
+				var value = this.model.get_property_value_by_name(attribute);
+				return false === value || "undefined" === typeof value || null === value
+					? Upfront.data.upfront_code.defaults.fallbacks[attribute]
+					: value
+				;
 			},
 
 			getControlItems: function () {

@@ -12,9 +12,16 @@
 				<a class="upfront-css-theme_image upfront-css-image" href="#">{{ l10n.link_theme_image }}</a>
 				<a class="upfront-css-media_image upfront-css-image" href="#">{{ l10n.link_image }}</a>
 				<div class="upfront-css-color"></div>
+				<span class="upfront_code-validation-note">{{ l10n.validation_note }}</span>
 				<div class="upfront_code-jsalert error javascript"><i class="upfront-icon-button" title="{{ l10n.code_error }}"></i></div>
 				<a class="upfront-css-close" href="#">{{ l10n.close }}</a>
 				<div class="upfront_code-codepen-actions">
+					<button type="button" class="upfront_code-file-load">{{ l10n.file_load }}</button>
+					<input type="file" class="upfront_code-file-input" accept=".html,.htm,.css,.js" aria-label="{{ l10n.file_load }}">
+					<select class="upfront_code-font-select" aria-label="{{ l10n.font_family }}">
+						<option value="">{{ l10n.font_family }}</option>
+					</select>
+					<button type="button" class="upfront_code-font-insert">{{ l10n.insert_font }}</button>
 					<select class="upfront_code-codepen-templates" aria-label="{{ l10n.codepen_load }}">
 						<option value="">{{ l10n.codepen_load }}</option>
 					</select>
@@ -34,7 +41,7 @@
 				<div class="upfront_code-editor-section upfront_code-script">
 					<div class="upfront_code-ace" data-type="script" >{{script}}</div>
 				</div>
-				<button>{{ l10n.save }}</button>
+				<button type="button" class="upfront_code-save">{{ l10n.save }}</button>
 			</div>
 		</div>
 </div>
@@ -43,7 +50,8 @@
 	<section class="upfront_code-editor-simple">
 		<h3>{{ l10n.paste_your_code }}</h3>
 		<textarea class="upfront_code-markup" data-type="markup" title="{{ l10n.paste_your_code }}">{{ markup }}</textarea>
-		<button>{{ l10n.save }}</button>
+		<button type="button" class="upfront_code-embed-save">{{ l10n.save }}</button>
+		<button type="button" class="upfront_code-switch-to-code">{{ l10n.switch_to_code }}</button>
 	</section>
 </div>
 

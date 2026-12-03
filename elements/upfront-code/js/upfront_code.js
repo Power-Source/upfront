@@ -12,26 +12,41 @@ var l10n = Upfront.Settings.l10n.code_element;
 
 var CodeView = Upfront.Views.ObjectView.extend({
 	on_render: function () {
-		var type = this.model.get_property_value_by_name("code_selection_type"),
-			me = this,
-			view = false
-		;
-		this.$el.empty().append("Loading...");
-		upfrontrjs = window.upfrontrjs || {
-			define: define,
-			require: require,
-			requirejs: requirejs
-		};
-		upfrontrjs.require([
-			Upfront.Settings.ace_url
-		], function () {
-			if (!type) view = me.render_initial_view();
-			else view = me.render_code_view();
-		});
+		if (!this.model.get_property_value_by_name("code_selection_type")) {
+			this.render_initial_view();
+		} else {
+			this.render_code_view();
+		}
 		if (!this.parent_module_view.$el.data("dragHandler")) {
 			this.parent_module_view.$el.on('dragstart', this.cover_iframes);
 			this.parent_module_view.$el.data("dragHandler", true);
 		}
+	},
+
+	loadAce: function (callback) {
+		var me = this,
+			upfrontrjs = window.upfrontrjs || {
+				define: define,
+				require: require,
+				requirejs: requirejs
+			}
+		;
+		if (window.ace && window.ace.edit) {
+			callback();
+			return;
+		}
+		this.$el.empty().append("Loading...");
+		upfrontrjs.require([
+			Upfront.Settings.ace_url
+		], function () {
+			if (!window.ace || !window.ace.edit) {
+				me.$el.text(l10n.errors.editor_load);
+				return;
+			}
+			callback();
+		}, function () {
+			me.$el.text(l10n.errors.editor_load);
+		});
 	},
 
 	cover_iframes: function (e, ui) {
@@ -46,6 +61,7 @@ var CodeView = Upfront.Views.ObjectView.extend({
 
 		view.parent_view = this.parent_view;
 		view.parent_module_view = this.parent_module_view;
+		view.codeContainer = this;
 
 		view.on("code:selection:selected", this.render_code_view, this);
 		this.$el.empty().append( view.$el );
@@ -61,12 +77,19 @@ var CodeView = Upfront.Views.ObjectView.extend({
 			Upfront.Util.log("Missing type");
 			return this.render_initial_view();
 		}
+		if ("Create" === type && (!window.ace || !window.ace.edit)) {
+			this.loadAce(function () {
+				self.render_code_view();
+			});
+			return;
+		}
 		var view = new Views[type]({
 			model: this.model
 		});
 
 		view.parent_view = this.parent_view;
 		view.parent_module_view = this.parent_module_view;
+		view.codeContainer = this;
 		view.render();
 
 		view.on("code:model:updated", this.propagate_model_update, this);
@@ -77,6 +100,7 @@ var CodeView = Upfront.Views.ObjectView.extend({
 		// Dynamically bind settings click to view editing action
 		if (view.on_edit) {
 			this.on_settings_click = function () {
+				if (view.open_code_editor) return view.open_code_editor();
 				return view.on_edit();
 			};
 		}
@@ -110,7 +134,7 @@ var CodeView = Upfront.Views.ObjectView.extend({
 		} else {
 			return _([
 					this.createPaddingControl(),
-					this.createControl('settings', l10n.settings, 'on_settings_click')
+					this.createControl('edit', l10n.edit, 'on_settings_click')
 				]);
 		}
 	},

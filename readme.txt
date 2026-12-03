@@ -35,6 +35,14 @@ Füge Designfarben hinzu, pass Typografie an und bearbeite globale Einstellungen
 
 == ChangeLog ==
 
+= 1.3.9 =
+* Fix: Neue Navigationsmenüpunkte werden schneller hinzugefügt und die Menüstruktur lässt sich wieder bedienen und sortieren.
+* Fix: Regionsnamen lassen sich auch bei globalen Regionen wieder direkt in den Regionseinstellungen bearbeiten und werden beim Bestätigen korrekt gespeichert.
+* Fix: Der CSS-Editor bietet für Button-Elemente eigene Selektoren für Normal-, Hover- und Fokuszustand statt eines irreführenden Textcontainer-Eintrags.
+* Verbesserung: Neue Code-Elemente zeigen zuerst die Wahl zwischen eigenem HTML/CSS/JS-Code und Drittanbieter-Code. Ace wird erst für eigene Codebearbeitung geladen; Dateien lassen sich laden, Code wird geprüft und Theme-Schriften können eingefügt werden.
+* Fix: Die Perfect-Scrollbar-Bibliothek registriert ihre RequireJS-Modul-ID eindeutig, damit parallele Ladevorgänge im Editor keinen Konflikt verursachen.
+* Verbesserung: Die Inhaltsbreite einer Region lässt sich prozentual festlegen, ohne die bestehende Full-Width-Einstellung des Regionscontainers oder das Theme-Raster zu verändern.
+
 = 1.3.8 =
 * Fix: Das Multisite-Menü der Admin-Leiste zieht die Seite bei langen Website-Namen auf kleinen Bildschirmen nicht mehr in die Breite.
 * Fix: Videos mit aktiviertem Autostart starten stumm, damit Browser die automatische Wiedergabe erlauben; der Ton kann über die Videosteuerung eingeschaltet werden.

@@ -60,6 +60,10 @@
 .upfront_code-editor-simple textarea {
 	min-height: 80px;
 }
+.upfront_code-editor-simple .upfront_code-switch-to-code {
+	left: 25px;
+	right: auto;
+}
 
 /* Complex */
 .upfront_code-editor.upfront_code-editor-complex textarea {
@@ -112,6 +116,12 @@
 .upfront_code-jsalert .upfront-icon-button:before {
 	margin-top: 7px;
 }
+.upfront_code-validation-note {
+	display: inline-block;
+	margin: 5px 8px;
+	color: #cbe5ff;
+	font-size: 11px;
+}
 
 .upfront_code-codepen-actions {
 	float: right;
@@ -123,6 +133,41 @@
 	text-decoration: none;
 }
 .upfront_code-codepen-actions a:hover {
+	color: #fff;
+}
+.upfront_code-codepen-actions .upfront_code-file-load {
+	position: static;
+	padding: 0;
+	background: none;
+	color: #cbe5ff;
+	font-size: 12px;
+	cursor: pointer;
+}
+.upfront_code-codepen-actions .upfront_code-file-load:hover {
+	background: none;
+	color: #fff;
+}
+.upfront_code-file-input {
+	display: none;
+}
+.upfront_code-codepen-actions .upfront_code-font-select {
+	max-width: 150px;
+	height: 22px;
+	margin: 0 4px 0 8px;
+	border: 1px solid #71879a;
+	background: #fff;
+	color: #26333f;
+}
+.upfront_code-codepen-actions .upfront_code-font-insert {
+	position: static;
+	padding: 0;
+	background: none;
+	color: #cbe5ff;
+	font-size: 12px;
+	cursor: pointer;
+}
+.upfront_code-codepen-actions .upfront_code-font-insert:hover {
+	background: none;
 	color: #fff;
 }
 .upfront_code-codepen-templates {

@@ -87,8 +87,8 @@ var Checker_Js = _.extend({}, Checker, {
 	validate: function () {
 		var ret = true;
 		try {
-			var f = new Function(this.wrap(this._value));
-			f.apply();
+			var compiled = Function(this.wrap(this._value));
+			ret = 'function' === typeof compiled;
 		} catch (e) {
 			this._message = e.message;
 			ret = false;
@@ -123,6 +123,8 @@ var Checker_Html = _.extend({}, Checker, {
 			match;
 
 		while ((match = matcher.exec(source))) {
+			if (!match[1]) continue;
+
 			var tag = match[1].toLowerCase(),
 				line = source.slice(0, match.index).split('\n').length - 1,
 				is_closing = /^<\//.test(match[0]),
@@ -150,6 +152,90 @@ var Checker_Html = _.extend({}, Checker, {
 	}
 });
 
+var Checker_Css = _.extend({}, Checker, {
+	validate: function () {
+		var annotations = this.get_annotations(this._value);
+		if (annotations.length) {
+			this._message = annotations[0].text;
+			return false;
+		}
+		return true;
+	},
+	get_annotations: function (value) {
+		var source = String(value || ''),
+			open = [],
+			annotations = [],
+			quote = false,
+			quote_line = 0,
+			comment_line = 0,
+			line = 0,
+			char,
+			next,
+			expected,
+			i;
+
+		for (i = 0; i < source.length; i++) {
+			char = source.charAt(i);
+			next = source.charAt(i + 1);
+
+			if (quote) {
+				if ('\\' === char) {
+					i++;
+					if ('\n' === source.charAt(i)) line++;
+				} else if (char === quote) {
+					quote = false;
+				} else if ('\n' === char) {
+					line++;
+				}
+				continue;
+			}
+
+			if ('/' === char && '*' === next) {
+				comment_line = line;
+				i++;
+				while (i < source.length && !('*' === source.charAt(i) && '/' === source.charAt(i + 1))) {
+					if ('\n' === source.charAt(i)) line++;
+					i++;
+				}
+				if (i >= source.length) {
+					annotations.push({row: comment_line, column: 0, text: 'Nicht geschlossener CSS-Kommentar', type: 'error'});
+					break;
+				}
+				i++;
+				continue;
+			}
+
+			if ('"' === char || "'" === char) {
+				quote = char;
+				quote_line = line;
+				continue;
+			}
+
+			if ('{' === char || '(' === char || '[' === char) {
+				open.push({char: char, line: line});
+			} else if ('}' === char || ')' === char || ']' === char) {
+				expected = {'}': '{', ')': '(', ']': '['}[char];
+				if (!open.length || open[open.length - 1].char !== expected) {
+					annotations.push({row: line, column: 0, text: 'Unerwartetes schließendes Zeichen ' + char, type: 'error'});
+				} else {
+					open.pop();
+				}
+			}
+
+			if ('\n' === char) line++;
+		}
+
+		if (quote) {
+			annotations.push({row: quote_line, column: 0, text: 'Nicht geschlossener CSS-String', type: 'error'});
+		}
+		_.each(open, function (entry) {
+			annotations.push({row: entry.line, column: 0, text: 'Nicht geschlossener CSS-Block', type: 'error'});
+		});
+
+		return annotations;
+	}
+});
+
 var Syntax = function () {
 	var _types = {
 		"markup": "html",
@@ -158,6 +244,7 @@ var Syntax = function () {
 	};
 	var _checkers = {
 		"markup": _.extend(Checker_Html, {}),
+		"style": _.extend(Checker_Css, {}),
 		"script": _.extend(Checker_Js, {})
 	};
 
