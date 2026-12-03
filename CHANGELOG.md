@@ -1,6 +1,11 @@
 Change Log
 ============
 
+1.3.10 - 2026-12-03
+-------------------------------------------------------------------------------
+- Neu: Widgetbereiche unter Design → Widgets anlegen und befüllen; das neue Widgetbereich-Element zeigt die ausgewählte Liste im Layout an.
+- Fix: Ein vorhandener Widgetbereich verhindert den JavaScript-Fehler der klassischen Widgetverwaltung bei Upfront-Themes.
+
 1.3.9 - 2026-12-03
 -------------------------------------------------------------------------------
 - Neu: Karten-Element und Regionshintergründe verwenden MapLibre mit OpenFreeMap, Geoapify oder MapTiler statt Google Maps. OpenFreeMap benötigt keinen Schlüssel; die Adresssuche ist mit Geoapify oder MapTiler und entsprechendem Schlüssel verfügbar.

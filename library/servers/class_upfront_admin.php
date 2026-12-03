@@ -223,7 +223,7 @@ class Upfront_Server_Admin implements IUpfront_Server {
 						$active_widgets[ $id ][] = $wid;
 					}
 				}
-				Upfront_Cache_Utils::update_option( 'sidebars_widgets', $active_widgets );
+				Upfront_Cache_Utils::update_option( 'sidebars_widgets', $this->preserve_upfront_widgets($active_widgets) );
 			}
 		}
 
@@ -255,11 +255,21 @@ class Upfront_Server_Admin implements IUpfront_Server {
 								$active_widgets[ $id ][] = $wid;
 							}
 						}
-						Upfront_Cache_Utils::update_option( 'sidebars_widgets', $active_widgets );
+						Upfront_Cache_Utils::update_option( 'sidebars_widgets', $this->preserve_upfront_widgets($active_widgets) );
 					}
 				}
 			}
 		}
+	}
+
+	private function preserve_upfront_widgets($sidebars) {
+		$current = get_option('sidebars_widgets', array());
+		if (!is_array($current)) return $sidebars;
+		$ids = array_merge(array_keys(Upfront_Widget_Areas::areas()), array('wp_inactive_widgets'));
+		foreach ($ids as $id) {
+			if (isset($current[$id])) $sidebars[$id] = $current[$id];
+		}
+		return $sidebars;
 	}
 
 	/**

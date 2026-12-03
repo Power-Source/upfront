@@ -41,6 +41,17 @@ The editor shows your website alongside a sidebar. You work directly on the layo
 
 Available elements include galleries, sliders, menus, buttons, posts, and contact forms as well as text and images. Settings vary by element.
 
+### Widget areas
+
+Under **Appearance → Widgets**, create or rename Upfront widget areas and fill
+them with widgets. Drag the **Widget Area** element into a layout and select
+the desired area in its settings. The same area can be used in several places;
+the existing **Widget** element for individual widgets remains available.
+Individual widgets may not support being displayed more than once on one page.
+
+Only empty areas can be removed, and at least one area remains. Elements
+pointing to a removed area show a notice in the editor and no frontend content.
+
 ### Privacy-conscious maps, videos, and community
 
 Upfront offers alternatives to major platforms and lets you choose which external services to use:

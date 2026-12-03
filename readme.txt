@@ -41,6 +41,10 @@ OpenFreeMap funktioniert mit Koordinaten ohne Schlüssel; für die Adresssuche m
 
 == ChangeLog ==
 
+= 1.4.0 =
+* Neu: Widgetbereiche direkt unter Design → Widgets anlegen und befüllen; das neue Widgetbereich-Element zeigt die ausgewählte Widgetliste im Layout an.
+* Fix: Ein vorhandener Widgetbereich verhindert den JavaScript-Fehler der klassischen Widgetverwaltung bei Upfront-Themes.
+
 = 1.3.9 =
 * Neu: Karten-Element und Regionshintergründe verwenden MapLibre mit OpenFreeMap, Geoapify oder MapTiler statt Google Maps. OpenFreeMap benötigt keinen Schlüssel; die Adresssuche ist mit Geoapify oder MapTiler und entsprechendem Schlüssel verfügbar.
 * Neu: Das Video-Element bevorzugt eigene Mediathek-Videos mit Upload und optionalem Vollbild-Overlay; Vimeo und YouTube stehen als externe Quellen mit URL-Prüfung und optionaler Zustimmung bereit.

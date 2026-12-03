@@ -120,12 +120,14 @@ define([
 				var id = canonicalId(service.id),
 					href = mode === 'share' ? me.shareUrl(id, service) : service.url,
 					name = service.name || (registry[id] ? registry[id].name : id);
+				if (mode === 'profile' && id === 'email' && href && href.indexOf(':') === -1) href = 'mailto:' + href;
 				if (!href) {
 					var missingText = mode === 'share' && id === 'mastodon' ? l10n.mastodon_instance_missing : l10n.url_missing;
 					markup += '<span class="upfront-social-icon usocial-missing-url usocial-' + _.escape(id) + '" title="' + _.escape(missingText) + '" aria-label="' + _.escape(missingText) + '">' + me.icon(id) + '<span class="alert-url">!</span></span>';
 					return;
 				}
-				markup += '<a class="upfront-social-icon usocial-' + _.escape(id) + '" href="' + _.escape(href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + _.escape(name) + '">' + me.icon(id) + '</a>';
+				var target = href.indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noopener noreferrer"';
+				markup += '<a class="upfront-social-icon usocial-' + _.escape(id) + '" href="' + _.escape(href) + '"' + target + ' aria-label="' + _.escape(name) + '">' + me.icon(id) + '</a>';
 			});
 			return markup;
 		},
@@ -169,7 +171,11 @@ define([
 			var mode = this.mode(), markup = '<div class="usocial-service-list">';
 			_.each(this.services(), function (service) {
 				markup += '<div class="usocial-service-row"><label><input type="checkbox" value="' + _.escape(service.id) + '"' + (service.active ? ' checked="checked"' : '') + '> <span>' + _.escape(service.name) + '</span></label>';
-				if (mode === 'profile') markup += '<input type="url" data-service="' + _.escape(service.id) + '" value="' + _.escape(service.url || '') + '" placeholder="https://">';
+				if (mode === 'profile') {
+					var inputType = service.id === 'email' ? 'email' : 'url',
+						placeholder = service.id === 'email' ? 'name@example.com' : (service.id === 'whatsapp' ? 'https://wa.me/491701234567' : 'https://');
+					markup += '<input type="' + inputType + '" data-service="' + _.escape(service.id) + '" value="' + _.escape(service.url || '') + '" placeholder="' + placeholder + '">';
+				}
 				if (mode === 'share' && service.id === 'mastodon') {
 					markup += '<label class="usocial-instance-label"><span>' + _.escape(l10n.mastodon_instance) + '</span><input type="url" data-service-instance="' + _.escape(service.id) + '" value="' + _.escape(service.instance || '') + '" placeholder="https://"></label><small>' + _.escape(l10n.mastodon_instance_help) + '</small>';
 				}

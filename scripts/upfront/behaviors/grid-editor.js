@@ -855,7 +855,7 @@ var GridEditor = {
 		ed.main.bottom = main_pos.top + ed.main.$el.outerHeight();
 		ed.main.left = main_pos.left;
 		ed.main.right = main_pos.left + ed.main.$el.outerWidth();
-		var grid_layout_left = $grid_layout.hasClass('upfront-grid-layout-fullwidth')
+		var grid_layout_left = $grid_layout.is('.upfront-grid-layout-fullwidth, .upfront-grid-layout-content-width')
 			? $grid_layout.offset().left
 			: layout_pos.left + ($layout.outerWidth() - (ed.grid.size*ed.col_size))/2;
 		ed.grid_layout = {

@@ -1,22 +1,26 @@
-#page .upfront-output-uyoutube.<?php echo sanitize_html_class($properties['id']); ?> .upfront-youtube-container {
-	<?php if (!empty($properties['video-background'])) { ?>background-color: <?php echo esc_attr($properties['video-background']); ?>;<?php } ?>
-	<?php if (!empty($properties['video-text'])) { ?>color: <?php echo esc_attr($properties['video-text']); ?>;<?php } ?>
+#page .upfront-object.<?php echo $properties['id'] ?> .upfront-youtube-container,
+#page .upfront-output-object.<?php echo $properties['id'] ?> .upfront-youtube-container,
+#page .upfront-output-uyoutube.<?php echo $properties['id'] ?> .upfront-youtube-container {
+	<?php if (!empty($properties['video-background'])) { ?>background-color: <?php echo $properties['video-background'] ?>;<?php } ?>
+	<?php if (!empty($properties['video-text'])) { ?>color: <?php echo $properties['video-text'] ?>;<?php } ?>
 	<?php if (!empty($properties['useborder'])) { ?>
-		border: <?php echo esc_attr($properties['borderwidth']); ?>px <?php echo esc_attr($properties['bordertype']); ?> <?php echo esc_attr($properties['bordercolor']); ?>;
+		border: <?php echo $properties['borderwidth'] ?>px <?php echo $properties['bordertype'] ?> <?php echo $properties['bordercolor'] ?>;
 	<?php } else { ?>
 		border: none;
 	<?php } ?>
 	<?php if (!empty($properties['useradius'])) { ?>
-		border-radius: <?php echo esc_attr($properties['borderradius1']); ?>px <?php echo esc_attr($properties['borderradius2']); ?>px <?php echo esc_attr($properties['borderradius4']); ?>px <?php echo esc_attr($properties['borderradius3']); ?>px;
+		border-radius: <?php echo $properties['borderradius1'] ?>px <?php echo $properties['borderradius2'] ?>px <?php echo $properties['borderradius4'] ?>px <?php echo $properties['borderradius3'] ?>px;
 	<?php } else { ?>
 		border-radius: 0;
 	<?php } ?>
 }
 
-#page .upfront-output-uyoutube.<?php echo sanitize_html_class($properties['id']); ?> .uyoutube-thumbnail {
+#page .upfront-object.<?php echo $properties['id'] ?> .uyoutube-thumbnail,
+#page .upfront-output-object.<?php echo $properties['id'] ?> .uyoutube-thumbnail,
+#page .upfront-output-uyoutube.<?php echo $properties['id'] ?> .uyoutube-thumbnail {
 	<?php if (!empty($properties['useradius'])) { ?>
-		border-radius: <?php echo esc_attr($properties['borderradius1']); ?>px <?php echo esc_attr($properties['borderradius2']); ?>px <?php echo esc_attr($properties['borderradius4']); ?>px <?php echo esc_attr($properties['borderradius3']); ?>px;
+		border-radius: <?php echo $properties['borderradius1'] ?>px <?php echo $properties['borderradius2'] ?>px <?php echo $properties['borderradius4'] ?>px <?php echo $properties['borderradius3'] ?>px;
 	<?php } ?>
 }
 
-<?php if (!empty($properties['preset_style'])) { ?><?php echo $properties['preset_style']; ?><?php } ?>
+<?php if (!empty($properties['preset_style'])) { ?><?php echo $properties['preset_style'] ?><?php } ?>

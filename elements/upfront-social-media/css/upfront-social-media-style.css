@@ -6,7 +6,6 @@
 }
 
 .upfront-social-icon {
-	--usocial-color: #455a64;
 	display: inline-flex;
 	position: relative;
 	box-sizing: border-box;
@@ -14,17 +13,21 @@
 	justify-content: center;
 	width: 32px;
 	height: 32px;
-	background: var(--usocial-color);
-	color: #fff;
+	background: transparent;
+	color: #455a64;
 	text-decoration: none;
 	transition: filter 150ms ease, transform 150ms ease;
 }
 
 .upfront-social-icon:hover,
 .upfront-social-icon:focus {
-	color: #fff;
-	filter: brightness(1.12);
+	filter: brightness(.85);
 	transform: translateY(-1px);
+}
+
+.upfront-social-icon:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
 }
 
 .upfront-button-style-1 .upfront-social-icon { border-radius: 0; }
@@ -36,33 +39,32 @@
 
 .usocial-icon {
 	display: block;
-	width: 58%;
-	height: 58%;
+	width: 76%;
+	height: 76%;
 	fill: currentColor;
 	stroke: currentColor;
 }
 
-.usocial-facebook { --usocial-color: #1877f2; }
-.usocial-twitter { --usocial-color: #111; }
-.usocial-instagram { --usocial-color: #d62976; }
-.usocial-linkedin { --usocial-color: #0a66c2; }
-.usocial-youtube { --usocial-color: #f00; }
-.usocial-pinterest { --usocial-color: #bd081c; }
-.usocial-tiktok { --usocial-color: #111; }
-.usocial-threads { --usocial-color: #111; }
-.usocial-bluesky { --usocial-color: #1686f7; }
-.usocial-mastodon { --usocial-color: #6364ff; }
-.usocial-peertube { --usocial-color: #f1680d; }
-.usocial-pixelfed { --usocial-color: #d10067; }
-.usocial-reddit { --usocial-color: #ff4500; }
-.usocial-whatsapp { --usocial-color: #25d366; }
-.usocial-telegram { --usocial-color: #229ed9; }
-.usocial-github { --usocial-color: #24292f; }
-.usocial-email { --usocial-color: #607d8b; }
+.usocial-facebook { color: #1877f2; }
+.usocial-twitter { color: #111; }
+.usocial-instagram { color: #d62976; }
+.usocial-linkedin { color: #0a66c2; }
+.usocial-youtube { color: #f00; }
+.usocial-pinterest { color: #bd081c; }
+.usocial-tiktok { color: #111; }
+.usocial-threads { color: #111; }
+.usocial-bluesky { color: #1686f7; }
+.usocial-mastodon { color: #6364ff; }
+.usocial-peertube { color: #f1680d; }
+.usocial-pixelfed { color: #d10067; }
+.usocial-reddit { color: #ff4500; }
+.usocial-whatsapp { color: #25d366; }
+.usocial-telegram { color: #229ed9; }
+.usocial-github { color: #24292f; }
+.usocial-email { color: #607d8b; }
 
 .usocial-missing-url {
 	cursor: default;
-	opacity: 0.55;
 }
 
 .alert-url {
@@ -100,7 +102,8 @@
 	gap: 7px;
 }
 
-.usocial-settings-panel .usocial-service-row input[type=url] {
+.usocial-settings-panel .usocial-service-row input[type=url],
+.usocial-settings-panel .usocial-service-row input[type=email] {
 	box-sizing: border-box;
 	width: 100%;
 	height: 30px;

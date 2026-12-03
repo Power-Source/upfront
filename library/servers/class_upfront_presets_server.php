@@ -663,7 +663,7 @@ abstract class Upfront_Presets_Server extends Upfront_Server {
 			'page' => __('Seite', 'upfront'),
 			'post' => __('Beitrag', 'upfront'),
 			'widget' => __('Widget', 'upfront'),
-			'youtube' => __('YouTube', 'upfront'),
+			'youtube' => __('Video', 'upfront'),
 			'margin' => __('Margin', 'upfront'),
 			'text' => __('Text', 'upfront'),
 			'code' => __('Code', 'upfront'),

@@ -441,10 +441,6 @@ msgstr ""
 msgid "Im HTML/CSS/JS-Editor öffnen"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:166
-msgid "Syntaxfehler werden geprüft; JavaScript wird auf der Seite ausgeführt."
-msgstr ""
-
 #: elements/upfront-code/lib/upfront_code.php:167
 #: elements/upfront-image/lib/uimage.php:241
 #: library/servers/class_upfront_editor_l10n_server.php:211
@@ -490,6 +486,10 @@ msgstr ""
 #: elements/upfront-code/lib/upfront_code.php:175
 #: library/admin/class_upfront_admin_codepen.php:265
 msgid "Vorlage speichern"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:175
+msgid "CodePen-Aktionen"
 msgstr ""
 
 #: elements/upfront-code/lib/upfront_code.php:176
@@ -4617,6 +4617,7 @@ msgstr ""
 
 #: elements/upfront-youtube/lib/uyoutube.php:272
 #: library/servers/class_upfront_editor_l10n_server.php:621
+#: library/servers/class_upfront_presets_server.php:666
 msgid "Video"
 msgstr ""
 
@@ -8204,7 +8205,6 @@ msgid "Beitrag"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:575
-#: library/servers/class_upfront_presets_server.php:666
 msgid "YouTube"
 msgstr ""
 

@@ -50,6 +50,7 @@ describe('Sidebar element drag', function () {
 		assert.notEqual(utilSource.indexOf('$layout.innerWidth() / grid.size'), -1);
 		assert.notEqual(columnSizeSource.indexOf('Upfront.Util.grid.get_column_width($layout)'), -1);
 		assert.notEqual(gridSource.indexOf('ed.col_size = ed.get_column_size($grid_layout)'), -1);
+		assert.notEqual(utilSource.indexOf("$layout.hasClass('upfront-grid-layout-content-width')"), -1);
 		assert.notEqual(layoutSource.indexOf('grid_ed.get_column_size($grid_layout)'), -1);
 		assert.notEqual(viewsSource.indexOf("width_to_col(this.$el.width(), false, this.$el.closest('.upfront-grid-layout'))"), -1);
 		assert.equal(outputSource.indexOf("$layout_classes[] = 'upfront-grid-layout-fullwidth'"), -1);

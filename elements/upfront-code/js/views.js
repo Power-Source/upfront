@@ -452,19 +452,12 @@ define([
 					me.trigger("code:model:updated");
 				});
 
-				$editor.find('.upfront_code-codepen-export').on('click', function (e) {
-					e.preventDefault();
-					me.exportToCodepen();
-				});
-
-				$editor.find('.upfront_code-codepen-import').on('click', function (e) {
-					e.preventDefault();
-					me.importFromCodepen();
-				});
-
-				$editor.find('.upfront_code-codepen-save').on('click', function (e) {
-					e.preventDefault();
-					me.saveCodepenLink();
+				$editor.find('.upfront_code-codepen-action').on('change', function () {
+					var action = $(this).val();
+					$(this).val('');
+					if (action === 'import') me.importFromCodepen();
+					else if (action === 'export') me.exportToCodepen();
+					else if (action === 'save') me.saveCodepenLink();
 				});
 
 				$editor.find('.upfront_code-codepen-templates').on('change', function () {

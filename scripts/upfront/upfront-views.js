@@ -1946,7 +1946,7 @@ define([
 				if (false == this.skip_dummy_render() && false === this.is_dummy_rendered) {
 					this.is_dummy_rendered = true;
 					var cached_html = this.model.get_property_value_by_name('cached_html');
-					if (cached_html) {
+					if (cached_html && cached_html.indexOf('{{properties.class}}') === -1) {
 						this.$el.html(cached_html);
 						return;
 					}
@@ -5214,14 +5214,18 @@ define([
 					max_col = width ? Upfront.Util.width_to_col(width) : grid.size,
 					default_breakpoint = Upfront.Views.breakpoints_storage.get_breakpoints().get_default().toJSON(),
 					default_width = (default_breakpoint.columns * grid.column_width),
-					contained_width = Upfront.Application.layout.get_property_value_by_name('contained_region_width') || default_width
+					contained_width = Upfront.Application.layout.get_property_value_by_name('contained_region_width') || default_width,
+					has_content_width
 				;
 				content_width = Number(content_width);
-				if (isFinite(content_width) && content_width >= 1) {
+				has_content_width = isFinite(content_width) && content_width >= 1;
+				if (has_content_width) {
 					this.$layout.css('width', Math.min(100, content_width) + '%');
+					this.$layout.addClass('upfront-grid-layout-content-width');
 				}
 				else {
 					this.$layout.css('width', '');
+					this.$layout.removeClass('upfront-grid-layout-content-width');
 				}
 				if ( type == 'clip' ) {
 					this.$bg.css('max-width', ( contained_width > default_width ? contained_width : default_width ) + 'px');

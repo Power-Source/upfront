@@ -53,4 +53,14 @@ class Upfront_SocialMedia_Test extends WP_UnitTestCase {
 		$this->assertTrue(false !== strpos($html, 'usocial-peertube'));
 		$this->assertTrue(false !== strpos($html, 'usocial-pixelfed'));
 	}
+
+	public function test_profile_email_uses_mailto_without_opening_a_new_tab() {
+		$html = Upfront_SocialMediaView::render_services(
+			array(array('id' => 'email', 'active' => true, 'url' => 'hello@example.test')),
+			'profile'
+		);
+
+		$this->assertTrue(false !== strpos($html, 'href="mailto:hello@example.test"'));
+		$this->assertTrue(false === strpos($html, 'target="_blank"'));
+	}
 }

@@ -1,17 +1,20 @@
-#page .upfront-output-object.<?php echo sanitize_html_class($properties['id']); ?> .upfront-social-icon {
-	<?php if (!empty($properties['icon-background'])) { ?>background: <?php echo esc_attr($properties['icon-background']); ?>;<?php } ?>
-	<?php if (!empty($properties['icon-text'])) { ?>color: <?php echo esc_attr($properties['icon-text']); ?>;<?php } ?>
+#page .upfront-object.<?php echo $properties['id'] ?> .upfront-social-icon,
+#page .upfront-output-object.<?php echo $properties['id'] ?> .upfront-social-icon {
+	<?php if (!empty($properties['icon-background'])) { ?>background: <?php echo $properties['icon-background'] ?>;<?php } ?>
+	<?php if (!empty($properties['icon-text'])) { ?>color: <?php echo $properties['icon-text'] ?>;<?php } ?>
 	<?php if (!empty($properties['useborder'])) { ?>
-		border: <?php echo esc_attr($properties['borderwidth']); ?>px <?php echo esc_attr($properties['bordertype']); ?> <?php echo esc_attr($properties['bordercolor']); ?>;
+		border: <?php echo $properties['borderwidth'] ?>px <?php echo $properties['bordertype'] ?> <?php echo $properties['bordercolor'] ?>;
 	<?php } ?>
 	<?php if (!empty($properties['useradius'])) { ?>
-		border-radius: <?php echo esc_attr($properties['borderradius1']); ?>px <?php echo esc_attr($properties['borderradius2']); ?>px <?php echo esc_attr($properties['borderradius4']); ?>px <?php echo esc_attr($properties['borderradius3']); ?>px;
+		border-radius: <?php echo $properties['borderradius1'] ?>px <?php echo $properties['borderradius2'] ?>px <?php echo $properties['borderradius4'] ?>px <?php echo $properties['borderradius3'] ?>px;
 	<?php } ?>
 }
 
-#page .upfront-output-object.<?php echo sanitize_html_class($properties['id']); ?> .upfront-social-icon:hover,
-#page .upfront-output-object.<?php echo sanitize_html_class($properties['id']); ?> .upfront-social-icon:focus {
-	<?php if (!empty($properties['icon-text'])) { ?>color: <?php echo esc_attr($properties['icon-text']); ?>;<?php } ?>
+#page .upfront-object.<?php echo $properties['id'] ?> .upfront-social-icon:hover,
+#page .upfront-output-object.<?php echo $properties['id'] ?> .upfront-social-icon:hover,
+#page .upfront-object.<?php echo $properties['id'] ?> .upfront-social-icon:focus,
+#page .upfront-output-object.<?php echo $properties['id'] ?> .upfront-social-icon:focus {
+	<?php if (!empty($properties['icon-text'])) { ?>color: <?php echo $properties['icon-text'] ?>;<?php } ?>
 }
 
-<?php if (!empty($properties['preset_style'])) { ?><?php echo $properties['preset_style']; ?><?php } ?>
+<?php if (!empty($properties['preset_style'])) { ?><?php echo $properties['preset_style'] ?><?php } ?>

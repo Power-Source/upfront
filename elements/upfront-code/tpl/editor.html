@@ -12,10 +12,7 @@
 				<a class="upfront-css-theme_image upfront-css-image" href="#">{{ l10n.link_theme_image }}</a>
 				<a class="upfront-css-media_image upfront-css-image" href="#">{{ l10n.link_image }}</a>
 				<div class="upfront-css-color"></div>
-				<span class="upfront_code-validation-note">{{ l10n.validation_note }}</span>
-				<div class="upfront_code-jsalert error javascript"><i class="upfront-icon-button" title="{{ l10n.code_error }}"></i></div>
-				<a class="upfront-css-close" href="#">{{ l10n.close }}</a>
-				<div class="upfront_code-codepen-actions">
+				<div class="upfront_code-editor-actions">
 					<button type="button" class="upfront_code-file-load">{{ l10n.file_load }}</button>
 					<input type="file" class="upfront_code-file-input" accept=".html,.htm,.css,.js" aria-label="{{ l10n.file_load }}">
 					<select class="upfront_code-font-select" aria-label="{{ l10n.font_family }}">
@@ -25,11 +22,19 @@
 					<select class="upfront_code-codepen-templates" aria-label="{{ l10n.codepen_load }}">
 						<option value="">{{ l10n.codepen_load }}</option>
 					</select>
-					<a class="upfront_code-codepen-import" href="#">{{ l10n.codepen_import }}</a>
-					<a class="upfront_code-codepen-export" href="#">{{ l10n.codepen_export }}</a>
-					<a class="upfront_code-codepen-save" href="#">{{ l10n.codepen_save }}</a>
+					<div class="upfront_code-codepen-action-menu">
+						<i class="fa fa-codepen" aria-hidden="true"></i>
+						<select class="upfront_code-codepen-action" aria-label="{{ l10n.codepen_actions }}">
+							<option value="">{{ l10n.codepen_actions }}</option>
+							<option value="import">{{ l10n.codepen_import }}</option>
+							<option value="export">{{ l10n.codepen_export }}</option>
+							<option value="save">{{ l10n.codepen_save }}</option>
+						</select>
+					</div>
 					<span class="upfront_code-codepen-status" aria-live="polite"></span>
 				</div>
+				<div class="upfront_code-jsalert error javascript"><i class="upfront-icon-button" title="{{ l10n.code_error }}"></i></div>
+				<a class="upfront-css-close" href="#">{{ l10n.close }}</a>
 			</div>
 			<div class="upfront-css-body">
 				<div class="upfront_code-editor-section upfront_code-markup active">

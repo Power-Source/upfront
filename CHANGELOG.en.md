@@ -1,6 +1,11 @@
 Change Log
 ==========
 
+1.3.10 - 2026-12-03
+-------------------------------------------------------------------------------
+- New: Create and populate widget areas under Appearance → Widgets and display a selected area with the new widget-area element.
+- Fix: A default widget area prevents the classic widget screen's JavaScript error with Upfront themes.
+
 1.3.9 - 2026-12-03
 -------------------------------------------------------------------------------
 - New: The map element and region backgrounds use MapLibre with OpenFreeMap, Geoapify, or MapTiler instead of Google Maps. OpenFreeMap requires no key; address search is available with a Geoapify or MapTiler key.

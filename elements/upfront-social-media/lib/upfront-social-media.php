@@ -111,7 +111,8 @@ class Upfront_SocialMediaView extends Upfront_Object {
 				continue;
 			}
 			if ('profile' === $mode && 'email' === $id && false === strpos($href, ':')) $href = 'mailto:' . $href;
-			$output .= '<a class="upfront-social-icon usocial-' . esc_attr($id) . '" href="' . esc_url($href) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr($registry[$id]['name']) . '">' . $icon . '</a>';
+			$target = 0 === strpos($href, 'mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"';
+			$output .= '<a class="upfront-social-icon usocial-' . esc_attr($id) . '" href="' . esc_url($href) . '"' . $target . ' aria-label="' . esc_attr($registry[$id]['name']) . '">' . $icon . '</a>';
 		}
 		return $output;
 	}

@@ -41,6 +41,20 @@ Der Editor zeigt Deine Website zusammen mit einer Seitenleiste. Du arbeitest dir
 
 Neben Text und Bildern stehen unter anderem Galerien, Slider, Menüs, Buttons, Beiträge und Kontaktformulare zur Verfügung. Welche Einstellungen Du siehst, hängt vom jeweiligen Element ab.
 
+### Widgetbereiche
+
+Unter **Design → Widgets** kannst Du Upfront-Widgetbereiche anlegen, umbenennen
+und mit Widgets befüllen. Ziehe anschließend das Element **Widgetbereich** in
+Dein Layout und wähle den gewünschten Bereich in seinen Einstellungen. Der
+Bereich kann an mehreren Stellen verwendet werden. Das bisherige Element
+**Widget** für einzelne Widgets bleibt verfügbar.
+Ob ein Widget auf derselben Seite mehrfach funktioniert, hängt vom jeweiligen
+Widget ab.
+
+Ein Bereich kann erst entfernt werden, wenn er leer ist; mindestens ein
+Widgetbereich bleibt erhalten. Bereits platzierte Elemente eines entfernten
+Bereichs zeigen im Editor einen Hinweis und im Frontend keinen Inhalt.
+
 ### Datenschutzfreundliche Karten, Videos und Community
 
 Upfront bietet Dir Alternativen zu großen Plattformen und lässt Dich selbst entscheiden, welche externen Dienste Du nutzen möchtest:

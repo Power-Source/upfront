@@ -324,7 +324,10 @@ define([
 			get_column_width: function ($layout) {
 				var grid = Upfront.Settings.LayoutEditor.Grid;
 				$layout = $layout ? $($layout).first() : $();
-				if ($layout.hasClass('upfront-grid-layout-fullwidth') && $layout.innerWidth()) {
+				if (
+					($layout.hasClass('upfront-grid-layout-fullwidth') || $layout.hasClass('upfront-grid-layout-content-width')) &&
+					$layout.innerWidth()
+				) {
 					return $layout.innerWidth() / grid.size;
 				}
 				return grid.column_width;
