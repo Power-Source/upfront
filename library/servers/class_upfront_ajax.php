@@ -37,7 +37,6 @@ class Upfront_Ajax extends Upfront_Server {
 			upfront_add_ajax('upfront_delete_page_template', array($this, "delete_page_template"));
 			upfront_add_ajax('upfront_reset_layout', array($this, "reset_layout"));
 			upfront_add_ajax('upfront_reset_cache', array($this, "reset_cache"));
-			upfront_add_ajax('upfront_exclude_google_maps_api', array($this, "exclude_google_maps_api"));
 			upfront_add_ajax('upfront_set_external_avatars_enabled', array($this, "set_external_avatars_enabled"));
 			upfront_add_ajax('upfront_reset_all_from_db', array($this, "reset_all_from_db"));
 			upfront_add_ajax('upfront_update_layout_element', array($this, "update_layout_element"));
@@ -802,14 +801,6 @@ class Upfront_Ajax extends Upfront_Server {
 
 		$sql = "DELETE FROM {$wpdb->options} WHERE option_name REGEXP %s";
 		return $wpdb->query($wpdb->prepare($sql, $rx));
-	}
-
-	function exclude_google_maps_api() {
-		if (!Upfront_Permissions::current(Upfront_Permissions::SAVE)) $this->_reject();
-		$data = !empty($_POST) ? stripslashes_deep($_POST) : false;
-		$exclude_google_maps_api = ( isset( $data['exclude_google_maps_api'] ) && 'true' === $data['exclude_google_maps_api'] ) ? 1 : 0;
-		Upfront_Cache_Utils::update_option('upfront_exclude_google_maps_api', $exclude_google_maps_api);
-		$this->_out(new Upfront_JsonResponse_Success("All is well"));
 	}
 
 	function set_external_avatars_enabled() {

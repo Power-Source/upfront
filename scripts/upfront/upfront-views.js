@@ -371,84 +371,78 @@ define([
 					.fail(_update_default);
 				;
 			},
-			postpone_map_init: function ($type, $overlay) {
-				var me = this;
-				$(document).one("upfront-google_maps-loaded", function () {
-					me.update_background_map($type, $overlay);
-				});
-			},
-			// If no API Key, display notice.
-			add_api_key_overlay: function() {
-				// Only add if overlay does not already exist.
-				if (!this.$el.find('#upfront_map-api_key_overlay-wrapper')[0]) {
-					this.$el.find('.upfront-region-bg-overlay').append(
-						_.template(_Upfront_Templates['api_key_overlay_region'])
-					);
-				}
-			},
 			remove_api_key_overlay: function () {
 				this.$el.find('#upfront_map-api_key_overlay-wrapper').remove();
 			},
 			update_background_map: function ($type, $overlay) {
-
-				// If background type is map and is missing API Key, show notice.
-				if (
-					!(window._upfront_api_keys || {})['gmaps']
-					&& Upfront.Application.user_can_modify_layout()
-					// Warn if invalid API Key.
-					|| typeof google_maps_auth_error !== 'undefined'
-				) {
-					this.add_api_key_overlay();
-				}
-
-				try {
-					if (!window.google.maps.Map) return this.postpone_map_init($type, $overlay);
-				} catch (e) {
-					return this.postpone_map_init($type, $overlay);
-				}
 				var me = this,
-					center = this.model.get_breakpoint_property_value('background_map_center', true),
+					center = this.model.get_breakpoint_property_value('background_map_center', true) || [-37.8180, 144.9760],
 					zoom = this.model.get_breakpoint_property_value('background_map_zoom', true),
 					style = this.model.get_breakpoint_property_value('background_map_style', true),
 					controls = this.model.get_breakpoint_property_value('background_map_controls', true) || [],
 					show_markers = this.model.get_breakpoint_property_value('background_show_markers', true),
-					styles = (this.model.get_breakpoint_property_value("background_use_custom_map_code", true) ? JSON.parse(this.model.get_breakpoint_property_value("map_styles", true)) : false),
-					options = {
-						center: new google.maps.LatLng(center[0], center[1]),
-						zoom: parseInt(zoom, 10) || 0,
-						mapTypeId: google.maps.MapTypeId[style],
-						panControl: (controls.indexOf("pan") >= 0),
-						zoomControl: (controls.indexOf("zoom") >= 0),
-						mapTypeControl: (controls.indexOf("map_type") >= 0),
-						scaleControl: (controls.indexOf("scale") >= 0),
-						streetViewControl: (controls.indexOf("street_view") >= 0),
-						overviewMapControl: (controls.indexOf("overview_map") >= 0),
-						scrollwheel: false,
-						styles: styles
-					}
+					style_url = UpfrontMapProvider.styleUrl(style),
+					$map = $type
 				;
-				if ( !this.bg_map ) {
-					this.bg_map = new google.maps.Map($type.get(0), options);
-					if (styles) {
-						this.bg_map.setOptions({styles: styles});
-					}
-				} else {
-					$type.show();
-					this.bg_map.setOptions(options);
-					if (styles) {
-						this.bg_map.setOptions({styles: styles});
-					}
-					setTimeout(function(){
-						me.bg_map.setCenter(options.center);
-					}, 500);
+				if (!style_url) {
+					$map.empty().append(
+						$('<p class="upfront-map-error"></p>').text(UpfrontMapProvider.styleError(style).message)
+					);
+					return;
 				}
-				if (!!show_markers) {
-					var mrk = new google.maps.Marker({
-						position: options.center,
-						draggable: false,
-						map: this.bg_map
-					});
-				}
+
+				UpfrontMapProvider.load(function (error, maplibregl) {
+					var position = [parseFloat(center[1]), parseFloat(center[0])];
+					if (error) {
+						$map.empty().append($('<p class="upfront-map-error"></p>').text(error.message));
+						if (window.console && window.console.error) window.console.error(error);
+						return;
+					}
+					if (!me.bg_map) {
+						me.bg_map = new maplibregl.Map({
+							container: $map.get(0),
+							style: style_url,
+							center: position,
+							zoom: parseInt(zoom, 10) || 10,
+							scrollZoom: false
+						});
+					} else {
+						$map.show();
+						me.bg_map.setStyle(style_url);
+						me.bg_map.setCenter(position);
+						me.bg_map.setZoom(parseInt(zoom, 10) || 10);
+					}
+
+					var zoom_control = controls.indexOf('zoom') >= 0,
+						scale_control = controls.indexOf('scale') >= 0
+					;
+					if (zoom_control && !me.bg_map_zoom_control) {
+						me.bg_map_zoom_control = new maplibregl.NavigationControl({showCompass: false});
+						me.bg_map.addControl(me.bg_map_zoom_control);
+					} else if (!zoom_control && me.bg_map_zoom_control) {
+						me.bg_map.removeControl(me.bg_map_zoom_control);
+						me.bg_map_zoom_control = false;
+					}
+					if (scale_control && !me.bg_map_scale_control) {
+						me.bg_map_scale_control = new maplibregl.ScaleControl();
+						me.bg_map.addControl(me.bg_map_scale_control);
+					} else if (!scale_control && me.bg_map_scale_control) {
+						me.bg_map.removeControl(me.bg_map_scale_control);
+						me.bg_map_scale_control = false;
+					}
+					if (me.bg_map_marker) {
+						me.bg_map_marker.remove();
+						me.bg_map_marker = false;
+					}
+					if (!!show_markers) {
+						me.bg_map_marker = new maplibregl.Marker({draggable: false})
+							.setLngLat(position)
+							.addTo(me.bg_map);
+					}
+					setTimeout(function () {
+						if (me.bg_map) me.bg_map.resize();
+					}, 300);
+				});
 			},
 			update_background_slider: function ($type, $overlay) {
 				var me = this,
@@ -694,7 +688,7 @@ define([
 			},
 			refresh_background_map: function ($type, $overlay) {
 				if ( !this.bg_map ) return;
-				google.maps.event.trigger(this.bg_map, 'resize');
+				this.bg_map.resize();
 			},
 			refresh_background_video: function ($type, $overlay) {
 				var sourceType = this.model.get_breakpoint_property_value('background_style', true);
@@ -5216,11 +5210,19 @@ define([
 					type = this._get_region_type(),
 					previous_type = this._get_previous_region_type(),
 					width = this.model.get_property_value_by_name('width'),
+					content_width = this.model.get_property_value_by_name('content_width'),
 					max_col = width ? Upfront.Util.width_to_col(width) : grid.size,
 					default_breakpoint = Upfront.Views.breakpoints_storage.get_breakpoints().get_default().toJSON(),
 					default_width = (default_breakpoint.columns * grid.column_width),
 					contained_width = Upfront.Application.layout.get_property_value_by_name('contained_region_width') || default_width
 				;
+				content_width = Number(content_width);
+				if (isFinite(content_width) && content_width >= 1) {
+					this.$layout.css('width', Math.min(100, content_width) + '%');
+				}
+				else {
+					this.$layout.css('width', '');
+				}
 				if ( type == 'clip' ) {
 					this.$bg.css('max-width', ( contained_width > default_width ? contained_width : default_width ) + 'px');
 				}

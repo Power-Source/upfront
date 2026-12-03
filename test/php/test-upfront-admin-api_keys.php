@@ -11,6 +11,9 @@ class Upfront_Admin_ApiKeys_Test  extends WP_UnitTestCase {
 
 		$this->assertTrue(is_array($services), "Known services array");
 		$this->assertNotEmpty($services, "Known services array not empty");
+		$this->assertArrayHasKey(Upfront_ApiKeys_Model::SERVICE_GEOAPIFY, $services);
+		$this->assertArrayHasKey(Upfront_ApiKeys_Model::SERVICE_MAPTILER, $services);
+		$this->assertArrayNotHasKey('gmaps', $services);
 	}
 
 	public function test_access () {
@@ -35,8 +38,8 @@ class Upfront_Admin_ApiKeys_Test  extends WP_UnitTestCase {
 
 		$this->assertNotEmpty($out, "Scraped output is not empty");
 
-		$has_keys = !!preg_match('/_upfront_api_keys/', $out);
-		$this->assertTrue($has_keys, "Output has global keys");
+		$this->assertTrue(false !== strpos($out, 'window._upfront_map_config'));
+		$this->assertFalse(false !== strpos($out, '_upfront_api_keys'));
 	}
 
 

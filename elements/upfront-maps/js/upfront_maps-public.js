@@ -1,122 +1,108 @@
 (function ($) {
 
 var DEFAULTS = {
-	OPTIMUM_MAP_HEIGHT: 300,
+	height: 300,
 	center: [-37.8180, 144.9760],
-	zoom: 10,
-	style: 'HYBRID',
-	controls: {
-		pan: false,
-		zoom: false,
-		map_type: false,
-		scale: false,
-		street_view: false,
-		overview_map: false
-	}
+	zoom: 10
 };
 
-function init_map ($el) {
-	var raw = JSON.parse($el.attr('data-map')),
-		props = {
-			center: raw.map_center || DEFAULTS.center,
-			zoom: parseInt(raw.zoom, 10) || DEFAULTS.zoom,
-			type: raw.style || DEFAULTS.style,
-			panControl: raw.controls.indexOf("pan") >= 0 || DEFAULTS.controls.pan,
-			zoomControl: raw.controls.indexOf("zoom") >= 0 || DEFAULTS.controls.zoom,
-			mapTypeControl: raw.controls.indexOf("map_type") >= 0 || DEFAULTS.controls.map_type,
-			scaleControl: raw.controls.indexOf("scale") >= 0 || DEFAULTS.controls.scale,
-			streetViewControl: raw.controls.indexOf("street_view") >= 0 || DEFAULTS.controls.street_view,
-			overviewMapControl: raw.controls.indexOf("overview_map") >= 0 || DEFAULTS.controls.overview_map,
-			style_overlay: (raw.use_custom_map_code && typeof raw.map_styles !== "undefined" ? JSON.parse(raw.map_styles) || false : false),
-			draggable: !!raw.draggable,
-			scrollwheel: !!raw.scrollwheel,
-			hide_markers: !!raw.hide_markers
-		},
-		markers = raw.markers || [],
-		height = $el.closest(".upfront-output-module").height(),
-		map = false
-	;
+function show_error ($el, error) {
+	$el.empty().append(
+		$('<p class="upfront-map-error"></p>').text(error.message || String(error))
+	);
+}
 
-	$el.height(height);
-	map = new google.maps.Map($el.get(0), {
-		center: new google.maps.LatLng(props.center[0], props.center[1]),
-		zoom: props.zoom,
-		mapTypeId: google.maps.MapTypeId[props.type],
-		panControl: props.panControl,
-		zoomControl: props.zoomControl,
-		mapTypeControl: props.mapTypeControl,
-		scaleControl: props.scaleControl,
-		streetViewControl: props.streetViewControl,
-		overviewMapControl: props.overviewMapControl,
-		draggable: props.draggable,
-		scrollwheel: props.scrollwheel
-	});
-	if (props.style_overlay) {
-		map.setOptions({styles: props.style_overlay});
+function init_map ($el, maplibregl) {
+	var raw,
+		center,
+		controls,
+		style,
+		map,
+		height
+	;
+	try {
+		raw = JSON.parse($el.attr('data-map'));
+	} catch (error) {
+		show_error($el, error);
+		return;
 	}
-	if (!props.hide_markers) {
-		$.each(markers, function(index, marker) {
-			var mrk = new google.maps.Marker({
-				position: new google.maps.LatLng(marker.lat, marker.lng),
-				draggable: false,
-				icon: marker.icon ? marker.icon : '',
-				map: map
-			});
-			if (marker.is_open && marker.content) {
-				var info = new google.maps.InfoWindow({
-					content: '<div>' + marker.content + '</div>'
-				});
-				info.open(map, mrk);
+
+	center = raw.map_center || DEFAULTS.center;
+	controls = $.isArray(raw.controls) ? raw.controls : [raw.controls];
+	style = UpfrontMapProvider.styleUrl(raw.style);
+	if (!style) {
+		show_error($el, UpfrontMapProvider.styleError(raw.style));
+		return;
+	}
+
+	height = $el.closest('.upfront-output-module').height() || DEFAULTS.height;
+	$el.height(height);
+	map = new maplibregl.Map({
+		container: $el.get(0),
+		style: style,
+		center: [parseFloat(center[1]), parseFloat(center[0])],
+		zoom: parseInt(raw.zoom, 10) || DEFAULTS.zoom,
+		dragPan: !!raw.draggable,
+		scrollZoom: !!raw.scrollwheel
+	});
+
+	if (controls.indexOf('zoom') >= 0) {
+		map.addControl(new maplibregl.NavigationControl({showCompass: false}));
+	}
+	if (controls.indexOf('scale') >= 0) {
+		map.addControl(new maplibregl.ScaleControl());
+	}
+
+	if (!raw.hide_markers) {
+		$.each(raw.markers || [], function (index, marker) {
+			var marker_options = {draggable: false},
+				marker_element,
+				map_marker,
+				popup
+			;
+			if (marker.icon) {
+				marker_element = document.createElement('div');
+				marker_element.className = 'upfront-map-marker-icon';
+				marker_element.style.backgroundImage = 'url("' + String(marker.icon).replace(/"/g, '%22') + '")';
+				marker_options.element = marker_element;
+			}
+			map_marker = new maplibregl.Marker(marker_options)
+				.setLngLat([parseFloat(marker.lng), parseFloat(marker.lat)])
+				.addTo(map);
+			if (marker.content) {
+				popup = new maplibregl.Popup({closeButton: true, closeOnClick: false})
+					.setHTML('<div>' + marker.content + '</div>');
+				map_marker.setPopup(popup);
+				if (marker.is_open) popup.addTo(map);
 			}
 		});
 	}
-	// Re-render the map when needed
+
 	$(document).on('upfront-lightbox-open', function () {
-		$el.height($el.closest(".upfront-output-module").height()); // This is to ensure the proper height once lightbox pops open
+		$el.height($el.closest('.upfront-output-module').height() || DEFAULTS.height);
 		setTimeout(function () {
-			var center = map.getCenter();
-			google.maps.event.trigger(map, 'resize');
-			map.setCenter(center);
+			map.resize();
 		}, 300);
 	});
 }
 
+function init_maps () {
+	var $maps = $('.ufm-gmap-container');
+	if (!$maps.length) return;
 
-function load_google_maps () {
-	// Check if admin bar is loaded.
-	if( $("#wpadminbar").length < 1){
-		if (1 === _upfront_exclude_google_maps_api) return false;
-		if ($(".ufm-gmap-container").length < 1) return false;
-	}
-	var key = (window._upfront_api_keys || {})['gmaps'] || '';
-	key = String(key || '').trim();
-	if (!key) return false;
-	if ($(document).data("upfront-google_maps-loading")) return false;
-	$(document).data("upfront-google_maps-loading", true);
-	if (typeof google === 'object' && typeof google.maps === 'object' && typeof google.maps.Map === 'object') return upfront_maps_public_init();
-	var protocol = '',
-		script = document.createElement("script")
-	;
-	try { protocol = document.location.protocol; } catch (e) { protocol = 'http:'; }
-	key = key ? '&key=' + key : '';
-	script.type = "text/javascript";
-	script.async = true;
-	script.src = "https://maps.googleapis.com/maps/api/js?" + (key ? key.substring(1) + "&" : "") + "libraries=places&loading=async&callback=upfront_maps_loaded";
-	document.body.appendChild(script);
-}
-function upfront_maps_public_init () {
-	$(".ufm-gmap-container").each(function () {
-		init_map($(this));
+	UpfrontMapProvider.load(function (error, maplibregl) {
+		if (error) {
+			$maps.each(function () {
+				show_error($(this), error);
+			});
+			return;
+		}
+		$maps.each(function () {
+			init_map($(this), maplibregl);
+		});
 	});
 }
-$(document).on("upfront-google_maps-loaded", upfront_maps_public_init);
 
-if (!window.upfront_maps_loaded) {
-	window.upfront_maps_loaded = window.upfront_maps_loaded || function () {
-		$(document).trigger("upfront-google_maps-loaded");
-		$(document).data("upfront-google_maps-loading", false);
-	};
-	$(load_google_maps);
-}
+$(init_maps);
 
 })(jQuery);

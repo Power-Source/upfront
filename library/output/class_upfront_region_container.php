@@ -73,6 +73,17 @@ class Upfront_Region_Container extends Upfront_Container {
 					$bg_css
 				) . "\n";
 		}
+		$content_width = $this->_get_property('content_width');
+		if ( is_numeric($content_width) ) {
+			$content_width = min(100, max(1, (int) round($content_width)));
+			$css .= sprintf('%s #%s > %s > %s {width: %d%%;}',
+					'.' . ltrim($scope, '. '),
+					$this->get_id(),
+					'.upfront-region-container-bg',
+					'.upfront-grid-layout',
+					$content_width
+				) . "\n";
+		}
 		if ( !$point->is_default() && $is_default_overlay ) {
 			$css .= sprintf('%s #%s > %s {%s}',
 					'.' . ltrim($scope, '. '),

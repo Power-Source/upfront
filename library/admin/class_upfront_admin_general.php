@@ -121,6 +121,7 @@ class Upfront_Admin_General extends Upfront_Admin_Page {
 		<div class="inside api_keys">
 			<form method="POST">
 				<?php
+				$admin_keys->render_provider_select();
 				foreach ($services as $service => $label) {
 					$admin_keys->render_key_box($service);
 				}
@@ -174,7 +175,6 @@ class Upfront_Admin_General extends Upfront_Admin_Page {
 	private function _render_debug_options(){
 		if( !$this->_can_access( Upfront_Permissions::SEE_USE_DEBUG ) ) return;
 		Upfront_Layout::get_db_layouts();
-		$exclude_google_maps_api = Upfront_Cache_Utils::get_option( 'upfront_exclude_google_maps_api', 0 );
 		$external_avatars_enabled = (int) get_option('upfront_external_avatars_enabled', 0);
 		?>
 		<div class="postbox-container debug-options">
@@ -187,16 +187,6 @@ class Upfront_Admin_General extends Upfront_Admin_Page {
 					<div class="upfront-debug-block">
 						<p class="left"><?php esc_html_e("Kann nach Core-Upgrades hilfreich sein.", 'upfront') ?></p>
 						<button id="upfront_reset_cache"><?php esc_html_e("Upfront Cache leeren", 'upfront') ?></button>
-					</div>
-					<div class="upfront-debug-block exclude-google-maps-api">
-						<p class="left"><?php esc_html_e( 'Google Maps API ausschließen', 'upfront' ) ?></p>
-						<div class="upfront_toggle right">
-							<input value="1" type="checkbox" name="upfront_exclude_google_maps_api" class="upfront_toggle_checkbox" id="upfront_exclude_google_maps_api" <?php checked( true, $exclude_google_maps_api ); ?> data-current="<?php echo $exclude_google_maps_api;?>">
-							<label class="upfront_toggle_label" for="upfront_exclude_google_maps_api">
-								<span class="upfront_toggle_inner"></span>
-								<span class="upfront_toggle_switch"></span>
-							</label>
-						</div>
 					</div>
 					<div class="upfront-debug-block external-avatars">
 						<p class="left"><?php esc_html_e( 'Externe Avatare laden', 'upfront' ) ?></p>

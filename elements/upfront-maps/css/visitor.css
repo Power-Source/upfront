@@ -1,3 +1,24 @@
-.ufm-infowindow{
-color:black;
+.ufm-gmap-container {
+	position: relative;
+	min-height: 120px;
+}
+
+.upfront-map-marker-icon {
+	width: 32px;
+	height: 40px;
+	background-position: center bottom;
+	background-repeat: no-repeat;
+	background-size: contain;
+}
+
+.upfront-map-error,
+.upfront-map-geocode-error {
+	padding: 12px;
+	color: #8a1f11;
+	background: #fff;
+}
+
+.maplibregl-popup-content [contenteditable="true"] {
+	min-width: 100px;
+	min-height: 24px;
 }

@@ -2,21 +2,21 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Upfront 1.2.8\n"
+"Project-Id-Version: Upfront 1.3.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/upfront\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-03T19:24:39+00:00\n"
+"POT-Creation-Date: 2026-12-03T02:53:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: upfront\n"
 
 #. Theme Name of the theme
 #: style.css
-#: functions.php:209
+#: functions.php:219
 #: library/class_upfront_admin.php:79
 msgid "Upfront"
 msgstr ""
@@ -107,7 +107,7 @@ msgstr ""
 
 #: elements/upfront-accordion/lib/uaccordion.php:139
 #: elements/upfront-button/lib/ubutton.php:103
-#: elements/upfront-code/lib/upfront_code.php:115
+#: elements/upfront-code/lib/upfront_code.php:139
 #: elements/upfront-comment/lib/upfront_comment.php:256
 #: elements/upfront-gallery/lib/ugallery.php:377
 #: elements/upfront-newnavigation/lib/unewnavigation.php:306
@@ -149,13 +149,13 @@ msgstr ""
 #: elements/upfront-accordion/lib/uaccordion.php:147
 #: elements/upfront-slider/lib/upfront_slider.php:234
 #: elements/upfront-tabs/lib/utabs.php:140
-#: functions.php:158
+#: functions.php:168
 #: library/class_upfront_behavior.php:72
 #: library/servers/class_upfront_editor_l10n_server.php:183
 #: library/servers/class_upfront_editor_l10n_server.php:540
-#: library/servers/class_upfront_presets_server.php:616
-#: library/servers/class_upfront_presets_server.php:629
-#: library/servers/class_upfront_presets_server.php:671
+#: library/servers/class_upfront_presets_server.php:617
+#: library/servers/class_upfront_presets_server.php:630
+#: library/servers/class_upfront_presets_server.php:672
 msgid "Standard"
 msgstr ""
 
@@ -170,14 +170,14 @@ msgstr ""
 #: elements/upfront-accordion/lib/uaccordion.php:150
 #: elements/upfront-button/lib/ubutton.php:104
 #: elements/upfront-contact-form/lib/contact_form.php:538
-#: elements/upfront-image/lib/uimage.php:263
+#: elements/upfront-image/lib/uimage.php:268
 #: elements/upfront-newnavigation/lib/unewnavigation.php:302
 #: elements/upfront-slider/lib/upfront_slider.php:210
 #: elements/upfront-tabs/lib/utabs.php:143
-#: elements/upfront-text/lib/upfront_text.php:152
-#: library/admin/class_upfront_admin_codepen.php:70
-#: library/admin/class_upfront_admin_codepen.php:201
-#: library/servers/class_upfront_editor_l10n_server.php:835
+#: elements/upfront-text/lib/upfront_text.php:160
+#: library/admin/class_upfront_admin_codepen.php:78
+#: library/admin/class_upfront_admin_codepen.php:231
+#: library/servers/class_upfront_editor_l10n_server.php:831
 msgid "Farben"
 msgstr ""
 
@@ -194,32 +194,32 @@ msgid "Tab Label Typography"
 msgstr ""
 
 #: elements/upfront-button/lib/ubutton.php:91
-#: elements/upfront-button/lib/upfront_button.php:109
+#: elements/upfront-button/lib/upfront_button.php:112
 #: elements/upfront-contact-form/lib/contact_form.php:544
 #: elements/upfront-login/lib/upfront_login.php:178
 msgid "Button"
 msgstr ""
 
 #: elements/upfront-button/lib/ubutton.php:93
-#: elements/upfront-button/lib/upfront_button.php:111
-#: elements/upfront-text/lib/upfront_text.php:121
+#: elements/upfront-button/lib/upfront_button.php:114
+#: elements/upfront-text/lib/upfront_text.php:129
 msgid "Text Container"
 msgstr ""
 
 #: elements/upfront-button/lib/ubutton.php:94
-#: elements/upfront-button/lib/upfront_button.php:112
+#: elements/upfront-button/lib/upfront_button.php:115
 msgid "Die Ebene, die den gesamten Text des Elements enthält."
 msgstr ""
 
 #: elements/upfront-button/lib/ubutton.php:95
-#: elements/upfront-button/lib/upfront_button.php:113
-#: elements/upfront-text/lib/upfront_text.php:123
+#: elements/upfront-button/lib/upfront_button.php:116
+#: elements/upfront-text/lib/upfront_text.php:131
 msgid "Text Absatz"
 msgstr ""
 
 #: elements/upfront-button/lib/ubutton.php:96
-#: elements/upfront-button/lib/upfront_button.php:114
-#: elements/upfront-text/lib/upfront_text.php:124
+#: elements/upfront-button/lib/upfront_button.php:117
+#: elements/upfront-text/lib/upfront_text.php:132
 msgid "Der Absatz, der den gesamten Text des Elements enthält."
 msgstr ""
 
@@ -233,24 +233,24 @@ msgid "Link besuchen"
 msgstr ""
 
 #: elements/upfront-button/lib/ubutton.php:100
-#: elements/upfront-button/lib/upfront_button.php:116
+#: elements/upfront-button/lib/upfront_button.php:119
 msgid "Klicke hier"
 msgstr ""
 
 #: elements/upfront-button/lib/ubutton.php:101
-#: elements/upfront-button/lib/upfront_button.php:117
-#: elements/upfront-text/lib/upfront_text.php:128
+#: elements/upfront-button/lib/upfront_button.php:120
+#: elements/upfront-text/lib/upfront_text.php:136
 msgid "Textbox Darstellung"
 msgstr ""
 
 #: elements/upfront-button/lib/ubutton.php:105
 #: elements/upfront-contact-form/lib/contact_form.php:541
 #: elements/upfront-newnavigation/lib/unewnavigation.php:301
-#: elements/upfront-text/lib/upfront_text.php:154
-#: library/admin/class_upfront_admin_codepen.php:74
-#: library/admin/class_upfront_admin_codepen.php:203
+#: elements/upfront-text/lib/upfront_text.php:162
+#: library/admin/class_upfront_admin_codepen.php:82
+#: library/admin/class_upfront_admin_codepen.php:233
 #: library/servers/class_upfront_editor_l10n_server.php:499
-#: library/servers/class_upfront_presets_server.php:639
+#: library/servers/class_upfront_presets_server.php:640
 msgid "Typografie"
 msgstr ""
 
@@ -259,172 +259,279 @@ msgstr ""
 msgid "Button Hintergrund"
 msgstr ""
 
-#: elements/upfront-button/lib/upfront_button.php:118
+#: elements/upfront-button/lib/upfront_button.php:121
 msgid "Border"
 msgstr ""
 
-#: elements/upfront-button/lib/upfront_button.php:119
+#: elements/upfront-button/lib/upfront_button.php:122
 msgid "Keinen"
 msgstr ""
 
-#: elements/upfront-button/lib/upfront_button.php:120
-#: library/servers/class_upfront_presets_server.php:622
+#: elements/upfront-button/lib/upfront_button.php:123
+#: library/servers/class_upfront_presets_server.php:623
 msgid "Solid"
 msgstr ""
 
-#: elements/upfront-button/lib/upfront_button.php:121
-#: library/servers/class_upfront_presets_server.php:623
+#: elements/upfront-button/lib/upfront_button.php:124
+#: library/servers/class_upfront_presets_server.php:624
 msgid "Dashed"
 msgstr ""
 
-#: elements/upfront-button/lib/upfront_button.php:122
-#: library/servers/class_upfront_presets_server.php:624
+#: elements/upfront-button/lib/upfront_button.php:125
+#: library/servers/class_upfront_presets_server.php:625
 msgid "Dotted"
 msgstr ""
 
-#: elements/upfront-button/lib/upfront_button.php:123
-#: elements/upfront-text/lib/upfront_text.php:134
-#: library/servers/class_upfront_editor_l10n_server.php:660
-#: library/servers/class_upfront_presets_server.php:625
+#: elements/upfront-button/lib/upfront_button.php:126
+#: elements/upfront-text/lib/upfront_text.php:142
+#: library/servers/class_upfront_editor_l10n_server.php:661
+#: library/servers/class_upfront_presets_server.php:626
 msgid "Breite"
 msgstr ""
 
-#: elements/upfront-button/lib/upfront_button.php:124
-#: elements/upfront-text/lib/upfront_text.php:135
-#: library/admin/class_upfront_admin_codepen.php:78
+#: elements/upfront-button/lib/upfront_button.php:127
+#: elements/upfront-text/lib/upfront_text.php:143
+#: library/admin/class_upfront_admin_codepen.php:86
 #: library/servers/class_upfront_editor_l10n_server.php:329
 #: library/servers/class_upfront_editor_l10n_server.php:495
-#: library/servers/class_upfront_presets_server.php:626
+#: library/servers/class_upfront_presets_server.php:627
 msgid "Farbe"
 msgstr ""
 
-#: elements/upfront-button/lib/upfront_button.php:125
-#: elements/upfront-text/lib/upfront_text.php:136
-#: library/servers/class_upfront_editor_l10n_server.php:689
+#: elements/upfront-button/lib/upfront_button.php:128
+#: elements/upfront-text/lib/upfront_text.php:144
 #: library/servers/class_upfront_editor_l10n_server.php:690
-#: library/servers/class_upfront_presets_server.php:627
+#: library/servers/class_upfront_editor_l10n_server.php:691
+#: library/servers/class_upfront_presets_server.php:628
 msgid "Hintergrundfarbe"
 msgstr ""
 
-#: elements/upfront-button/lib/upfront_button.php:126
-#: elements/upfront-text/lib/upfront_text.php:137
+#: elements/upfront-button/lib/upfront_button.php:129
+#: elements/upfront-text/lib/upfront_text.php:145
 #: elements/upfront-youtube/lib/uyoutube.php:187
-#: library/servers/class_upfront_presets_server.php:628
+#: library/servers/class_upfront_presets_server.php:629
 msgid "Text bearbeiten"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:111
-#: library/servers/class_upfront_editor_l10n_server.php:577
-#: library/servers/class_upfront_presets_server.php:668
-msgid "Code"
+#: elements/upfront-code/lib/class_upfront_code_presets_server.php:37
+msgid "Ungültige Code-Vorlage."
+msgstr ""
+
+#: elements/upfront-code/lib/class_upfront_code_presets_server.php:45
+msgid "Die Code-Vorlage konnte nicht im aktiven Child-Theme gespeichert werden."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:106
+#: library/admin/class_upfront_admin_codepen.php:334
+msgid "Du hast keine Berechtigung für diesen Import."
 msgstr ""
 
 #: elements/upfront-code/lib/upfront_code.php:112
+msgid "Dieser Pen enthält keinen importierbaren Upfront-Code."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:119
+msgid "Der CodePen enthält ungültige oder zu große Codedaten."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:135
+#: library/servers/class_upfront_editor_l10n_server.php:577
+#: library/servers/class_upfront_presets_server.php:669
+msgid "Code"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:136
 msgid "<b>Gib Dein Markup hier ein...</b>"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:113
+#: elements/upfront-code/lib/upfront_code.php:137
 msgid "/* Deine Styles hier */"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:114
-#: elements/upfront-maps/lib/upfront_maps.php:121
+#: elements/upfront-code/lib/upfront_code.php:138
 msgid "/* Dein Code hier */"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:117
+#: elements/upfront-code/lib/upfront_code.php:141
 msgid "Code von Drittanbietern einbetten"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:118
+#: elements/upfront-code/lib/upfront_code.php:142
 msgid "Eigenen Code schreiben"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:121
-#: library/servers/class_upfront_editor_l10n_server.php:859
+#: elements/upfront-code/lib/upfront_code.php:145
+#: library/servers/class_upfront_editor_l10n_server.php:855
 msgid "Klicken, um zu ändern"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:122
+#: elements/upfront-code/lib/upfront_code.php:146
 #: elements/upfront-comment/lib/upfront_comment.php:251
-#: elements/upfront-maps/lib/upfront_maps.php:126
+#: elements/upfront-maps/lib/upfront_maps.php:118
 #: library/media/class_upfront_media_server.php:134
 #: library/servers/class_upfront_editor_l10n_server.php:59
 #: library/servers/class_upfront_editor_l10n_server.php:189
 #: library/servers/class_upfront_editor_l10n_server.php:377
 #: library/servers/class_upfront_editor_l10n_server.php:408
-#: library/servers/class_upfront_editor_l10n_server.php:861
-#: library/servers/class_upfront_presets_server.php:610
+#: library/servers/class_upfront_editor_l10n_server.php:857
+#: library/servers/class_upfront_presets_server.php:611
 msgid "OK"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:125
+#: elements/upfront-code/lib/upfront_code.php:149
 msgid "HTML Fehler:"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:126
+#: elements/upfront-code/lib/upfront_code.php:150
 msgid "CSS Fehler:"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:127
-#: elements/upfront-maps/lib/upfront_maps.php:125
+#: elements/upfront-code/lib/upfront_code.php:151
+#: elements/upfront-maps/lib/upfront_maps.php:117
 msgid "JS Fehler:"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:128
+#: elements/upfront-code/lib/upfront_code.php:152
 msgid "Es gibt einen Fehler in deinem HTML. Bitte überprüfe dein Markup auf ungültige Argumente, fehlerhafte Tags und Ähnliches."
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:131
+#: elements/upfront-code/lib/upfront_code.php:153
+msgid "Bitte wähle eine .html-, .css- oder .js-Datei aus."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:154
+msgid "Die ausgewählte Datei konnte nicht gelesen werden."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:155
+msgid "Der Code-Editor konnte nicht geladen werden. Bitte lade die Seite neu oder prüfe die Editor-Skripte."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:158
 msgid "HTML"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:132
+#: elements/upfront-code/lib/upfront_code.php:159
 msgid "CSS"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:133
+#: elements/upfront-code/lib/upfront_code.php:160
 msgid "JS"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:134
-#: elements/upfront-image/lib/uimage.php:236
+#: elements/upfront-code/lib/upfront_code.php:161
+msgid "Datei laden"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:162
+msgid "Datei in den passenden Editor geladen."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:163
+msgid "Schrift auswählen"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:164
+msgid "Schrift einfügen"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:165
+msgid "Im HTML/CSS/JS-Editor öffnen"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:166
+msgid "Syntaxfehler werden geprüft; JavaScript wird auf der Seite ausgeführt."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:167
+#: elements/upfront-image/lib/uimage.php:241
 #: library/servers/class_upfront_editor_l10n_server.php:211
 #: library/servers/class_upfront_editor_l10n_server.php:347
 msgid "Bild verlinken"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:135
+#: elements/upfront-code/lib/upfront_code.php:168
 msgid "Theme-Bild verlinken"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:136
-#: elements/upfront-maps/lib/upfront_maps.php:131
-#: library/servers/class_upfront_editor_l10n_server.php:866
+#: elements/upfront-code/lib/upfront_code.php:169
 msgid "Es gibt einen Fehler in deinem JS-Code"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:137
-#: elements/upfront-maps/lib/upfront_maps.php:132
+#: elements/upfront-code/lib/upfront_code.php:170
 #: library/servers/class_upfront_editor_l10n_server.php:106
-#: library/servers/class_upfront_editor_l10n_server.php:670
-#: library/servers/class_upfront_editor_l10n_server.php:867
+#: library/servers/class_upfront_editor_l10n_server.php:671
 msgid "Schließen"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:138
-#: elements/upfront-maps/lib/upfront_maps.php:133
-#: library/admin/class_upfront_admin_general.php:113
-#: library/admin/class_upfront_admin_general.php:146
-#: library/admin/class_upfront_admin_general.php:268
+#: elements/upfront-code/lib/upfront_code.php:171
+#: library/admin/class_upfront_admin_general.php:132
+#: library/admin/class_upfront_admin_general.php:165
+#: library/admin/class_upfront_admin_general.php:276
 #: library/servers/class_upfront_editor_l10n_server.php:213
 #: library/servers/class_upfront_editor_l10n_server.php:376
-#: library/servers/class_upfront_editor_l10n_server.php:868
 msgid "Speichern"
 msgstr ""
 
-#: elements/upfront-code/lib/upfront_code.php:139
+#: elements/upfront-code/lib/upfront_code.php:172
 msgid "Füge deinen Einbettungscode unten ein"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:173
+msgid "CodePen exportieren"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:174
+msgid "CodePen importieren"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:175
+#: library/admin/class_upfront_admin_codepen.php:265
+msgid "Vorlage speichern"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:176
+msgid "Vorlage laden"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:177
+msgid "Name für den CodePen"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:178
+msgid "Name für den neuen CodePen eingeben:"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:179
+msgid "Öffentliche URL des zuvor aus Upfront exportierten CodePens einfügen:"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:180
+msgid "Name für die lokale Theme-Vorlage eingeben:"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:181
+msgid "Nummer der gespeicherten Theme-Vorlage eingeben:"
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:182
+msgid "Vorlage im Theme gespeichert."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:183
+msgid "Noch keine Theme-Vorlagen gespeichert."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:184
+msgid "Die Theme-Vorlagen konnten nicht geladen werden."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:185
+msgid "Bitte gib eine öffentliche CodePen-URL ein."
+msgstr ""
+
+#: elements/upfront-code/lib/upfront_code.php:186
+msgid "Der Pen enthält keinen importierbaren Upfront-Code oder ist nicht erreichbar."
 msgstr ""
 
 #: elements/upfront-comment/lib/upfront_comment.php:179
@@ -439,7 +546,7 @@ msgid "Leave a Reply"
 msgstr ""
 
 #: elements/upfront-comment/lib/upfront_comment.php:244
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:204
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:206
 #: library/servers/class_upfront_editor_l10n_server.php:188
 msgid "Kommentar"
 msgstr ""
@@ -471,7 +578,7 @@ msgid "Avatare"
 msgstr ""
 
 #: elements/upfront-comment/lib/upfront_comment.php:252
-#: elements/upfront-maps/lib/upfront_maps.php:91
+#: elements/upfront-maps/lib/upfront_maps.php:89
 #: library/servers/class_upfront_markup_server.php:129
 msgid "Bitte warten"
 msgstr ""
@@ -660,17 +767,17 @@ msgid "Dein Kommentar wartet auf Moderation."
 msgstr ""
 
 #: elements/upfront-comment/templates/upfront-comment-list.php:31
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:274
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:276
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:223
 #: library/servers/class_upfront_editor_l10n_server.php:67
 #: library/servers/class_upfront_editor_l10n_server.php:178
 #: library/servers/class_upfront_editor_l10n_server.php:285
-#: library/servers/class_upfront_editor_l10n_server.php:769
+#: library/servers/class_upfront_editor_l10n_server.php:768
 msgid "Bearbeiten"
 msgstr ""
 
 #: elements/upfront-comment/templates/upfront-comment-list.php:34
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:224
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:226
 #: library/servers/class_upfront_editor_l10n_server.php:191
 msgid "Antworten"
 msgstr ""
@@ -681,7 +788,7 @@ msgstr ""
 
 #: elements/upfront-contact-form/lib/contact_form.php:475
 #: library/servers/class_upfront_editor_l10n_server.php:557
-#: library/servers/class_upfront_presets_server.php:649
+#: library/servers/class_upfront_presets_server.php:650
 msgid "Kontaktformular"
 msgstr ""
 
@@ -807,7 +914,7 @@ msgstr ""
 #: elements/upfront-contact-form/lib/contact_form.php:508
 #: elements/upfront-gallery/lib/ugallery.php:380
 #: elements/upfront-login/lib/upfront_login.php:191
-#: elements/upfront-maps/lib/upfront_maps.php:95
+#: elements/upfront-maps/lib/upfront_maps.php:93
 #: elements/upfront-newnavigation/lib/unewnavigation.php:272
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:179
 #: elements/upfront-slider/lib/upfront_slider.php:181
@@ -891,7 +998,7 @@ msgstr ""
 
 #: elements/upfront-contact-form/lib/contact_form.php:532
 #: elements/upfront-social-media/lib/upfront-social-media.php:149
-#: library/servers/class_upfront_presets_server.php:605
+#: library/servers/class_upfront_presets_server.php:606
 msgid "Darstellung"
 msgstr ""
 
@@ -951,14 +1058,14 @@ msgstr ""
 
 #: elements/upfront-contact-form/lib/contact_form.php:560
 #: elements/upfront-gallery/lib/ugallery.php:392
-#: elements/upfront-image/lib/uimage.php:256
+#: elements/upfront-image/lib/uimage.php:261
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:171
 #: elements/upfront-slider/lib/upfront_slider.php:208
-#: elements/upfront-text/lib/upfront_text.php:130
+#: elements/upfront-text/lib/upfront_text.php:138
 #: library/admin/class_upfront_admin_response_cache.php:45
 #: library/media/class_upfront_media_server.php:83
 #: library/servers/class_upfront_editor_l10n_server.php:427
-#: library/servers/class_upfront_presets_server.php:621
+#: library/servers/class_upfront_presets_server.php:622
 msgid "Keine"
 msgstr ""
 
@@ -975,14 +1082,14 @@ msgid "SMTP Port"
 msgstr ""
 
 #: elements/upfront-contact-form/lib/contact_form.php:564
-#: library/servers/class_upfront_editor_l10n_server.php:649
-#: library/servers/class_upfront_editor_l10n_server.php:791
+#: library/servers/class_upfront_editor_l10n_server.php:650
+#: library/servers/class_upfront_editor_l10n_server.php:790
 msgid "Nein"
 msgstr ""
 
 #: elements/upfront-contact-form/lib/contact_form.php:565
-#: library/servers/class_upfront_editor_l10n_server.php:650
-#: library/servers/class_upfront_editor_l10n_server.php:790
+#: library/servers/class_upfront_editor_l10n_server.php:651
+#: library/servers/class_upfront_editor_l10n_server.php:789
 msgid "Ja"
 msgstr ""
 
@@ -1013,7 +1120,7 @@ msgstr ""
 #: elements/upfront-gallery/lib/ugallery.php:334
 #: elements/upfront-youtube/lib/uyoutube.php:150
 #: library/servers/class_upfront_editor_l10n_server.php:558
-#: library/servers/class_upfront_presets_server.php:650
+#: library/servers/class_upfront_presets_server.php:651
 msgid "Galerie"
 msgstr ""
 
@@ -1091,7 +1198,7 @@ msgstr ""
 #: elements/upfront-gallery/lib/ugallery.php:353
 #: elements/upfront-gallery/lib/ugallery.php:404
 #: elements/upfront-gallery/lib/ugallery.php:435
-#: elements/upfront-image/lib/uimage.php:264
+#: elements/upfront-image/lib/uimage.php:269
 msgid "Bildunterschrift"
 msgstr ""
 
@@ -1193,7 +1300,7 @@ msgid "Gleichmäßiges Padding"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:384
-#: elements/upfront-image/lib/uimage.php:252
+#: elements/upfront-image/lib/uimage.php:257
 msgid "Bildunterschriften anzeigen"
 msgstr ""
 
@@ -1202,19 +1309,19 @@ msgid "nie"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:386
-#: elements/upfront-image/lib/uimage.php:254
-#: library/servers/class_upfront_editor_l10n_server.php:713
+#: elements/upfront-image/lib/uimage.php:259
+#: library/servers/class_upfront_editor_l10n_server.php:714
 msgid "Beim Überfahren"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:387
-#: elements/upfront-image/lib/uimage.php:253
-#: library/servers/class_upfront_editor_l10n_server.php:710
+#: elements/upfront-image/lib/uimage.php:258
+#: library/servers/class_upfront_editor_l10n_server.php:711
 msgid "Immer"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:388
-#: elements/upfront-image/lib/uimage.php:223
+#: elements/upfront-image/lib/uimage.php:228
 msgid "Position der Bildunterschrift"
 msgstr ""
 
@@ -1235,7 +1342,7 @@ msgid "Über dem Bild"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:394
-#: elements/upfront-image/lib/uimage.php:233
+#: elements/upfront-image/lib/uimage.php:238
 msgid "Unter dem Bild"
 msgstr ""
 
@@ -1249,15 +1356,15 @@ msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:397
 #: elements/upfront-gallery/lib/ugallery.php:439
-#: elements/upfront-image/lib/uimage.php:258
-#: elements/upfront-image/lib/uimage.php:272
-#: elements/upfront-image/lib/uimage.php:303
+#: elements/upfront-image/lib/uimage.php:263
+#: elements/upfront-image/lib/uimage.php:277
+#: elements/upfront-image/lib/uimage.php:308
 #: elements/upfront-like-box/lib/upfront-like-box.php:110
 #: elements/upfront-slider/lib/upfront_slider.php:226
 #: library/servers/class_upfront_editor_l10n_server.php:214
 #: library/servers/class_upfront_editor_l10n_server.php:288
-#: library/servers/class_upfront_editor_l10n_server.php:645
-#: library/servers/class_upfront_editor_l10n_server.php:647
+#: library/servers/class_upfront_editor_l10n_server.php:646
+#: library/servers/class_upfront_editor_l10n_server.php:648
 msgid "Ok"
 msgstr ""
 
@@ -1287,14 +1394,14 @@ msgid "Farben des Inhaltsbereichs"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:405
-#: elements/upfront-image/lib/uimage.php:265
+#: elements/upfront-image/lib/uimage.php:270
 #: elements/upfront-newnavigation/lib/unewnavigation.php:303
-#: library/servers/class_upfront_editor_l10n_server.php:774
+#: library/servers/class_upfront_editor_l10n_server.php:773
 msgid "Hintergrund"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:406
-#: elements/upfront-image/lib/uimage.php:227
+#: elements/upfront-image/lib/uimage.php:232
 msgid "Bildunterschrift anzeigen"
 msgstr ""
 
@@ -1360,24 +1467,24 @@ msgid "Bilder auswählen"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:426
-#: elements/upfront-image/lib/uimage.php:294
+#: elements/upfront-image/lib/uimage.php:299
 #, php-format
 msgid "Maximale Upload-Dateigröße: %s"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:427
-#: elements/upfront-image/lib/uimage.php:295
+#: elements/upfront-image/lib/uimage.php:300
 msgid "oder durchsuchen Sie Ihre"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:428
-#: elements/upfront-image/lib/uimage.php:296
+#: elements/upfront-image/lib/uimage.php:301
 #: library/media/class_upfront_media_server.php:106
 msgid "Medien durchsuchen"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:429
-#: elements/upfront-image/lib/uimage.php:297
+#: elements/upfront-image/lib/uimage.php:302
 msgid "Wird hochgeladen..."
 msgstr ""
 
@@ -1400,7 +1507,7 @@ msgstr ""
 #: elements/upfront-gallery/lib/ugallery.php:434
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:87
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:150
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:262
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:264
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:207
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:216
 msgid "Titel"
@@ -1415,7 +1522,7 @@ msgid "Bildbeschreibung"
 msgstr ""
 
 #: elements/upfront-gallery/lib/ugallery.php:438
-#: elements/upfront-image/lib/uimage.php:250
+#: elements/upfront-image/lib/uimage.php:255
 msgid "Alternativer Text"
 msgstr ""
 
@@ -1435,8 +1542,8 @@ msgstr ""
 #: library/servers/class_upfront_editor_l10n_server.php:126
 #: library/servers/class_upfront_editor_l10n_server.php:206
 #: library/servers/class_upfront_editor_l10n_server.php:517
-#: library/servers/class_upfront_editor_l10n_server.php:751
-#: library/servers/class_upfront_presets_server.php:609
+#: library/servers/class_upfront_editor_l10n_server.php:750
+#: library/servers/class_upfront_presets_server.php:610
 msgid "Hinzufügen"
 msgstr ""
 
@@ -1457,319 +1564,319 @@ msgstr ""
 msgid "Geben Sie ein, um ein Label auszuwählen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:204
+#: elements/upfront-image/lib/uimage.php:209
 #: library/servers/class_upfront_editor_l10n_server.php:559
-#: library/servers/class_upfront_presets_server.php:651
+#: library/servers/class_upfront_presets_server.php:652
 msgid "Bild"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:205
+#: elements/upfront-image/lib/uimage.php:210
 msgid "Keine Bilder gesendet"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:206
+#: elements/upfront-image/lib/uimage.php:211
 msgid "Nicht erlaubt"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:207
+#: elements/upfront-image/lib/uimage.php:212
 msgid "Ungültige Bild-ID"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:208
+#: elements/upfront-image/lib/uimage.php:213
 msgid "Keine Bild-ID angegeben"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:209
+#: elements/upfront-image/lib/uimage.php:214
 msgid "Keine Änderungen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:210
+#: elements/upfront-image/lib/uimage.php:215
 msgid "Fehler beim Bearbeiten des Bildes"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:211
+#: elements/upfront-image/lib/uimage.php:216
 msgid "Fehler beim Speichern des bearbeiteten Bildes"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:212
+#: elements/upfront-image/lib/uimage.php:217
 msgid "Bild konnte nicht verarbeitet werden."
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:213
+#: elements/upfront-image/lib/uimage.php:218
 msgid "Meine großartige Bildunterschrift"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:215
+#: elements/upfront-image/lib/uimage.php:220
 msgid "Bildelement"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:216
+#: elements/upfront-image/lib/uimage.php:221
 msgid "Das gesamte Bildelement"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:217
+#: elements/upfront-image/lib/uimage.php:222
 msgid "Beschriftungsbereich"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:218
+#: elements/upfront-image/lib/uimage.php:223
 #: elements/upfront-slider/lib/upfront_slider.php:166
 msgid "Beschriftungsebene"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:219
+#: elements/upfront-image/lib/uimage.php:224
 msgid "Bild-Wrapper"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:220
+#: elements/upfront-image/lib/uimage.php:225
 msgid "Bild-Container"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:224
+#: elements/upfront-image/lib/uimage.php:229
 msgid "Sichtbarkeit der Bildunterschrift"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:225
+#: elements/upfront-image/lib/uimage.php:230
 msgid "Bildunterschrift ist deaktiviert für Bilder, die kleiner oder schmaler als 100px sind"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:226
+#: elements/upfront-image/lib/uimage.php:231
 msgid "Bildunterschrift ausblenden"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:228
+#: elements/upfront-image/lib/uimage.php:233
 #: elements/upfront-slider/lib/upfront_slider.php:189
 msgid "Über dem Bild, oben"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:229
+#: elements/upfront-image/lib/uimage.php:234
 #: elements/upfront-slider/lib/upfront_slider.php:190
 msgid "Über dem Bild, unten"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:230
+#: elements/upfront-image/lib/uimage.php:235
 #: elements/upfront-slider/lib/upfront_slider.php:191
 msgid "Bedeckt das Bild, oben"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:231
+#: elements/upfront-image/lib/uimage.php:236
 #: elements/upfront-slider/lib/upfront_slider.php:192
 msgid "Bedeckt das Bild, Mitte"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:232
+#: elements/upfront-image/lib/uimage.php:237
 #: elements/upfront-slider/lib/upfront_slider.php:193
 msgid "Bedeckt das Bild, unten"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:234
+#: elements/upfront-image/lib/uimage.php:239
 #: elements/upfront-slider/lib/upfront_slider.php:188
 #: elements/upfront-slider/lib/upfront_slider.php:203
 msgid "Keine Bildunterschrift"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:235
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:273
-#: library/servers/class_upfront_editor_l10n_server.php:776
+#: elements/upfront-image/lib/uimage.php:240
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:275
+#: library/servers/class_upfront_editor_l10n_server.php:775
 msgid "Bild bearbeiten"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:237
+#: elements/upfront-image/lib/uimage.php:242
 msgid "Bild hinzufügen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:238
+#: elements/upfront-image/lib/uimage.php:243
 #: library/servers/class_upfront_editor_l10n_server.php:326
 msgid "Weitere Werkzeuge"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:239
+#: elements/upfront-image/lib/uimage.php:244
 msgid "Bildunterschrift bearbeiten"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:240
+#: elements/upfront-image/lib/uimage.php:245
 msgid "Bildunterschrift hinzufügen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:241
+#: elements/upfront-image/lib/uimage.php:246
 msgid "Bild ersetzen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:242
+#: elements/upfront-image/lib/uimage.php:247
 msgid "Bildgrößenänderung entsperren"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:243
+#: elements/upfront-image/lib/uimage.php:248
 msgid "Bildgrößenänderung sperren"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:245
+#: elements/upfront-image/lib/uimage.php:250
 msgid "Lege das Bild hier ab."
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:246
+#: elements/upfront-image/lib/uimage.php:251
 msgid "Die Bildbearbeitung ist nur für Bilder geeignet, die in die Mediathek hochgeladen wurden"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:247
+#: elements/upfront-image/lib/uimage.php:252
 msgid "Die Bildbearbeitung ist nur im Desktop-Modus verfügbar."
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:249
+#: elements/upfront-image/lib/uimage.php:254
 msgid "Bildeinstellungen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:251
+#: elements/upfront-image/lib/uimage.php:256
 msgid "Bildunterschrift-Einstellungen:"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:255
+#: elements/upfront-image/lib/uimage.php:260
 #: elements/upfront-slider/lib/upfront_slider.php:207
 msgid "Hintergrund der Bildunterschrift"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:257
-#: library/servers/class_upfront_editor_l10n_server.php:807
+#: elements/upfront-image/lib/uimage.php:262
+#: library/servers/class_upfront_editor_l10n_server.php:806
 msgid "Farbe auswählen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:259
+#: elements/upfront-image/lib/uimage.php:264
 msgid "Abstandseinstellungen:"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:260
+#: elements/upfront-image/lib/uimage.php:265
 msgid "Keinen Themenabstand verwenden"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:261
+#: elements/upfront-image/lib/uimage.php:266
 msgid "Bildstil"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:262
+#: elements/upfront-image/lib/uimage.php:267
 msgid "Form des Bildelements:"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:268
-#: elements/upfront-image/lib/uimage.php:274
+#: elements/upfront-image/lib/uimage.php:273
+#: elements/upfront-image/lib/uimage.php:279
 msgid "An Element anpassen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:269
+#: elements/upfront-image/lib/uimage.php:274
 msgid "An die Maske anpassen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:270
+#: elements/upfront-image/lib/uimage.php:275
 msgid "IMG 100%"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:271
+#: elements/upfront-image/lib/uimage.php:276
 msgid "Bild erweitern"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:273
+#: elements/upfront-image/lib/uimage.php:278
 msgid "Bild speichern"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:275
+#: elements/upfront-image/lib/uimage.php:280
 msgid "Bildgröße wiederherstellen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:276
+#: elements/upfront-image/lib/uimage.php:281
 msgid "Bildgröße zurücksetzen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:277
+#: elements/upfront-image/lib/uimage.php:282
 #: library/servers/class_upfront_editor_l10n_server.php:141
 msgid "Bild austauschen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:278
+#: elements/upfront-image/lib/uimage.php:283
 #: library/media/class_upfront_media_server.php:93
 msgid "Natürliche Größe"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:279
+#: elements/upfront-image/lib/uimage.php:284
 msgid "Anpassen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:280
+#: elements/upfront-image/lib/uimage.php:285
 msgid "Ausfüllen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:281
+#: elements/upfront-image/lib/uimage.php:286
 msgid "Bildsteuerung"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:283
+#: elements/upfront-image/lib/uimage.php:288
 msgid "Das Bild ist vollständig erweitert"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:284
+#: elements/upfront-image/lib/uimage.php:289
 msgid "Das Bild kann nicht erweitert werden"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:285
+#: elements/upfront-image/lib/uimage.php:290
 msgid "Bild wird gespeichert..."
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:286
+#: elements/upfront-image/lib/uimage.php:291
 #: library/servers/class_upfront_editor_l10n_server.php:388
 #: library/servers/class_upfront_editor_l10n_server.php:418
 #: library/servers/class_upfront_editor_l10n_server.php:423
 msgid "Fertig"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:288
+#: elements/upfront-image/lib/uimage.php:293
 msgid "Bild wird vorbereitet"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:289
+#: elements/upfront-image/lib/uimage.php:294
 msgid "Beim Hochladen der Datei ist ein Fehler aufgetreten. Bitte versuche es erneut."
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:292
+#: elements/upfront-image/lib/uimage.php:297
 msgid "Dateien hierher ziehen, um sie hochzuladen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:293
+#: elements/upfront-image/lib/uimage.php:298
 msgid "Datei hochladen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:298
+#: elements/upfront-image/lib/uimage.php:303
 msgid "Verlinkt mit:"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:299
+#: elements/upfront-image/lib/uimage.php:304
 #: library/servers/class_upfront_editor_l10n_server.php:223
 msgid "Kein Link"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:300
+#: elements/upfront-image/lib/uimage.php:305
 #: library/servers/class_upfront_editor_l10n_server.php:310
 msgid "Externer Link"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:301
+#: elements/upfront-image/lib/uimage.php:306
 msgid "Link zu einem Beitrag oder einer Seite"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:302
+#: elements/upfront-image/lib/uimage.php:307
 msgid "Größeres Bild anzeigen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:304
+#: elements/upfront-image/lib/uimage.php:309
 msgid "Um ein Bild in voller Breite zu erhalten, verschieben Sie es bitte zuerst, sodass keine anderen Elemente im Weg sind."
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:305
+#: elements/upfront-image/lib/uimage.php:310
 msgid "Diese Meldung nicht erneut anzeigen"
 msgstr ""
 
-#: elements/upfront-image/lib/uimage.php:306
+#: elements/upfront-image/lib/uimage.php:311
 msgid "Unterstützte Formate: mp4/webm"
 msgstr ""
 
 #: elements/upfront-like-box/lib/upfront-like-box.php:103
-#: library/servers/class_upfront_presets_server.php:653
+#: library/servers/class_upfront_presets_server.php:654
 msgid "Like Box"
 msgstr ""
 
@@ -2001,7 +2108,7 @@ msgstr ""
 #: elements/upfront-login/lib/upfront_login.php:207
 #: elements/upfront-login/lib/upfront_login.php:208
 #: library/servers/class_upfront_editor_l10n_server.php:560
-#: library/servers/class_upfront_presets_server.php:652
+#: library/servers/class_upfront_presets_server.php:653
 msgid "Anmelden"
 msgstr ""
 
@@ -2054,9 +2161,9 @@ msgstr ""
 
 #: elements/upfront-login/lib/upfront_login.php:220
 #: library/media/class_upfront_media_server.php:95
-#: library/servers/class_upfront_editor_l10n_server.php:666
-#: library/servers/class_upfront_editor_l10n_server.php:841
-#: library/servers/class_upfront_presets_server.php:631
+#: library/servers/class_upfront_editor_l10n_server.php:667
+#: library/servers/class_upfront_editor_l10n_server.php:837
+#: library/servers/class_upfront_presets_server.php:632
 msgid "px"
 msgstr ""
 
@@ -2070,7 +2177,7 @@ msgstr ""
 
 #: elements/upfront-login/lib/upfront_login.php:226
 #: library/servers/class_upfront_editor_l10n_server.php:564
-#: library/servers/class_upfront_presets_server.php:656
+#: library/servers/class_upfront_presets_server.php:657
 msgid "Schaltfläche"
 msgstr ""
 
@@ -2098,194 +2205,175 @@ msgstr ""
 msgid "Linkfarbe"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:70
+#: elements/upfront-maps/lib/upfront_maps.php:65
 msgid "Map"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:71
+#: elements/upfront-maps/lib/upfront_maps.php:66
 msgid "Hier kommt die Karte rein."
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:73
+#: elements/upfront-maps/lib/upfront_maps.php:68
 msgid "Map Container"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:74
+#: elements/upfront-maps/lib/upfront_maps.php:69
 msgid "Der Layer, der die Karte umschließt."
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:77
+#: elements/upfront-maps/lib/upfront_maps.php:72
 msgid "Karte hier zentrieren"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:78
+#: elements/upfront-maps/lib/upfront_maps.php:73
 msgid "Marker hinzufügen"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:79
+#: elements/upfront-maps/lib/upfront_maps.php:74
 msgid "Marker entfernen"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:80
+#: elements/upfront-maps/lib/upfront_maps.php:75
 msgid "Symbol ändern"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:82
+#: elements/upfront-maps/lib/upfront_maps.php:77
 msgid "Bitte überprüfe deine Internetverbindung."
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:83
+#: elements/upfront-maps/lib/upfront_maps.php:78
 msgid "Adresse eingeben:"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:84
-msgid "Gib deinen Google Maps API Key in das Feld ein"
+#: elements/upfront-maps/lib/upfront_maps.php:79
+msgid "Bitte trage den API-Schlüssel des ausgewählten Kartenanbieters in den Upfront-Einstellungen ein."
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:86
+#: elements/upfront-maps/lib/upfront_maps.php:81
 msgid "hier"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:87
-msgid "Gib deinen Google Maps API Key im Admin unter dem Upfront-Menü, Untermenü Allgemein ein."
+#: elements/upfront-maps/lib/upfront_maps.php:82
+msgid "Bitte trage den API-Schlüssel des ausgewählten Kartenanbieters unter Upfront > Allgemein ein."
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:88
+#: elements/upfront-maps/lib/upfront_maps.php:83
+msgid "Die Adresssuche ist mit OpenFreeMap nicht verfügbar. Verwende Koordinaten im Format Breitengrad, Längengrad oder setze einen Marker per Kartenklick."
+msgstr ""
+
+#: elements/upfront-maps/lib/upfront_maps.php:84
+msgid "Die Karte konnte nicht geladen werden. Bitte prüfe die Verbindung und die Anbietereinstellungen."
+msgstr ""
+
+#: elements/upfront-maps/lib/upfront_maps.php:85
+msgid "Der Standort konnte nicht gefunden werden. Bitte prüfe die Adresse oder verwende Koordinaten."
+msgstr ""
+
+#: elements/upfront-maps/lib/upfront_maps.php:86
 msgid "Straße, Stadt, Land"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:89
+#: elements/upfront-maps/lib/upfront_maps.php:87
 msgid "oder"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:90
+#: elements/upfront-maps/lib/upfront_maps.php:88
 msgid "Meine aktuelle Position verwenden"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:92
+#: elements/upfront-maps/lib/upfront_maps.php:90
 msgid "Bearbeiten..."
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:93
+#: elements/upfront-maps/lib/upfront_maps.php:91
 msgid "Bild URL (.png):"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:94
+#: elements/upfront-maps/lib/upfront_maps.php:92
 msgid "Map Einstellungen"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:96
+#: elements/upfront-maps/lib/upfront_maps.php:94
 msgid "Adresse:"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:97
-msgid "Google Karte"
+#: elements/upfront-maps/lib/upfront_maps.php:95
+#: library/servers/class_upfront_editor_l10n_server.php:562
+#: library/servers/class_upfront_presets_server.php:655
+msgid "Karte"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:98
+#: elements/upfront-maps/lib/upfront_maps.php:96
 msgid "Kartenstandort"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:100
-#: library/servers/class_upfront_editor_l10n_server.php:724
+#: elements/upfront-maps/lib/upfront_maps.php:98
+#: library/servers/class_upfront_editor_l10n_server.php:725
 msgid "Straßenkarte"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:101
-#: library/servers/class_upfront_editor_l10n_server.php:725
+#: elements/upfront-maps/lib/upfront_maps.php:99
+#: library/servers/class_upfront_editor_l10n_server.php:726
 msgid "Satellit"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:102
-#: library/servers/class_upfront_editor_l10n_server.php:726
-msgid "Hybrid"
+#: elements/upfront-maps/lib/upfront_maps.php:100
+#: library/servers/class_upfront_editor_l10n_server.php:727
+msgid "Satellit mit Beschriftungen"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:103
-#: library/servers/class_upfront_editor_l10n_server.php:727
+#: elements/upfront-maps/lib/upfront_maps.php:101
+#: library/servers/class_upfront_editor_l10n_server.php:728
 msgid "Gelände"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:106
-#: library/servers/class_upfront_editor_l10n_server.php:731
-msgid "Pan"
+#: elements/upfront-maps/lib/upfront_maps.php:102
+#: library/servers/class_upfront_editor_l10n_server.php:729
+msgid "Hell"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:107
-#: library/servers/class_upfront_editor_l10n_server.php:722
+#: elements/upfront-maps/lib/upfront_maps.php:103
+#: library/servers/class_upfront_editor_l10n_server.php:730
+msgid "Dunkel"
+msgstr ""
+
+#: elements/upfront-maps/lib/upfront_maps.php:106
+#: library/servers/class_upfront_editor_l10n_server.php:723
 msgid "Zoom"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:108
-msgid "Kartentyp"
-msgstr ""
-
-#: elements/upfront-maps/lib/upfront_maps.php:109
-#: library/servers/class_upfront_editor_l10n_server.php:733
+#: elements/upfront-maps/lib/upfront_maps.php:107
+#: library/servers/class_upfront_editor_l10n_server.php:734
 msgid "Maßstab"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:110
-msgid "Straßenansicht"
-msgstr ""
-
-#: elements/upfront-maps/lib/upfront_maps.php:111
-#: library/servers/class_upfront_editor_l10n_server.php:735
-msgid "Übersichtskarte"
-msgstr ""
-
-#: elements/upfront-maps/lib/upfront_maps.php:113
+#: elements/upfront-maps/lib/upfront_maps.php:109
 msgid "Map Zoom Level:"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:114
-#: library/servers/class_upfront_editor_l10n_server.php:723
+#: elements/upfront-maps/lib/upfront_maps.php:110
+#: library/servers/class_upfront_editor_l10n_server.php:724
 msgid "Map Stil"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:115
+#: elements/upfront-maps/lib/upfront_maps.php:111
 msgid "Map Kontrollen"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:116
+#: elements/upfront-maps/lib/upfront_maps.php:112
 msgid "Karte verschiebbar"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:117
+#: elements/upfront-maps/lib/upfront_maps.php:113
 msgid "Marker ausblenden"
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:118
-#: library/servers/class_upfront_editor_l10n_server.php:816
-msgid "Benutzerdefinierten Karten-Code verwenden"
-msgstr ""
-
-#: elements/upfront-maps/lib/upfront_maps.php:119
-#: library/servers/class_upfront_editor_l10n_server.php:817
-msgid "Code, der von Apps wie Snazzy Maps generiert wurde"
-msgstr ""
-
-#: elements/upfront-maps/lib/upfront_maps.php:120
-#: library/servers/class_upfront_editor_l10n_server.php:818
-msgid "Karten-Code-Panel öffnen"
-msgstr ""
-
-#: elements/upfront-maps/lib/upfront_maps.php:122
+#: elements/upfront-maps/lib/upfront_maps.php:114
 msgid "Dein aktueller Standort konnte nicht automatisch ermittelt werden."
 msgstr ""
 
-#: elements/upfront-maps/lib/upfront_maps.php:124
+#: elements/upfront-maps/lib/upfront_maps.php:116
 msgid "Zum Ändern klicken"
-msgstr ""
-
-#: elements/upfront-maps/lib/upfront_maps.php:129
-#: library/servers/class_upfront_editor_l10n_server.php:864
-msgid "Benutzerdefinierter Karten-Code"
-msgstr ""
-
-#: elements/upfront-maps/lib/upfront_maps.php:130
-#: library/servers/class_upfront_editor_l10n_server.php:865
-msgid "Füge deinen generierten Code unten ein."
 msgstr ""
 
 #: elements/upfront-newnavigation/lib/unewnavigation.php:230
@@ -2446,7 +2534,7 @@ msgstr ""
 #: elements/upfront-newnavigation/lib/unewnavigation.php:274
 #: library/servers/class_upfront_editor_l10n_server.php:446
 #: library/servers/class_upfront_editor_l10n_server.php:567
-#: library/servers/class_upfront_presets_server.php:608
+#: library/servers/class_upfront_presets_server.php:609
 msgid "Löschen"
 msgstr ""
 
@@ -2482,7 +2570,7 @@ msgstr ""
 #: elements/upfront-newnavigation/lib/unewnavigation.php:282
 #: library/servers/class_upfront_editor_l10n_server.php:260
 #: library/servers/class_upfront_editor_l10n_server.php:342
-#: library/servers/class_upfront_editor_l10n_server.php:662
+#: library/servers/class_upfront_editor_l10n_server.php:663
 msgid "Links"
 msgstr ""
 
@@ -2490,7 +2578,7 @@ msgstr ""
 #: elements/upfront-newnavigation/lib/unewnavigation.php:287
 #: library/servers/class_upfront_editor_l10n_server.php:261
 #: library/servers/class_upfront_editor_l10n_server.php:343
-#: library/servers/class_upfront_editor_l10n_server.php:663
+#: library/servers/class_upfront_editor_l10n_server.php:664
 msgid "Rechts"
 msgstr ""
 
@@ -2507,7 +2595,7 @@ msgid "Ausgelöst"
 msgstr ""
 
 #: elements/upfront-newnavigation/lib/unewnavigation.php:288
-#: library/servers/class_upfront_editor_l10n_server.php:653
+#: library/servers/class_upfront_editor_l10n_server.php:654
 msgid "Oben"
 msgstr ""
 
@@ -2557,7 +2645,7 @@ msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:26
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:134
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:245
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:247
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:191
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:212
 #: library/servers/class_upfront_editor_l10n_server.php:75
@@ -2581,14 +2669,14 @@ msgid "URL"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:29
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:256
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:258
 msgid "Biografie"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:30
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:142
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:166
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:253
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:168
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:255
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:199
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:213
 msgid "Gravatar"
@@ -2635,7 +2723,7 @@ msgid "Link-Text"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:46
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:284
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:286
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:231
 msgid "Größe in px"
 msgstr ""
@@ -2645,7 +2733,7 @@ msgid "Kommentarzähler"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:50
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:258
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:260
 msgid "Kommentarformular"
 msgstr ""
 
@@ -2656,13 +2744,13 @@ msgstr ""
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:52
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:60
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:138
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:194
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:248
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:259
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:196
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:250
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:261
 #: library/servers/class_upfront_editor_l10n_server.php:514
 #: library/servers/class_upfront_editor_l10n_server.php:556
 #: library/servers/class_upfront_editor_l10n_server.php:584
-#: library/servers/class_upfront_presets_server.php:648
+#: library/servers/class_upfront_presets_server.php:649
 msgid "Kommentare"
 msgstr ""
 
@@ -2700,7 +2788,7 @@ msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:64
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:132
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:152
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:154
 #: library/media/class_upfront_media_server.php:116
 #: library/servers/class_upfront_editor_l10n_server.php:187
 #: library/servers/class_upfront_editor_l10n_server.php:279
@@ -2728,8 +2816,8 @@ msgid "Neueste zuerst"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:72
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:247
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:261
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:249
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:263
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:215
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:245
 #: library/servers/class_upfront_editor_l10n_server.php:181
@@ -2741,7 +2829,7 @@ msgid "Beitragsbild"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:74
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:283
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:285
 msgid "An Container anpassen"
 msgstr ""
 
@@ -2782,9 +2870,9 @@ msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:88
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:140
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:158
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:216
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:263
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:160
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:218
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:265
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:197
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:217
 #: elements/upfront-tabs/lib/utabs.php:118
@@ -2946,7 +3034,7 @@ msgid "Liste der Beitragkategorien"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:139
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:257
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:259
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:195
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:214
 #: library/servers/class_upfront_editor_l10n_server.php:596
@@ -2963,7 +3051,7 @@ msgid "Autor-Gravatar-Teil"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:144
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:264
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:266
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:201
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:218
 msgid "Weiterlesen"
@@ -2974,7 +3062,7 @@ msgid "Weiterlesen-Button-Teil"
 msgstr ""
 
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:146
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:265
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:267
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:203
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:219
 msgid "Schlagwörter"
@@ -2996,414 +3084,429 @@ msgstr ""
 msgid "Beitragstitel-Teil"
 msgstr ""
 
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:152
+msgid "Beitrags-Wrapper"
+msgstr ""
+
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:153
+msgid "Der Container für alle Teile des Beitragsinhalts"
+msgstr ""
+
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:155
 msgid "Der Bereich, der das Veröffentlichungsdatum enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:154
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:156
 msgid "Titel-Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:155
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:157
 msgid "Der Bereich, der den Beitragstitel enthält"
 msgstr ""
 
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:158
+msgid "Titel-Überschrift"
+msgstr ""
+
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:159
+msgid "Die H1-Überschrift des Beitragstitels"
+msgstr ""
+
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:161
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:163
 msgid "Der Bereich, der den Beitragsinhalt enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:160
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:218
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:162
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:220
 msgid "Inhaltsabsatz"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:162
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:164
 msgid "Autor-Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:163
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:165
 msgid "Der Bereich, der den Benutzernamen des Autors enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:164
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:166
 msgid "Autoren-Links"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:165
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:167
 msgid "Die Links des Autors"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:167
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:169
 msgid "Der Bereich, der das Gravatar-Bild enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:168
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:170
 msgid "Autor-E-Mail-Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:169
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:171
 msgid "Der Bereich, der die E-Mail des Autors enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:170
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:172
 msgid "Autor-URL-Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:171
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:173
 msgid "Der Bereich, der die URL des Autors enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:172
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:174
 msgid "Autor-E-Mail"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:173
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:175
 msgid "Die E-Mail des Autors"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:174
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:176
 msgid "Autor-URL"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:175
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:177
 msgid "Die URL des Autors"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:176
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:178
 msgid "Autor-Biografie"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:177
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:179
 msgid "Der Bereich, der die Biografie des Autors enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:178
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:180
 msgid "Tags Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:179
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:181
 msgid "Der Bereich, der alle Beitrags-Tags enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:180
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:182
 msgid "Kategorie-Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:181
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:183
 msgid "Der Bereich, der alle Beitragkategorien enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:182
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:184
 msgid "Tag-Link"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:183
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:185
 msgid "Der Link des Tags"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:184
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:186
 msgid "Kategorie-Link"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:185
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:187
 msgid "Der Link der Kategorie"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:186
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:188
 msgid "Thumbnail-Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:187
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:189
 msgid "Der Bereich, der das Beitragsbild enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:188
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:190
 msgid "Thumbnail-Bild"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:189
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:191
 msgid "Das Beitragsbild"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:190
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:192
 msgid "Meta-Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:191
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:193
 msgid "Der Bereich, der alle Meta-Inhalte enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:192
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:194
 msgid "Kommentaranzahl"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:193
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:195
 msgid "Der Bereich, der die Anzahl der Kommentare enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:195
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:201
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:197
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:203
 msgid "Der Bereich, der alle Kommentare enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:196
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:198
 msgid "Seitennummerierung"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:197
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:199
 msgid "Der Bereich, der die Links zur Seitennummerierung enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:198
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:200
 msgid "Formular"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:199
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:201
 msgid "Der Bereich, der das Kommentarformular enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:200
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:202
 msgid "Kommentare-Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:202
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:204
 msgid "Kommentar-LI"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:203
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:205
 msgid "Das LI, das Kommentardaten enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:205
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:207
 msgid "Der Bereich, der Kommentardaten enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:206
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:208
 msgid "Avatar"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:207
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:209
 msgid "Der Bereich, der den Kommentar-Avatar enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:208
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:210
 msgid "Avatar-Bild"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:209
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:211
 msgid "Das Avatar-Bild"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:210
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:267
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:212
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:269
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:221
 msgid "Meta"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:211
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:213
 msgid "Der Bereich, der die Kommentar-Meta enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:212
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:214
 msgid "Meta-Autor"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:213
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:215
 msgid "Der Bereich, der den Kommentar-Autor-Link enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:214
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:216
 msgid "Meta-Zeit"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:215
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:217
 msgid "Der Bereich, der die Veröffentlichungszeit enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:217
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:219
 msgid "Der Bereich, der den Kommentarinhalt enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:219
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:221
 msgid "Der Bereich, der den Kommentartext enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:220
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:222
 msgid "Bearbeitungslink"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:221
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:223
 msgid "Der Bereich, der den Bearbeitungslink enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:222
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:224
 msgid "Actions Wrapper"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:223
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:225
 msgid "Der Bereich, der alle Aktionsschaltflächen enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:225
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:227
 msgid "Die Antwort-Schaltfläche"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:227
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:229
 msgid "Antwort-Titel"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:228
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:230
 msgid "Die Überschrift des Antwort-Titels"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:229
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:231
 msgid "Angemeldet-Bereich"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:230
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:232
 msgid "Der Bereich, der die Informationen zum angemeldeten Benutzer enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:231
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:233
 msgid "Angemeldet-Link"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:232
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:234
 msgid "Der Bereich, der den Link zum angemeldeten Benutzer enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:233
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:235
 msgid "Felder-Bereich"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:234
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:236
 msgid "Der Bereich, der alle Felder zum Veröffentlichen eines Kommentars enthält"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:235
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:237
 msgid "Eingabe"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:236
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:238
 msgid "Die Eingabefelder zum Veröffentlichen eines Kommentars"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:237
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:239
 msgid "Textbereich"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:238
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:240
 msgid "Das Textfeld zum Veröffentlichen eines Kommentars"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:239
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:241
 msgid "Kommentar-Schaltfläche"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:240
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:242
 msgid "Die Schaltfläche zum Veröffentlichen eines Kommentars"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:244
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:269
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:246
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:271
 #: library/servers/class_upfront_editor_l10n_server.php:579
 msgid "Beitragsdaten"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:246
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:248
 msgid "Kategorien &amp; Schlagwörter"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:251
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:253
 msgid "Datum der Veröffentlichung"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:252
-#: library/servers/class_upfront_editor_l10n_server.php:763
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:254
+#: library/admin/class_upfront_admin_codepen.php:254
+#: library/servers/class_upfront_editor_l10n_server.php:762
 msgid "Name"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:254
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:256
 msgid "-Mail"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:255
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:257
 #: elements/upfront-post-data/lib/parts/class_upfront_post_data_partview_author.php:132
 msgid "Website"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:260
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:262
 msgid "Kommentare-Paginierung"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:266
 #: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:268
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:270
 msgid "Kategorien & Schlagwörter"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:270
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:272
 msgid "Bildoptionen"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:271
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:273
 msgid "Bild sperren"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:272
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:274
 msgid "Bild tauschen"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:275
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:277
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:224
 msgid "HTML bearbeiten"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:276
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:278
 msgid "Template bearbeiten"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:277
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:279
 msgid "Benutzerdefiniertes Markup"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:278
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:280
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:225
 #: library/servers/class_upfront_editor_l10n_server.php:350
 msgid "Format"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:279
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:281
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:226
 msgid "max. Kategorien"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:280
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:282
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:227
 msgid "max. Schlagwörter"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:281
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:283
 msgid "Kommentare ausblenden, wenn keine vorhanden"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:282
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:284
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:229
 msgid "Wörter begrenzen"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:286
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:288
 msgid "Meta-Feld einfügen"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:287
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:289
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:234
 msgid "Versteckte Felder ausblenden"
 msgstr ""
 
-#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:288
+#: elements/upfront-post-data/lib/class_upfront_post_data_l10n_server.php:290
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:235
 msgid "Verfügbare Meta-Felder"
 msgstr ""
@@ -3667,7 +3770,7 @@ msgstr ""
 
 #: elements/upfront-posts/lib/class_upfront_posts_data.php:243
 #: elements/upfront-social-media/lib/upfront-social-media.php:153
-#: library/servers/class_upfront_editor_l10n_server.php:852
+#: library/servers/class_upfront_editor_l10n_server.php:848
 msgid "Mittel"
 msgstr ""
 
@@ -3717,7 +3820,7 @@ msgstr ""
 #: elements/upfront-search/lib/upfront_search.php:56
 #: library/media/class_upfront_media_server.php:105
 #: library/servers/class_upfront_editor_l10n_server.php:566
-#: library/servers/class_upfront_presets_server.php:658
+#: library/servers/class_upfront_presets_server.php:659
 msgid "Suche"
 msgstr ""
 
@@ -3770,7 +3873,7 @@ msgid "Abgerundete Form"
 msgstr ""
 
 #: elements/upfront-slider/lib/upfront_slider.php:159
-#: library/servers/class_upfront_presets_server.php:659
+#: library/servers/class_upfront_presets_server.php:660
 msgid "Slider"
 msgstr ""
 
@@ -3911,22 +4014,22 @@ msgid "Automatisch drehen alle "
 msgstr ""
 
 #: elements/upfront-slider/lib/upfront_slider.php:212
-#: library/servers/class_upfront_editor_l10n_server.php:714
+#: library/servers/class_upfront_editor_l10n_server.php:715
 msgid "Nach unten gleiten"
 msgstr ""
 
 #: elements/upfront-slider/lib/upfront_slider.php:213
-#: library/servers/class_upfront_editor_l10n_server.php:715
+#: library/servers/class_upfront_editor_l10n_server.php:716
 msgid "Nach oben gleiten"
 msgstr ""
 
 #: elements/upfront-slider/lib/upfront_slider.php:214
-#: library/servers/class_upfront_editor_l10n_server.php:717
+#: library/servers/class_upfront_editor_l10n_server.php:718
 msgid "Nach rechts gleiten"
 msgstr ""
 
 #: elements/upfront-slider/lib/upfront_slider.php:215
-#: library/servers/class_upfront_editor_l10n_server.php:716
+#: library/servers/class_upfront_editor_l10n_server.php:717
 msgid "Nach links gleiten"
 msgstr ""
 
@@ -3971,7 +4074,7 @@ msgid "Mit Pfeiltasten durch Folien navigieren?"
 msgstr ""
 
 #: elements/upfront-slider/lib/upfront_slider.php:227
-#: library/servers/class_upfront_editor_l10n_server.php:719
+#: library/servers/class_upfront_editor_l10n_server.php:720
 msgid "Reihenfolge der Folien"
 msgstr ""
 
@@ -3984,7 +4087,7 @@ msgid "Folien"
 msgstr ""
 
 #: elements/upfront-slider/lib/upfront_slider.php:230
-#: library/servers/class_upfront_editor_l10n_server.php:720
+#: library/servers/class_upfront_editor_l10n_server.php:721
 msgid "Folie hinzufügen"
 msgstr ""
 
@@ -4025,7 +4128,7 @@ msgid "Bist Du sicher, dass Du diese Folie löschen möchtest?"
 msgstr ""
 
 #: elements/upfront-social-media/lib/upfront-social-media.php:142
-#: library/servers/class_upfront_presets_server.php:660
+#: library/servers/class_upfront_presets_server.php:661
 msgid "Social"
 msgstr ""
 
@@ -4054,7 +4157,7 @@ msgid "Dienste"
 msgstr ""
 
 #: elements/upfront-social-media/lib/upfront-social-media.php:150
-#: library/admin/class_upfront_admin_codepen.php:77
+#: library/admin/class_upfront_admin_codepen.php:85
 #: library/servers/class_upfront_editor_l10n_server.php:496
 msgid "Größe"
 msgstr ""
@@ -4109,7 +4212,7 @@ msgstr ""
 
 #: elements/upfront-tabs/lib/utabs.php:114
 #: elements/upfront-tabs/lib/utabs.php:125
-#: library/servers/class_upfront_presets_server.php:661
+#: library/servers/class_upfront_presets_server.php:662
 msgid "Tabs"
 msgstr ""
 
@@ -4188,7 +4291,7 @@ msgid "Einen Tab hinzufügen"
 msgstr ""
 
 #: elements/upfront-tabs/lib/utabs.php:142
-#: elements/upfront-text/lib/upfront_text.php:153
+#: elements/upfront-text/lib/upfront_text.php:161
 msgid "Hintergrund des Inhaltsbereichs"
 msgstr ""
 
@@ -4200,102 +4303,102 @@ msgstr ""
 msgid "Tab-Hintergrund"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:119
+#: elements/upfront-text/lib/upfront_text.php:127
 #: library/servers/class_upfront_editor_l10n_server.php:576
-#: library/servers/class_upfront_presets_server.php:667
+#: library/servers/class_upfront_presets_server.php:668
 msgid "Text"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:122
+#: elements/upfront-text/lib/upfront_text.php:130
 msgid "Der Layer welcher all den Text des Elements enthält."
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:126
+#: elements/upfront-text/lib/upfront_text.php:134
 msgid "<p>Mein großartiger Platzhalterinhalt kommt hier hin</p>"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:127
+#: elements/upfront-text/lib/upfront_text.php:135
 msgid "Doppelklick zum Bearbeiten des Textes"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:129
-#: library/servers/class_upfront_presets_server.php:620
-#: library/servers/class_upfront_presets_server.php:630
+#: elements/upfront-text/lib/upfront_text.php:137
+#: library/servers/class_upfront_presets_server.php:621
+#: library/servers/class_upfront_presets_server.php:631
 msgid "Rahmen"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:131
+#: elements/upfront-text/lib/upfront_text.php:139
 msgid "Durchgehend"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:132
+#: elements/upfront-text/lib/upfront_text.php:140
 msgid "Gestrichelt"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:133
+#: elements/upfront-text/lib/upfront_text.php:141
 msgid "Gepunktet"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:138
+#: elements/upfront-text/lib/upfront_text.php:146
 msgid "Titelüberschrift (H1)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:139
+#: elements/upfront-text/lib/upfront_text.php:147
 msgid "Überschrift (H2)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:140
+#: elements/upfront-text/lib/upfront_text.php:148
 msgid "Überschrift(H3)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:141
+#: elements/upfront-text/lib/upfront_text.php:149
 msgid "Überschrift (H4)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:142
+#: elements/upfront-text/lib/upfront_text.php:150
 msgid "Überschrift (H5)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:143
+#: elements/upfront-text/lib/upfront_text.php:151
 msgid "Überschrift (H6)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:144
+#: elements/upfront-text/lib/upfront_text.php:152
 #: library/servers/class_upfront_editor_l10n_server.php:486
 msgid "Absatz (P)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:145
+#: elements/upfront-text/lib/upfront_text.php:153
 msgid "Ankerlink (A)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:146
+#: elements/upfront-text/lib/upfront_text.php:154
 msgid "Ankerlink Hover (A:HOVER)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:147
+#: elements/upfront-text/lib/upfront_text.php:155
 #: library/servers/class_upfront_editor_l10n_server.php:490
 msgid "Ungeordnete Liste (UL)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:148
+#: elements/upfront-text/lib/upfront_text.php:156
 #: library/servers/class_upfront_editor_l10n_server.php:491
 msgid "Geordnete Liste (OL)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:149
+#: elements/upfront-text/lib/upfront_text.php:157
 msgid "Zitat (BLOCKQUOTE)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:150
+#: elements/upfront-text/lib/upfront_text.php:158
 msgid "Zitat Alternative (BLOCKQUOTE)"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:155
+#: elements/upfront-text/lib/upfront_text.php:163
 msgid "Zusätzliches Padding"
 msgstr ""
 
-#: elements/upfront-text/lib/upfront_text.php:156
+#: elements/upfront-text/lib/upfront_text.php:164
 msgid "Zusätzliches Padding ist praktisch, wenn Sie einen Rahmen oder eine Hintergrundfarbe gesetzt haben."
 msgstr ""
 
@@ -4389,7 +4492,7 @@ msgstr ""
 #: elements/upfront-widget/lib/class_upfront_widget_view.php:86
 #: elements/upfront-widget/lib/class_upfront_widget_view.php:89
 #: library/servers/class_upfront_editor_l10n_server.php:574
-#: library/servers/class_upfront_presets_server.php:664
+#: library/servers/class_upfront_presets_server.php:665
 msgid "Widget"
 msgstr ""
 
@@ -4449,7 +4552,7 @@ msgstr ""
 
 #: elements/upfront-youtube/lib/uyoutube.php:141
 #: library/servers/class_upfront_editor_l10n_server.php:575
-#: library/servers/class_upfront_presets_server.php:665
+#: library/servers/class_upfront_presets_server.php:666
 msgid "YouTube"
 msgstr ""
 
@@ -4498,7 +4601,7 @@ msgid "Video beim Laden der Seite abspielen"
 msgstr ""
 
 #: elements/upfront-youtube/lib/uyoutube.php:154
-#: library/servers/class_upfront_editor_l10n_server.php:740
+#: library/servers/class_upfront_editor_l10n_server.php:739
 msgid "Schleife"
 msgstr ""
 
@@ -4588,20 +4691,20 @@ msgstr ""
 msgid "Die Ebene, die das Thumbnail-Bild und den Titel enthält."
 msgstr ""
 
-#: functions.php:408
+#: functions.php:420
 #: library/servers/class_upfront_editor_l10n_server.php:47
 msgid "Bitte halte noch ein kleines bisschen länger durch."
 msgstr ""
 
-#: functions.php:555
+#: functions.php:567
 msgid "Upfront: Externe Avatare"
 msgstr ""
 
-#: functions.php:587
+#: functions.php:599
 msgid "Externe Avatar-Dienste (z.B. Gravatar) fuer Upfront laden"
 msgstr ""
 
-#: functions.php:590
+#: functions.php:602
 msgid "Standard ist AUS. Wenn deaktiviert, nutzt Upfront nur lokale Platzhalterbilder."
 msgstr ""
 
@@ -4611,7 +4714,7 @@ msgstr ""
 #: layouts/single-404_page.php:12
 #: layouts/single-full.php:10
 #: layouts/single.php:12
-#: library/theme/class_upfront_theme.php:77
+#: library/theme/class_upfront_theme.php:78
 msgid "Main Area"
 msgstr ""
 
@@ -4619,7 +4722,7 @@ msgstr ""
 #: layouts/index-full.php:190
 #: layouts/single-full.php:186
 #: library/servers/class_upfront_editor_l10n_server.php:563
-#: library/servers/class_upfront_presets_server.php:655
+#: library/servers/class_upfront_presets_server.php:656
 msgid "Navigation"
 msgstr ""
 
@@ -4649,13 +4752,42 @@ msgstr ""
 msgid "Right Sidebar"
 msgstr ""
 
-#: library/admin/class_upfront_admin_api_keys.php:56
-msgid "Google Maps"
+#: library/admin/class_upfront_admin_api_keys.php:59
+msgid "Geoapify API-Schlüssel"
 msgstr ""
 
-#: library/admin/class_upfront_admin_api_keys.php:58
+#: library/admin/class_upfront_admin_api_keys.php:61
 #, php-format
-msgid "Du kannst den API-Schlüssel <a href=\"%s\" target=\"_blank\">hier</a> erhalten"
+msgid "Den API-Schlüssel erhältst du <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">bei Geoapify</a>."
+msgstr ""
+
+#: library/admin/class_upfront_admin_api_keys.php:66
+msgid "MapTiler API-Schlüssel"
+msgstr ""
+
+#: library/admin/class_upfront_admin_api_keys.php:68
+#, php-format
+msgid "Den API-Schlüssel erhältst du <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">bei MapTiler</a>."
+msgstr ""
+
+#: library/admin/class_upfront_admin_api_keys.php:119
+msgid "Kartenanbieter"
+msgstr ""
+
+#: library/admin/class_upfront_admin_api_keys.php:121
+msgid "OpenFreeMap (kostenlos, ohne API-Schlüssel)"
+msgstr ""
+
+#: library/admin/class_upfront_admin_api_keys.php:122
+msgid "Geoapify"
+msgstr ""
+
+#: library/admin/class_upfront_admin_api_keys.php:123
+msgid "MapTiler"
+msgstr ""
+
+#: library/admin/class_upfront_admin_api_keys.php:126
+msgid "OpenFreeMap benötigt keinen Schlüssel. Für die Adresssuche wähle Geoapify oder MapTiler und trage den jeweiligen Schlüssel ein."
 msgstr ""
 
 #: library/admin/class_upfront_admin_codepen.php:19
@@ -4663,287 +4795,317 @@ msgid "Upfront zu CodePen"
 msgstr ""
 
 #: library/admin/class_upfront_admin_codepen.php:20
-#: library/admin/class_upfront_admin_codepen.php:129
+#: library/admin/class_upfront_admin_codepen.php:159
 msgid "CodePen-Styleguide"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:64
+#: library/admin/class_upfront_admin_codepen.php:72
 msgid "Style wird geprüft …"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:65
+#: library/admin/class_upfront_admin_codepen.php:73
 msgid "Style wird importiert …"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:66
+#: library/admin/class_upfront_admin_codepen.php:74
 msgid "Der Theme-Style wurde importiert."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:67
+#: library/admin/class_upfront_admin_codepen.php:75
 msgid "Die ausgewählten Einstellungen des aktiven Themes werden ersetzt. Fortfahren?"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:68
+#: library/admin/class_upfront_admin_codepen.php:76
 msgid "CodePen konnte nicht verarbeitet werden."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:69
+#: library/admin/class_upfront_admin_codepen.php:77
 msgid "Dieser Pen zeigt seinen Styleguide, übermittelt aber noch keine Importdaten. Erstelle ihn einmal mit dem aktuellen Upfront-Export neu."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:71
+#: library/admin/class_upfront_admin_codepen.php:79
 msgid "Keine Farben"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:72
-#: library/admin/class_upfront_admin_codepen.php:202
+#: library/admin/class_upfront_admin_codepen.php:80
+#: library/admin/class_upfront_admin_codepen.php:232
 msgid "Schriften"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:73
+#: library/admin/class_upfront_admin_codepen.php:81
 msgid "Keine Schriften"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:75
+#: library/admin/class_upfront_admin_codepen.php:83
 #: library/servers/class_upfront_editor_l10n_server.php:581
 msgid "Element"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:76
+#: library/admin/class_upfront_admin_codepen.php:84
 #: library/servers/class_upfront_editor_l10n_server.php:494
 msgid "Schrift"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:79
+#: library/admin/class_upfront_admin_codepen.php:87
 msgid "Keine Typografie-Regeln"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:80
+#: library/admin/class_upfront_admin_codepen.php:88
 msgid "Style wird geprüft ..."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:81
+#: library/admin/class_upfront_admin_codepen.php:89
 msgid "CodePen-Style-Vorschau"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:82
+#: library/admin/class_upfront_admin_codepen.php:90
 msgid "Keine Importdaten verfügbar."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:83
+#: library/admin/class_upfront_admin_codepen.php:91
+#: library/admin/class_upfront_admin_codepen.php:252
+msgid "Vorlage auswählen, um die Vorschau zu sehen."
+msgstr ""
+
+#: library/admin/class_upfront_admin_codepen.php:92
+msgid "Die Vorlage wurde im Child-Theme gespeichert."
+msgstr ""
+
+#: library/admin/class_upfront_admin_codepen.php:93
+msgid "Die Vorlage wurde aus dem Theme gelöscht."
+msgstr ""
+
+#: library/admin/class_upfront_admin_codepen.php:94
 msgid "Überschrift"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:84
+#: library/admin/class_upfront_admin_codepen.php:95
 msgid "Beispiel-Link"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:85
+#: library/admin/class_upfront_admin_codepen.php:96
 msgid "Beispieltext für die Typografie des aktiven Themes."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:86
+#: library/admin/class_upfront_admin_codepen.php:97
 msgid "Listeneintrag"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:87
+#: library/admin/class_upfront_admin_codepen.php:98
 msgid "Beispiel für ein Zitat."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:88
+#: library/admin/class_upfront_admin_codepen.php:99
 msgid "Alternatives Zitat."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:130
+#: library/admin/class_upfront_admin_codepen.php:160
 msgid "Übertrage Farben, Schriften und Typografie zwischen Deinem aktiven Upfront-Theme und kompatiblen CodePens."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:132
+#: library/admin/class_upfront_admin_codepen.php:162
 msgid "Aktives Theme"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:134
+#: library/admin/class_upfront_admin_codepen.php:164
 #, php-format
 msgid "Theme-Version %s"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:136
+#: library/admin/class_upfront_admin_codepen.php:166
 #, php-format
 msgid "Style-Schema v%s"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:139
+#: library/admin/class_upfront_admin_codepen.php:169
 msgid "Schnellzugriff"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:140
+#: library/admin/class_upfront_admin_codepen.php:170
 msgid "Style exportieren"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:141
+#: library/admin/class_upfront_admin_codepen.php:171
 msgid "Style importieren"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:142
+#: library/admin/class_upfront_admin_codepen.php:172
 msgid "Offizielle Collection"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:147
+#: library/admin/class_upfront_admin_codepen.php:177
 msgid "Theme-Stile exportieren"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:149
+#: library/admin/class_upfront_admin_codepen.php:179
 msgid "Erstellt einen neuen CodePen mit den Farben und Typografie-Einstellungen des aktiven Upfront-Themes."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:152
+#: library/admin/class_upfront_admin_codepen.php:182
 msgid "Neuen Pen erstellen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:157
+#: library/admin/class_upfront_admin_codepen.php:187
 msgid "Theme-Stile finden und importieren"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:161
+#: library/admin/class_upfront_admin_codepen.php:191
 msgid "Theme-Style auswählen:"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:162
+#: library/admin/class_upfront_admin_codepen.php:192
 msgid "Suche in der offiziellen UF-CodePens-Collection oder in Deinen eigenen Pens nach dem gewünschten Style."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:164
+#: library/admin/class_upfront_admin_codepen.php:194
 msgid "Offizielle Collection öffnen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:165
+#: library/admin/class_upfront_admin_codepen.php:195
 msgid "Meine UF CodePens öffnen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:169
+#: library/admin/class_upfront_admin_codepen.php:199
 msgid "Pen-URL kopieren:"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:170
+#: library/admin/class_upfront_admin_codepen.php:200
 msgid "Öffne den gewünschten Pen und kopiere seine normale CodePen-Adresse aus der Browserzeile."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:173
+#: library/admin/class_upfront_admin_codepen.php:203
 msgid "Style prüfen und importieren:"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:174
+#: library/admin/class_upfront_admin_codepen.php:204
 msgid "Füge die Pen-URL hier ein. Nach der Prüfung kannst Du Farben, Schriften und Typografie gezielt übernehmen."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:178
+#: library/admin/class_upfront_admin_codepen.php:208
 msgid "CodePen-URL"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:180
+#: library/admin/class_upfront_admin_codepen.php:210
 msgid "Style prüfen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:185
+#: library/admin/class_upfront_admin_codepen.php:215
 msgid "Aktives Upfront-Theme"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:189
+#: library/admin/class_upfront_admin_codepen.php:219
 msgid "Zu importierender CodePen-Style"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:190
+#: library/admin/class_upfront_admin_codepen.php:220
 msgid "Noch kein Style geprüft."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:193
+#: library/admin/class_upfront_admin_codepen.php:223
 msgid "Gerenderte CodePen-Vorschau"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:194
+#: library/admin/class_upfront_admin_codepen.php:224
 msgid "Füge oben eine Pen-URL ein, um die Vorschau zu laden."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:198
+#: library/admin/class_upfront_admin_codepen.php:228
 msgid "Bis hierher wurde Dein aktives Theme nicht verändert."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:200
+#: library/admin/class_upfront_admin_codepen.php:230
 msgid "Was möchtest Du übernehmen?"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:205
+#: library/admin/class_upfront_admin_codepen.php:235
 msgid "Ausgewählte Werte übernehmen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:210
+#: library/admin/class_upfront_admin_codepen.php:240
+msgid "Code-Element-Vorlagen"
+msgstr ""
+
+#: library/admin/class_upfront_admin_codepen.php:244
+msgid "Gespeicherte Vorlage"
+msgstr ""
+
+#: library/admin/class_upfront_admin_codepen.php:246
+msgid "Vorlage auswählen"
+msgstr ""
+
+#: library/admin/class_upfront_admin_codepen.php:251
+#: library/servers/class_upfront_editor_l10n_server.php:305
+msgid "Vorlage löschen"
+msgstr ""
+
+#: library/admin/class_upfront_admin_codepen.php:268
+msgid "Noch keine lokalen Code-Vorlagen gespeichert."
+msgstr ""
+
+#: library/admin/class_upfront_admin_codepen.php:274
 msgid "Hilfreiche CodePens"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:224
+#: library/admin/class_upfront_admin_codepen.php:288
 msgid "In dieser Collection sind aktuell noch keine Pens."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:225
+#: library/admin/class_upfront_admin_codepen.php:289
 msgid "Sobald hilfreiche Erweiterungen ausgewählt sind, erscheinen sie hier als direkt nutzbare Vorschau."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:229
+#: library/admin/class_upfront_admin_codepen.php:293
 msgid "Collection extern öffnen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:230
+#: library/admin/class_upfront_admin_codepen.php:294
 msgid "Eigenen CodePen einreichen und prüfen lassen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:261
+#: library/admin/class_upfront_admin_codepen.php:325
 msgid "Wähle mindestens einen Bereich für den Import aus."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:281
-msgid "Du hast keine Berechtigung für diesen Import."
-msgstr ""
-
-#: library/admin/class_upfront_admin_codepen.php:288
-#: library/admin/class_upfront_admin_codepen.php:326
+#: library/admin/class_upfront_admin_codepen.php:341
+#: library/admin/class_upfront_admin_codepen.php:379
 msgid "Der Upfront-Style im Pen ist beschädigt."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:297
+#: library/admin/class_upfront_admin_codepen.php:350
 msgid "Der eingefügte Code ist zu groß."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:311
-#: library/admin/class_upfront_admin_codepen.php:316
+#: library/admin/class_upfront_admin_codepen.php:364
+#: library/admin/class_upfront_admin_codepen.php:369
 msgid "Der Pen ist nicht erreichbar oder nicht öffentlich."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:314
+#: library/admin/class_upfront_admin_codepen.php:367
 msgid "CodePen konnte die Importdaten nicht automatisch bereitstellen."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:322
+#: library/admin/class_upfront_admin_codepen.php:375
 msgid "Dieser Pen enthält keinen importierbaren Upfront-Style."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:334
-#: library/admin/class_upfront_admin_codepen.php:344
+#: library/admin/class_upfront_admin_codepen.php:387
+#: library/admin/class_upfront_admin_codepen.php:397
 msgid "Bitte gib eine gültige öffentliche CodePen-URL ein."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:348
+#: library/admin/class_upfront_admin_codepen.php:401
 msgid "Die URL muss direkt auf einen CodePen verweisen."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:356
+#: library/admin/class_upfront_admin_codepen.php:409
 msgid "Diese Upfront-Style-Version wird nicht unterstützt."
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:359
+#: library/admin/class_upfront_admin_codepen.php:412
 msgid "Upfront Theme Style"
 msgstr ""
 
-#: library/admin/class_upfront_admin_codepen.php:428
+#: library/admin/class_upfront_admin_codepen.php:494
 msgid "CodePen-Inspiration"
 msgstr ""
 
@@ -5139,101 +5301,129 @@ msgstr ""
 msgid "CodePen-Styleguide erstellen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:102
+#: library/admin/class_upfront_admin_general.php:86
+msgid "PSOURCE Manager & Open Source"
+msgstr ""
+
+#: library/admin/class_upfront_admin_general.php:89
+msgid "PSOURCE Manager"
+msgstr ""
+
+#: library/admin/class_upfront_admin_general.php:90
+msgid "Entdecke, installiere und aktualisiere PSOURCE Plugins und Themes zentral über ein Dashboard – für einzelne ClassicPress-Websites und Multisite-Netzwerke."
+msgstr ""
+
+#: library/admin/class_upfront_admin_general.php:91
+msgid "Der PSOURCE Manager bietet außerdem einen Produktkatalog, automatische Update-Prüfungen, Netzwerk-Tools und eine Verwaltung der Berechtigungen."
+msgstr ""
+
+#: library/admin/class_upfront_admin_general.php:92
+msgid "PSOURCE Manager entdecken"
+msgstr ""
+
+#: library/admin/class_upfront_admin_general.php:95
+msgid "PSOURCE unterstützen"
+msgstr ""
+
+#: library/admin/class_upfront_admin_general.php:96
+msgid "Hilf uns, unsere Open-Source-Projekte für ClassicPress weiterzuentwickeln."
+msgstr ""
+
+#: library/admin/class_upfront_admin_general.php:97
+msgid "Open Source unterstützen"
+msgstr ""
+
+#: library/admin/class_upfront_admin_general.php:120
 msgid "API Schlüssel"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:135
+#: library/admin/class_upfront_admin_general.php:154
 msgid "Anforderungswarteschlange und Caching-Strategie"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:164
+#: library/admin/class_upfront_admin_general.php:182
 msgid "Debug-Optionen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:167
+#: library/admin/class_upfront_admin_general.php:185
 #, php-format
 msgid "Hier findest Du verschiedene Debug-Hilfen, die Du ausprobieren kannst, wenn etwas schief geht. Bevor Du die untenstehenden Optionen ausprobierst, stelle bitte sicher, dass Du einen <a target=\"_blank\" href=\"%s\"><strong>Leeren Cache &amp; Hard Reload</strong></a> durchgeführt hast, das löst normalerweise die meisten Probleme."
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:170
+#: library/admin/class_upfront_admin_general.php:188
 msgid "Kann nach Core-Upgrades hilfreich sein."
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:171
+#: library/admin/class_upfront_admin_general.php:189
 msgid "Upfront Cache leeren"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:174
-msgid "Google Maps API ausschließen"
-msgstr ""
-
-#: library/admin/class_upfront_admin_general.php:184
+#: library/admin/class_upfront_admin_general.php:192
 msgid "Externe Avatare laden"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:192
+#: library/admin/class_upfront_admin_general.php:200
 msgid "Aus: nur lokale Platzhalterbilder. An: Gravatar/andere externe Avatar-Dienste laden."
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:196
+#: library/admin/class_upfront_admin_general.php:204
 msgid "Setzt das Layout auf das Standard-Erscheinungsbild zurück – Vorsicht!"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:203
+#: library/admin/class_upfront_admin_general.php:211
 msgid "Bitte wähle ein Layout zum Zurücksetzen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:216
+#: library/admin/class_upfront_admin_general.php:224
 msgid "Globale Bereiche einbeziehen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:219
+#: library/admin/class_upfront_admin_general.php:227
 msgid "Du hast kein gespeichertes Layout zum Zurücksetzen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:222
+#: library/admin/class_upfront_admin_general.php:230
 msgid "Layout zurücksetzen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:225
+#: library/admin/class_upfront_admin_general.php:233
 msgid "Theme auf Standardzustand zurücksetzen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:226
+#: library/admin/class_upfront_admin_general.php:234
 msgid "<small><strong class=\"warning-text\">ACHTUNG:</strong> Dies setzt Dein aktives Theme auf den Zustand zurück, in dem es sich bei der ersten Installation befand. Dies kann nicht rückgängig gemacht werden, also bitte vorher sichern.</small>"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:227
+#: library/admin/class_upfront_admin_general.php:235
 msgid "Theme zurücksetzen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:250
+#: library/admin/class_upfront_admin_general.php:258
 msgid "Website-Wartung"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:252
+#: library/admin/class_upfront_admin_general.php:260
 msgid "Wartungsmodus der Website aktivieren"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:263
+#: library/admin/class_upfront_admin_general.php:271
 #, php-format
 msgid "Du kannst die Wartungsseite <a href=\"%s\" target=\"_blank\">hier</a> bearbeiten"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:284
+#: library/admin/class_upfront_admin_general.php:292
 msgid "Changelog"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:299
+#: library/admin/class_upfront_admin_general.php:307
 msgid "Frühere Einträge"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:387
+#: library/admin/class_upfront_admin_general.php:401
 msgid "Weniger anzeigen"
 msgstr ""
 
-#: library/admin/class_upfront_admin_general.php:387
+#: library/admin/class_upfront_admin_general.php:401
 msgid "Mehr anzeigen"
 msgstr ""
 
@@ -5295,102 +5485,97 @@ msgstr ""
 msgid "Kein Label gesetzt für &quot;%s&quot;"
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:38
+#: library/admin/class_upfront_admin_theme_catalog.php:35
 msgid "Upfront Theme-Katalog"
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:43
+#: library/admin/class_upfront_admin_theme_catalog.php:40
 msgid "Entdecke freigegebene Upfront-Child-Themes von PSOURCE und installiere sie direkt."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:47
+#: library/admin/class_upfront_admin_theme_catalog.php:44
 msgid "Aktuell sind keine installierbaren Upfront-Themes verfügbar."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:72
+#: library/admin/class_upfront_admin_theme_catalog.php:69
 #, php-format
 msgid "Version %1$s von %2$s"
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:76
+#: library/admin/class_upfront_admin_theme_catalog.php:73
 msgid "Installiert"
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:83
+#: library/admin/class_upfront_admin_theme_catalog.php:80
 msgid "Installieren"
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:87
+#: library/admin/class_upfront_admin_theme_catalog.php:84
 msgid "Details"
 msgstr ""
 
 #: library/admin/class_upfront_admin_theme_catalog.php:124
-msgid "Unbekannt"
-msgstr ""
-
-#: library/admin/class_upfront_admin_theme_catalog.php:149
 msgid "Der Theme-Katalog hat ungültige Daten geliefert."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:154
+#: library/admin/class_upfront_admin_theme_catalog.php:129
 msgid "Ungültiges Theme."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:196
+#: library/admin/class_upfront_admin_theme_catalog.php:171
 msgid "Der Theme-Katalog ist derzeit nicht erreichbar."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:231
+#: library/admin/class_upfront_admin_theme_catalog.php:206
 msgid "Du darfst keine Themes installieren."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:232
+#: library/admin/class_upfront_admin_theme_catalog.php:207
 msgid "Zugriff verweigert"
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:240
+#: library/admin/class_upfront_admin_theme_catalog.php:215
 msgid "Ungültige Installationsanfrage."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:242
+#: library/admin/class_upfront_admin_theme_catalog.php:217
 msgid "Dieses Theme ist nicht im freigegebenen Katalog enthalten."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:243
+#: library/admin/class_upfront_admin_theme_catalog.php:218
 msgid "Dieses Theme ist bereits installiert."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:246
-#: library/admin/class_upfront_admin_theme_catalog.php:280
-msgid "Das Paket ist kein gültiges Upfront-Child-Theme."
-msgstr ""
-
-#: library/admin/class_upfront_admin_theme_catalog.php:257
+#: library/admin/class_upfront_admin_theme_catalog.php:229
 msgid "Das Theme konnte nicht installiert werden."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:258
+#: library/admin/class_upfront_admin_theme_catalog.php:230
 #, php-format
 msgid "%s wurde erfolgreich installiert."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:274
+#: library/admin/class_upfront_admin_theme_catalog.php:246
 msgid "Das Theme-Paket konnte nicht geprüft werden."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:276
+#: library/admin/class_upfront_admin_theme_catalog.php:248
 msgid "Das Paket enthält keine style.css im Theme-Stammverzeichnis."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:278
+#: library/admin/class_upfront_admin_theme_catalog.php:250
 msgid "Die style.css des Themes konnte nicht gelesen werden."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:283
+#: library/admin/class_upfront_admin_theme_catalog.php:252
+msgid "Das Paket ist kein gültiges Upfront-Child-Theme."
+msgstr ""
+
+#: library/admin/class_upfront_admin_theme_catalog.php:255
 msgid "Das Theme-Verzeichnis existiert bereits."
 msgstr ""
 
-#: library/admin/class_upfront_admin_theme_catalog.php:284
+#: library/admin/class_upfront_admin_theme_catalog.php:256
 msgid "Das Theme-Paket konnte nicht vorbereitet werden."
 msgstr ""
 
@@ -5406,7 +5591,7 @@ msgstr ""
 msgid "Niedrig"
 msgstr ""
 
-#: library/class_upfront_compat.php:312
+#: library/class_upfront_compat.php:314
 msgid "We’ve put a lot of time into getting the migration process right, however given the variety of layouts that can be achieved with Upfront and the amazing improvements we’ve added in version 1.0, we strongly advise that you to make a full backup of your site with <b>Snapshot</b> before proceeding to edit your site. "
 msgstr ""
 
@@ -5501,6 +5686,26 @@ msgstr ""
 
 #: library/class_upfront_permissions.php:505
 msgid "Kann Debug-Steuerelemente sehen / verwenden"
+msgstr ""
+
+#: library/class_upfront_theme_style.php:11
+msgid "Die Einstellungen des aktiven Child-Themes sind nicht verfügbar."
+msgstr ""
+
+#: library/class_upfront_theme_style.php:19
+msgid "Die Theme-Farben konnten nicht gespeichert werden."
+msgstr ""
+
+#: library/class_upfront_theme_style.php:27
+msgid "Die Theme-Schriften konnten nicht gespeichert werden."
+msgstr ""
+
+#: library/class_upfront_theme_style.php:37
+msgid "Die Typografie konnte nicht im Child-Theme gespeichert werden."
+msgstr ""
+
+#: library/class_upfront_theme_style.php:43
+msgid "Die Typografie konnte nicht gespeichert werden."
 msgstr ""
 
 #: library/compat/class_upfront_compat_backup_info.php:79
@@ -5925,6 +6130,34 @@ msgstr ""
 msgid "To make use of your widgets, add Widget element to your layouts. You can do so <a href=\"%s\">here</a>"
 msgstr ""
 
+#: library/servers/class_upfront_core_dependencies_server.php:104
+msgid "Die lokale Kartenbibliothek ist nicht konfiguriert."
+msgstr ""
+
+#: library/servers/class_upfront_core_dependencies_server.php:105
+msgid "Die lokale Kartenbibliothek konnte nicht geladen werden."
+msgstr ""
+
+#: library/servers/class_upfront_core_dependencies_server.php:106
+msgid "OpenFreeMap bietet keine Adresssuche. Verwende Koordinaten im Format Breitengrad, Längengrad."
+msgstr ""
+
+#: library/servers/class_upfront_core_dependencies_server.php:107
+msgid "Der API-Schlüssel des ausgewählten Kartenanbieters fehlt in den Upfront-Einstellungen."
+msgstr ""
+
+#: library/servers/class_upfront_core_dependencies_server.php:108
+msgid "Der ausgewählte Kartenanbieter wird nicht unterstützt."
+msgstr ""
+
+#: library/servers/class_upfront_core_dependencies_server.php:109
+msgid "Der Standort konnte nicht gefunden werden."
+msgstr ""
+
+#: library/servers/class_upfront_core_dependencies_server.php:110
+msgid "Dieser Kartenstil ist beim ausgewählten Anbieter nicht verfügbar."
+msgstr ""
+
 #: library/servers/class_upfront_editor_ajax.php:343
 #, php-format
 msgid "%1$s %2$d"
@@ -6030,7 +6263,7 @@ msgid "Der Upfront Editor kann eine Weile zum Laden brauchen (besonders beim ers
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:50
-#: library/servers/class_upfront_editor_l10n_server.php:671
+#: library/servers/class_upfront_editor_l10n_server.php:672
 msgid "Gruppe"
 msgstr ""
 
@@ -6303,7 +6536,7 @@ msgid "Nicht importierte Bilder für dieses Layout ausblenden"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:125
-#: library/servers/class_upfront_presets_server.php:612
+#: library/servers/class_upfront_presets_server.php:613
 msgid "Anwenden"
 msgstr ""
 
@@ -6501,7 +6734,7 @@ msgstr ""
 #: library/servers/class_upfront_editor_l10n_server.php:177
 #: library/servers/class_upfront_editor_l10n_server.php:511
 #: library/servers/class_upfront_editor_l10n_server.php:565
-#: library/servers/class_upfront_presets_server.php:657
+#: library/servers/class_upfront_presets_server.php:658
 msgid "Beiträge"
 msgstr ""
 
@@ -6527,7 +6760,7 @@ msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:190
 #: library/servers/class_upfront_editor_l10n_server.php:434
-#: library/servers/class_upfront_presets_server.php:611
+#: library/servers/class_upfront_presets_server.php:612
 msgid "Abbrechen"
 msgstr ""
 
@@ -6886,10 +7119,6 @@ msgstr ""
 msgid "Speichern als"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:305
-msgid "Vorlage löschen"
-msgstr ""
-
 #: library/servers/class_upfront_editor_l10n_server.php:306
 msgid "Fortfahren"
 msgstr ""
@@ -6946,7 +7175,7 @@ msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:324
 #: library/servers/class_upfront_editor_l10n_server.php:478
-#: library/servers/class_upfront_presets_server.php:637
+#: library/servers/class_upfront_presets_server.php:638
 msgid "Textausrichtung"
 msgstr ""
 
@@ -6971,7 +7200,7 @@ msgid "Zitat setzen"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:332
-#: library/servers/class_upfront_editor_l10n_server.php:854
+#: library/servers/class_upfront_editor_l10n_server.php:850
 msgid "Fett"
 msgstr ""
 
@@ -7002,7 +7231,7 @@ msgid "Bildeinfügung: "
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:345
-#: library/servers/class_upfront_editor_l10n_server.php:792
+#: library/servers/class_upfront_editor_l10n_server.php:791
 msgid "Bild ändern"
 msgstr ""
 
@@ -7144,7 +7373,7 @@ msgid "Der Hauptinhaltsbereich."
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:393
-#: library/servers/class_upfront_editor_l10n_server.php:755
+#: library/servers/class_upfront_editor_l10n_server.php:754
 msgid "Linke Seitenleiste"
 msgstr ""
 
@@ -7153,7 +7382,7 @@ msgid "Die linke Seitenleiste."
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:395
-#: library/servers/class_upfront_editor_l10n_server.php:756
+#: library/servers/class_upfront_editor_l10n_server.php:755
 msgid "Rechte Seitenleiste"
 msgstr ""
 
@@ -7251,7 +7480,7 @@ msgid "Element-CSS bearbeiten"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:421
-#: library/servers/class_upfront_presets_server.php:673
+#: library/servers/class_upfront_presets_server.php:674
 msgid "Benutzerdefiniertes CSS"
 msgstr ""
 
@@ -7690,17 +7919,12 @@ msgid "Variante wählen"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:555
-#: library/servers/class_upfront_presets_server.php:647
+#: library/servers/class_upfront_presets_server.php:648
 msgid "Akkordion"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:561
 msgid "Gefällt mir Box"
-msgstr ""
-
-#: library/servers/class_upfront_editor_l10n_server.php:562
-#: library/servers/class_upfront_presets_server.php:654
-msgid "Karte"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:568
@@ -7721,13 +7945,13 @@ msgid "Registerkarten"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:572
-#: library/servers/class_upfront_presets_server.php:662
+#: library/servers/class_upfront_presets_server.php:663
 msgid "Seite"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:573
-#: library/servers/class_upfront_presets_server.php:663
-#: library/servers/class_upfront_presets_server.php:669
+#: library/servers/class_upfront_presets_server.php:664
+#: library/servers/class_upfront_presets_server.php:670
 msgid "Beitrag"
 msgstr ""
 
@@ -7748,7 +7972,7 @@ msgid "Inner Region"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:588
-#: scripts/upfront/upfront-application.js:566
+#: scripts/upfront/upfront-application.js:568
 msgid "Lightbox Region"
 msgstr ""
 
@@ -7901,725 +8125,721 @@ msgid "100% breit"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:631
-msgid "Grid-Inhalt auf 100% Breite"
+msgid "Inhaltsbreite:"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:632
-msgid "Begrenzt"
+msgid "Grid-Inhalt auf 100% Breite"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:633
-msgid "Vollbild"
+msgid "Begrenzt"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:634
-msgid "Diesen Bereich als globalen Theme-Header verwenden"
+msgid "Vollbild"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:635
-msgid "Diesen Bereich als globalen Theme-Footer verwenden"
+msgid "Diesen Bereich als globalen Theme-Header verwenden"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:636
-msgid "Header"
+msgid "Diesen Bereich als globalen Theme-Footer verwenden"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:637
-msgid "Footer"
+msgid "Header"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:638
-msgid "Globalen Header hinzufügen"
+msgid "Footer"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:639
-msgid "Globalen Footer hinzufügen"
+msgid "Globalen Header hinzufügen"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:640
-msgid "Dieses Layout verwendet keinen globalen Header"
+msgid "Globalen Footer hinzufügen"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:641
-msgid "Dieses Layout verwendet keinen globalen Footer"
+msgid "Dieses Layout verwendet keinen globalen Header"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:642
-msgid "Global"
+msgid "Dieses Layout verwendet keinen globalen Footer"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:643
-msgid "Global machen"
+msgid "Global"
 msgstr ""
 
 #: library/servers/class_upfront_editor_l10n_server.php:644
+msgid "Global machen"
+msgstr ""
+
+#: library/servers/class_upfront_editor_l10n_server.php:645
 msgid "Region lokalisieren"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:646
+#: library/servers/class_upfront_editor_l10n_server.php:647
 msgid "Region Style"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:648
+#: library/servers/class_upfront_editor_l10n_server.php:649
 msgid "Von der globalen Region trennen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:651
+#: library/servers/class_upfront_editor_l10n_server.php:652
 msgid "Unten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:652
+#: library/servers/class_upfront_editor_l10n_server.php:653
 msgid "Unteres Unten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:654
+#: library/servers/class_upfront_editor_l10n_server.php:655
 msgid "Unteres Oben"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:655
+#: library/servers/class_upfront_editor_l10n_server.php:656
 msgid "Position beibehalten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:656
+#: library/servers/class_upfront_editor_l10n_server.php:657
 msgid "Seitenverhältnis beibehalten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:657
+#: library/servers/class_upfront_editor_l10n_server.php:658
 msgid "Floating auf übergeordnete Region beschränken"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:658
+#: library/servers/class_upfront_editor_l10n_server.php:659
 msgid "Sticky Region"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:659
+#: library/servers/class_upfront_editor_l10n_server.php:660
 msgid "Hintergrundeinstellungen wurden aktualisiert"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:661
+#: library/servers/class_upfront_editor_l10n_server.php:662
 msgid "Höhe"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:664
+#: library/servers/class_upfront_editor_l10n_server.php:665
 msgid "Breite (Spalten)"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:665
+#: library/servers/class_upfront_editor_l10n_server.php:666
 msgid "Höhe (px)"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:667
+#: library/servers/class_upfront_editor_l10n_server.php:668
 msgid "Ein Klick außerhalb des aktiven Bereichs schließt die Lightbox."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:668
+#: library/servers/class_upfront_editor_l10n_server.php:669
 msgid "Schließen-Symbol anzeigen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:669
+#: library/servers/class_upfront_editor_l10n_server.php:670
 msgid "Schließen-Text hinzufügen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:672
+#: library/servers/class_upfront_editor_l10n_server.php:673
 msgid "Gruppen-Wrapper"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:673
+#: library/servers/class_upfront_editor_l10n_server.php:674
 msgid "Die Ebene, die die Gruppe umschließt"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:674
+#: library/servers/class_upfront_editor_l10n_server.php:675
 msgid "Gruppen-Hintergrund-Wrapper"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:675
+#: library/servers/class_upfront_editor_l10n_server.php:676
 msgid "Die Hintergrundebene der Gruppe"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:676
+#: library/servers/class_upfront_editor_l10n_server.php:677
 msgid "Kindelemente"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:677
+#: library/servers/class_upfront_editor_l10n_server.php:678
 msgid "Kindelemente, wenn Gruppe"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:678
+#: library/servers/class_upfront_editor_l10n_server.php:679
 msgid "Gruppeneinstellungen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:679
+#: library/servers/class_upfront_editor_l10n_server.php:680
 msgid "Gruppenhintergrund"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:680
-#: library/servers/class_upfront_editor_l10n_server.php:788
+#: library/servers/class_upfront_editor_l10n_server.php:681
+#: library/servers/class_upfront_editor_l10n_server.php:787
 msgid "Hintergrundtyp"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:681
+#: library/servers/class_upfront_editor_l10n_server.php:682
 msgid "Themenabstand für Hintergrund verwenden"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:682
+#: library/servers/class_upfront_editor_l10n_server.php:683
 msgid "Overlay-Hintergrund"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:683
+#: library/servers/class_upfront_editor_l10n_server.php:684
 msgid "Hintergrund des aktiven Bereichs"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:684
+#: library/servers/class_upfront_editor_l10n_server.php:685
 msgid "Bildposition"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:685
+#: library/servers/class_upfront_editor_l10n_server.php:686
 msgid "Ursprungsposition"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:686
+#: library/servers/class_upfront_editor_l10n_server.php:687
 msgid "Bildgröße"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:687
+#: library/servers/class_upfront_editor_l10n_server.php:688
 msgid "Bildgröße ändern"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:688
+#: library/servers/class_upfront_editor_l10n_server.php:689
 msgid "% der Breite der Region"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:691
+#: library/servers/class_upfront_editor_l10n_server.php:692
 msgid "Region Hintergrund"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:692
+#: library/servers/class_upfront_editor_l10n_server.php:693
 msgid "Durchsuchen..."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:693
+#: library/servers/class_upfront_editor_l10n_server.php:694
 msgid "Bild auswählen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:694
+#: library/servers/class_upfront_editor_l10n_server.php:695
 msgid "Video auswählen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:695
+#: library/servers/class_upfront_editor_l10n_server.php:696
 msgid "Nur webm und mp4 sind erlaubt."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:696
+#: library/servers/class_upfront_editor_l10n_server.php:697
 msgid "Video wird vorbereitet"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:697
+#: library/servers/class_upfront_editor_l10n_server.php:698
 msgid "Bildtyp"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:698
+#: library/servers/class_upfront_editor_l10n_server.php:699
 msgid "Volle Breite"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:699
+#: library/servers/class_upfront_editor_l10n_server.php:700
 msgid "Gekachelt / Muster"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:700
+#: library/servers/class_upfront_editor_l10n_server.php:701
 msgid "Feste Position"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:701
+#: library/servers/class_upfront_editor_l10n_server.php:702
 msgid "Parallax"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:702
+#: library/servers/class_upfront_editor_l10n_server.php:703
 msgid "Vertikal kacheln"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:703
+#: library/servers/class_upfront_editor_l10n_server.php:704
 msgid "Horizontal kacheln"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:704
+#: library/servers/class_upfront_editor_l10n_server.php:705
 msgid "Wenn kein Beitragsbild festgelegt wurde"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:705
+#: library/servers/class_upfront_editor_l10n_server.php:706
 msgid "Diese Farbe verwenden"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:706
+#: library/servers/class_upfront_editor_l10n_server.php:707
 msgid "Dieses Bild verwenden"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:707
+#: library/servers/class_upfront_editor_l10n_server.php:708
 msgid "Diesen Bereich ausblenden"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:708
+#: library/servers/class_upfront_editor_l10n_server.php:709
 msgid "Automatisch drehen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:709
+#: library/servers/class_upfront_editor_l10n_server.php:710
 msgid "Sekunden"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:711
+#: library/servers/class_upfront_editor_l10n_server.php:712
 msgid "Steuerelemente anzeigen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:712
+#: library/servers/class_upfront_editor_l10n_server.php:713
 msgid "Steuerelemente-Typ"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:718
+#: library/servers/class_upfront_editor_l10n_server.php:719
 msgid "Überblenden"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:721
+#: library/servers/class_upfront_editor_l10n_server.php:722
 msgid "Ort"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:728
+#: library/servers/class_upfront_editor_l10n_server.php:731
 msgid "Steuerelemente"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:729
+#: library/servers/class_upfront_editor_l10n_server.php:732
 msgid "Kartensteuerung"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:730
+#: library/servers/class_upfront_editor_l10n_server.php:733
 msgid "Steuerelemente auswählen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:732
-msgid "Map Typ"
-msgstr ""
-
-#: library/servers/class_upfront_editor_l10n_server.php:734
-msgid "Street View"
-msgstr ""
-
-#: library/servers/class_upfront_editor_l10n_server.php:736
+#: library/servers/class_upfront_editor_l10n_server.php:735
 msgid "Video-Hintergrundverhalten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:737
+#: library/servers/class_upfront_editor_l10n_server.php:736
 msgid "Video-URL"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:738
+#: library/servers/class_upfront_editor_l10n_server.php:737
 msgid "Video stummschalten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:739
+#: library/servers/class_upfront_editor_l10n_server.php:738
 msgid "Autoplay"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:741
+#: library/servers/class_upfront_editor_l10n_server.php:740
 msgid "Video-URL (YouTube, Vimeo oder Wistia)"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:742
+#: library/servers/class_upfront_editor_l10n_server.php:741
 msgid "Skalieren & Zuschneiden"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:743
+#: library/servers/class_upfront_editor_l10n_server.php:742
 msgid "Kein Zuschneiden einbetten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:744
+#: library/servers/class_upfront_editor_l10n_server.php:743
 msgid "Kein Zuschneiden + Hintergrundfarbe"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:745
+#: library/servers/class_upfront_editor_l10n_server.php:744
 msgid "Hintergrundfarbe des Bereichs"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:746
+#: library/servers/class_upfront_editor_l10n_server.php:745
 msgid "AUS"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:747
+#: library/servers/class_upfront_editor_l10n_server.php:746
 msgid "AN"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:748
+#: library/servers/class_upfront_editor_l10n_server.php:747
 #, php-format
 msgid "Automatisch erweitern, um <br />Elemente anzupassen, wenn sie <br />hinzugefügt werden %s"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:749
+#: library/servers/class_upfront_editor_l10n_server.php:748
 msgid "Neue Region darunter einfügen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:750
+#: library/servers/class_upfront_editor_l10n_server.php:749
 msgid "Neue Region darüber einfügen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:752
+#: library/servers/class_upfront_editor_l10n_server.php:751
 msgid "Darüber"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:753
+#: library/servers/class_upfront_editor_l10n_server.php:752
 msgid "Darunter"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:754
+#: library/servers/class_upfront_editor_l10n_server.php:753
 msgid "Neue Seitenleistenregion einfügen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:757
+#: library/servers/class_upfront_editor_l10n_server.php:756
 msgid "Diesen Abschnitt löschen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:758
+#: library/servers/class_upfront_editor_l10n_server.php:757
 msgid "Sind Sie sicher, dass Sie diesen Abschnitt löschen möchten?"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:759
+#: library/servers/class_upfront_editor_l10n_server.php:758
 msgid "Klicken Sie hier, um eine Region hinzuzufügen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:760
+#: library/servers/class_upfront_editor_l10n_server.php:759
 msgid "Breakpoints konnten nicht gespeichert werden."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:761
+#: library/servers/class_upfront_editor_l10n_server.php:760
 msgid "Viewport-Breite"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:762
+#: library/servers/class_upfront_editor_l10n_server.php:761
 msgid "Richten Sie Ihren benutzerdefinierten Breakpoint ein"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:764
+#: library/servers/class_upfront_editor_l10n_server.php:763
 msgid "Benutzerdefinierter Breakpoint 01"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:765
+#: library/servers/class_upfront_editor_l10n_server.php:764
 msgid "Anzahl der Spalten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:766
+#: library/servers/class_upfront_editor_l10n_server.php:765
 msgid "Breakpoint bearbeiten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:767
+#: library/servers/class_upfront_editor_l10n_server.php:766
 msgid "Zurück nach oben"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:768
+#: library/servers/class_upfront_editor_l10n_server.php:767
 msgid "Konnte keine Lightbox mit einem leeren Namen erstellen."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:770
+#: library/servers/class_upfront_editor_l10n_server.php:769
 msgid "Entfernen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:771
+#: library/servers/class_upfront_editor_l10n_server.php:770
 msgid "Hintergrundbereiche bearbeiten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:772
+#: library/servers/class_upfront_editor_l10n_server.php:771
 msgid "Klicke hier, um Kopf- und Fußzeilenbereiche zu sperren."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:773
+#: library/servers/class_upfront_editor_l10n_server.php:772
 msgid "Wenn entsperrt, kannst du Elemente in Kopf- und Fußzeilenbereichen platzieren."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:775
+#: library/servers/class_upfront_editor_l10n_server.php:774
 msgid "Bild hochladen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:777
+#: library/servers/class_upfront_editor_l10n_server.php:776
 msgid "Position des Hintergrundbildes"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:778
+#: library/servers/class_upfront_editor_l10n_server.php:777
 msgid "Raum ausfüllen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:779
+#: library/servers/class_upfront_editor_l10n_server.php:778
 msgid "Name bearbeiten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:780
+#: library/servers/class_upfront_editor_l10n_server.php:779
 msgid "Floating Region Einstellungen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:781
+#: library/servers/class_upfront_editor_l10n_server.php:780
 msgid "Lightbox Einstellungen für"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:782
+#: library/servers/class_upfront_editor_l10n_server.php:781
 msgid "Globaler Hintergrund"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:783
+#: library/servers/class_upfront_editor_l10n_server.php:782
 msgid "Globale Hintergrundeinstellungen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:784
+#: library/servers/class_upfront_editor_l10n_server.php:783
 msgid "Bereichstyp"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:785
+#: library/servers/class_upfront_editor_l10n_server.php:784
 msgid "Unterbereiche"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:786
+#: library/servers/class_upfront_editor_l10n_server.php:785
 msgid "Erweiterte Einstellungen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:787
+#: library/servers/class_upfront_editor_l10n_server.php:786
 msgid "Elementverhalten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:789
+#: library/servers/class_upfront_editor_l10n_server.php:788
 #, php-format
 msgid "Du hast den Desktop-Hintergrund für %s geändert. Möchtest du die Tablet- und Mobile-Breakpoints ebenfalls aktualisieren, um diesen Hintergrund zu verwenden?"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:793
+#: library/servers/class_upfront_editor_l10n_server.php:792
 msgid "Region CSS"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:794
+#: library/servers/class_upfront_editor_l10n_server.php:793
 msgid "Region löschen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:795
+#: library/servers/class_upfront_editor_l10n_server.php:794
 msgid "Automatisch anpassen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:796
+#: library/servers/class_upfront_editor_l10n_server.php:795
 msgid "Nicht anwendbar für Vollbildbereiche"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:797
+#: library/servers/class_upfront_editor_l10n_server.php:796
 msgid "Aria Landmark Roles"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:798
+#: library/servers/class_upfront_editor_l10n_server.php:797
 msgid "Setze Rolle für diese Region:"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:799
+#: library/servers/class_upfront_editor_l10n_server.php:798
 msgid "Klicke hier, um mehr zu erfahren"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:801
+#: library/servers/class_upfront_editor_l10n_server.php:800
 msgid "Keine Rolle"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:802
+#: library/servers/class_upfront_editor_l10n_server.php:801
 msgid "Kopfzeile"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:803
+#: library/servers/class_upfront_editor_l10n_server.php:802
 msgid "Hauptinhalt"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:804
+#: library/servers/class_upfront_editor_l10n_server.php:803
 msgid "Seitenleisten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:805
+#: library/servers/class_upfront_editor_l10n_server.php:804
 msgid "Fußzeile"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:808
+#: library/servers/class_upfront_editor_l10n_server.php:807
 msgid "Bildvariation"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:809
+#: library/servers/class_upfront_editor_l10n_server.php:808
 msgid "Folie Übergang"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:810
+#: library/servers/class_upfront_editor_l10n_server.php:809
 msgid "Für dieses Theme sind keine Farben definiert. Klicke unten auf (+), um eine Farbe zu definieren"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:811
+#: library/servers/class_upfront_editor_l10n_server.php:810
 msgid "Du kannst Theme-Farben in deinem <strong>CSS</strong> verwenden, indem du ihre Variablen so verwendest, wie du HEX-Werte verwenden würdest, z.B."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:812
+#: library/servers/class_upfront_editor_l10n_server.php:811
 msgid "Klicke entweder auf das Highlight- oder das Shade-Farbmuster, um es auszuwählen. Fahre mit der Maus über die Originalfarbe."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:813
+#: library/servers/class_upfront_editor_l10n_server.php:812
 msgid "Definiere <span class=\"hovers\">:hovers</span> für deine Farbmuster ?"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:814
+#: library/servers/class_upfront_editor_l10n_server.php:813
 msgid "Highlight"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:815
+#: library/servers/class_upfront_editor_l10n_server.php:814
 msgid "Marker anzeigen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:820
+#: library/servers/class_upfront_editor_l10n_server.php:816
 msgid "01-Jan"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:821
+#: library/servers/class_upfront_editor_l10n_server.php:817
 msgid "02-Feb"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:822
+#: library/servers/class_upfront_editor_l10n_server.php:818
 msgid "03-Mar"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:823
+#: library/servers/class_upfront_editor_l10n_server.php:819
 msgid "04-Apr"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:824
+#: library/servers/class_upfront_editor_l10n_server.php:820
 msgid "05-May"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:825
+#: library/servers/class_upfront_editor_l10n_server.php:821
 msgid "06-Jun"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:826
+#: library/servers/class_upfront_editor_l10n_server.php:822
 msgid "07-Jul"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:827
+#: library/servers/class_upfront_editor_l10n_server.php:823
 msgid "08-Aug"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:828
+#: library/servers/class_upfront_editor_l10n_server.php:824
 msgid "09-Sep"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:829
+#: library/servers/class_upfront_editor_l10n_server.php:825
 msgid "10-Oct"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:830
+#: library/servers/class_upfront_editor_l10n_server.php:826
 msgid "11-Nov"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:831
+#: library/servers/class_upfront_editor_l10n_server.php:827
 msgid "12-Dec"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:833
+#: library/servers/class_upfront_editor_l10n_server.php:829
 msgid "Grid umschalten (Alt + G)"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:834
+#: library/servers/class_upfront_editor_l10n_server.php:830
 msgid "Theme Einstellungen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:836
+#: library/servers/class_upfront_editor_l10n_server.php:832
 msgid "Verschiedenes"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:837
+#: library/servers/class_upfront_editor_l10n_server.php:833
 msgid "Stilname"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:838
+#: library/servers/class_upfront_editor_l10n_server.php:834
 msgid "Wähle einen Beitragstyp:"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:839
+#: library/servers/class_upfront_editor_l10n_server.php:835
 msgid "Icon-Schriftart hochladen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:840
+#: library/servers/class_upfront_editor_l10n_server.php:836
 msgid "Für beste Kompatibilität mindestens die Formate WOFF und WOFF2 verwenden."
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:842
+#: library/servers/class_upfront_editor_l10n_server.php:838
 msgid "em"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:843
+#: library/servers/class_upfront_editor_l10n_server.php:839
 msgid "%"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:844
+#: library/servers/class_upfront_editor_l10n_server.php:840
 msgid "Textfarbe (Hex oder RGBA)"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:845
+#: library/servers/class_upfront_editor_l10n_server.php:841
 msgid "Theme-Farben"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:846
+#: library/servers/class_upfront_editor_l10n_server.php:842
 msgid "Letzte Farben"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:847
+#: library/servers/class_upfront_editor_l10n_server.php:843
 msgid "Keine Transparenz für Theme-Farben"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:848
+#: library/servers/class_upfront_editor_l10n_server.php:844
 msgid "Dünn"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:849
+#: library/servers/class_upfront_editor_l10n_server.php:845
 msgid "Extra Leicht"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:850
+#: library/servers/class_upfront_editor_l10n_server.php:846
 msgid "Leicht"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:851
+#: library/servers/class_upfront_editor_l10n_server.php:847
 msgid "Normal"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:853
+#: library/servers/class_upfront_editor_l10n_server.php:849
 msgid "Halbfett"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:855
+#: library/servers/class_upfront_editor_l10n_server.php:851
 msgid "Extra Fett"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:856
+#: library/servers/class_upfront_editor_l10n_server.php:852
 msgid "Ultra Fett"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:857
+#: library/servers/class_upfront_editor_l10n_server.php:853
 msgid "Region bearbeiten"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:860
+#: library/servers/class_upfront_editor_l10n_server.php:856
 msgid "JS-Fehler:"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:870
+#: library/servers/class_upfront_editor_l10n_server.php:859
 msgid "Erweiterte Polsterung"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:871
+#: library/servers/class_upfront_editor_l10n_server.php:860
 msgid "Vorlagen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:872
+#: library/servers/class_upfront_editor_l10n_server.php:861
 msgid "Seiteninformationen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:873
+#: library/servers/class_upfront_editor_l10n_server.php:862
 msgid "Beitragsinformationen"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:874
+#: library/servers/class_upfront_editor_l10n_server.php:863
 msgid "Zeige Vorlagen für"
 msgstr ""
 
-#: library/servers/class_upfront_editor_l10n_server.php:875
+#: library/servers/class_upfront_editor_l10n_server.php:864
 msgid "Meta-Beschreibung"
 msgstr ""
 
@@ -8675,148 +8895,148 @@ msgstr ""
 msgid "Bereich auswählen"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:604
+#: library/servers/class_upfront_presets_server.php:605
 msgid "Preset auswählen"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:606
+#: library/servers/class_upfront_presets_server.php:607
 msgid "Preset"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:607
+#: library/servers/class_upfront_presets_server.php:608
 msgid "Wähle oder erstelle ein Preset:"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:613
+#: library/servers/class_upfront_presets_server.php:614
 msgid "Preset-Name darf nicht leer sein."
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:614
+#: library/servers/class_upfront_presets_server.php:615
 msgid "Preset-Name darf nur Zahlen, Buchstaben und Leerzeichen enthalten."
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:615
+#: library/servers/class_upfront_presets_server.php:616
 msgid "Ungültiger Preset-Name. Preset-Name sollte mit einem Buchstaben beginnen."
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:617
+#: library/servers/class_upfront_presets_server.php:618
 msgid "Preset hinzufügen"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:618
+#: library/servers/class_upfront_presets_server.php:619
 msgid "Menüstruktur"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:619
+#: library/servers/class_upfront_presets_server.php:620
 msgid "Element hinzufügen"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:632
+#: library/servers/class_upfront_presets_server.php:633
 msgid "Typ Element:"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:633
+#: library/servers/class_upfront_presets_server.php:634
 msgid "Schriftart:"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:634
+#: library/servers/class_upfront_presets_server.php:635
 msgid "Gewicht/Stil:"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:635
+#: library/servers/class_upfront_presets_server.php:636
 msgid "Größe:"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:636
+#: library/servers/class_upfront_presets_server.php:637
 msgid "Zeilenhöhe:"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:638
+#: library/servers/class_upfront_presets_server.php:639
 msgid "Abgerundete Ecken"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:640
+#: library/servers/class_upfront_presets_server.php:641
 msgid "Animiert Zustandsänderungen"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:641
+#: library/servers/class_upfront_presets_server.php:642
 msgid "Sek"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:642
+#: library/servers/class_upfront_presets_server.php:643
 msgid "ease"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:643
+#: library/servers/class_upfront_presets_server.php:644
 msgid "linear"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:644
+#: library/servers/class_upfront_presets_server.php:645
 msgid "ease-in"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:645
+#: library/servers/class_upfront_presets_server.php:646
 msgid "ease-out"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:646
+#: library/servers/class_upfront_presets_server.php:647
 msgid "ease-in-out"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:666
+#: library/servers/class_upfront_presets_server.php:667
 msgid "Margin"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:670
+#: library/servers/class_upfront_presets_server.php:671
 msgid "Zurücksetzen alle"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:672
+#: library/servers/class_upfront_presets_server.php:673
 msgid "Preset CSS bearbeiten"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:674
+#: library/servers/class_upfront_presets_server.php:675
 msgid "Als Preset speichern"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:675
+#: library/servers/class_upfront_presets_server.php:676
 msgid "Upfront 1.0 führt Presets ein, mit denen Du das Styling für jedes Element auf Deiner Webseite speichern und wiederverwenden kannst. Bevor Du dieses Element bearbeiten kannst, wähle eine der folgenden Optionen:"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:676
+#: library/servers/class_upfront_presets_server.php:677
 msgid "Bestehendes Preset auswählen (<strong>empfohlen</strong>):"
 msgstr ""
 
-#: library/servers/class_upfront_presets_server.php:677
-msgid "Oder aktuellen Stil als neues Preset speichern:"
-msgstr ""
-
 #: library/servers/class_upfront_presets_server.php:678
-#, php-format
-msgid "Preset geändert zu %s"
+msgid "Oder aktuellen Stil als neues Preset speichern:"
 msgstr ""
 
 #: library/servers/class_upfront_presets_server.php:679
 #, php-format
-msgid "Preset %s existiert bereits, verwenden Sie einen anderen Namen!"
+msgid "Preset geändert zu %s"
 msgstr ""
 
 #: library/servers/class_upfront_presets_server.php:680
 #, php-format
-msgid "Preset %s erfolgreich erstellt!"
+msgid "Preset %s existiert bereits, verwenden Sie einen anderen Namen!"
 msgstr ""
 
 #: library/servers/class_upfront_presets_server.php:681
 #, php-format
-msgid "Preset %s wurde zurückgesetzt!"
+msgid "Preset %s erfolgreich erstellt!"
 msgstr ""
 
 #: library/servers/class_upfront_presets_server.php:682
-#: library/servers/class_upfront_presets_server.php:684
-msgid "Standard-Preset bearbeiten"
+#, php-format
+msgid "Preset %s wurde zurückgesetzt!"
 msgstr ""
 
 #: library/servers/class_upfront_presets_server.php:683
+#: library/servers/class_upfront_presets_server.php:685
+msgid "Standard-Preset bearbeiten"
+msgstr ""
+
+#: library/servers/class_upfront_presets_server.php:684
 msgid "<p>Bitte beachte, dass dieses Element das <strong>Standard-Preset</strong> verwendet. Änderungen an Presets wirken sich auf jedes Layout aus, in dem dieses Preset verwendet wird.</p><p>Um nur diese Instanz des Elements zu ändern, erstelle bitte ein neues Preset.</p>"
 msgstr ""
 

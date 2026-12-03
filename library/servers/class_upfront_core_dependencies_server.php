@@ -89,22 +89,29 @@ class Upfront_CoreDependencies_Server extends Upfront_Server {
 	}
 
 	/**
-	* Inject the known API keys
-	*/
-	private function _output_api_keys () {
+	 * Inject the active map provider configuration.
+	 */
+	private function _output_map_config () {
 		if (class_exists('Upfront_ApiKeys_Model')) {
 			$model = new Upfront_ApiKeys_Model;
-			$keys = $model->get_all();
-			echo '<script type="text/javascript">_upfront_api_keys=' . json_encode($keys) . ';</script>';
+			$provider = $model->get_provider();
+			$config = array(
+				'provider' => $provider,
+				'apiKey' => $model->get($provider),
+				'maplibreJs' => trailingslashit(Upfront::get_root_url()) . 'elements/upfront-maps/js/vendor/maplibre-gl/maplibre-gl.js',
+				'maplibreCss' => trailingslashit(Upfront::get_root_url()) . 'elements/upfront-maps/js/vendor/maplibre-gl/maplibre-gl.css',
+				'messages' => array(
+					'library_missing' => __('Die lokale Kartenbibliothek ist nicht konfiguriert.', 'upfront'),
+					'library_failed' => __('Die lokale Kartenbibliothek konnte nicht geladen werden.', 'upfront'),
+					'geocoding_unavailable' => __('OpenFreeMap bietet keine Adresssuche. Verwende Koordinaten im Format Breitengrad, Längengrad.', 'upfront'),
+					'key_missing' => __('Der API-Schlüssel des ausgewählten Kartenanbieters fehlt in den Upfront-Einstellungen.', 'upfront'),
+					'provider_invalid' => __('Der ausgewählte Kartenanbieter wird nicht unterstützt.', 'upfront'),
+					'geocoding_failed' => __('Der Standort konnte nicht gefunden werden.', 'upfront'),
+					'style_unavailable' => __('Dieser Kartenstil ist beim ausgewählten Anbieter nicht verfügbar.', 'upfront'),
+				),
+			);
+			echo '<script type="text/javascript">window._upfront_map_config=' . wp_json_encode($config) . ';</script>';
 		}
-	}
-
-	/**
-	 * Inject exclude google maps api option.
-	 */
-	private function _output_option_exclude_google_maps_api () {
-		$exclude_google_maps_api = Upfront_Cache_Utils::get_option( 'upfront_exclude_google_maps_api', 0 );
-		echo '<script type="text/javascript">_upfront_exclude_google_maps_api=' . $exclude_google_maps_api . ';</script>';
 	}
 
 	/**
@@ -113,8 +120,7 @@ class Upfront_CoreDependencies_Server extends Upfront_Server {
 	 * @param Upfront_CoreDependencies_Registry $deps Dependencies registry
 	 */
 	private function _output_normal ($deps) {
-		$this->_output_api_keys();
-		$this->_output_option_exclude_google_maps_api();
+		$this->_output_map_config();
 
 		$styles = $deps->get_styles();
 		$link_tpl = '<link rel="stylesheet"  href="%url%" type="text/css" media="all" />';
@@ -135,8 +141,7 @@ class Upfront_CoreDependencies_Server extends Upfront_Server {
 	 * @param Upfront_CoreDependencies_Registry $deps Dependencies registry
 	 */
 	private function _output_experimental ($deps) {
-		$this->_output_api_keys();
-		$this->_output_option_exclude_google_maps_api();
+		$this->_output_map_config();
 
 		// Is this already handled?
 		if (apply_filters('upfront-output-experimental-done', false, $deps)) return true;

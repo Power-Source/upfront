@@ -264,7 +264,6 @@
 						'background_map_style',
 						'background_map_controls',
 						'background_show_markers',
-						'background_use_custom_map_code',
 						'background_map_location'
 					],
 					data = Upfront.Util.clone(this.model.get_property_value_by_name('breakpoint') || {})

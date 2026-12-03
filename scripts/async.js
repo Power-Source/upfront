@@ -1,5 +1,5 @@
 /** @license
- * RequireJS plugin for async dependency load like JSONP and Google Maps
+ * RequireJS plugin for asynchronous dependencies such as JSONP
  * Author: Miller Medeiros
  * Version: 0.1.1 (2011/11/17)
  * Released under the MIT license

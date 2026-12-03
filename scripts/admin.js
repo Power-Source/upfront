@@ -27,14 +27,14 @@
 
 	});
 
-	$(document).on('change','#upfront_exclude_google_maps_api', function(e){
-		e.preventDefault();
-		var state = $("#upfront_exclude_google_maps_api").is(':checked');
-		Upfront.post(  {
-			action: "upfront_exclude_google_maps_api",
-			exclude_google_maps_api: state
+	var update_map_provider_fields = function () {
+		var provider = $('#upfront_map_provider').val();
+		$('[data-map-provider-key]').each(function () {
+			$(this).toggle($(this).data('map-provider-key') === provider);
 		});
-	});
+	};
+	$(document).on('change', '#upfront_map_provider', update_map_provider_fields);
+	$(update_map_provider_fields);
 
 	$(document).on('change','#upfront_external_avatars_enabled', function(e){
 		e.preventDefault();

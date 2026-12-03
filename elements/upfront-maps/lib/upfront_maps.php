@@ -5,7 +5,7 @@ class Upfront_UmapView extends Upfront_Object{
 		$_id = $this->_get_property('element_id');
 		$element_id = $_id ? "id='{$_id}'" : '';
 		$raw_properties = !empty($this->_data['properties']) ? $this->_data['properties'] : array();
-		$to_map = array('markers', 'map_center', 'zoom', 'style', 'controls', 'map_styles', 'draggable', 'scrollwheel', 'hide_markers', 'use_custom_map_code');
+		$to_map = array('markers', 'map_center', 'zoom', 'style', 'controls', 'draggable', 'scrollwheel', 'hide_markers');
 
 		$properties = array();
 		foreach ($raw_properties as $prop) {
@@ -47,15 +47,10 @@ class Upfront_UmapView extends Upfront_Object{
 			'controls' => array(),
 			'map_center' => array(-37.8180, 144.9760),
 			'zoom' => 10,
-			'style' => 'ROADMAP',
-			'styles' => false,
+			'style' => 'street',
 
 			'draggable' => true,
 			'scrollwheel' => false,
-
-			'fallbacks' => array(
-				'script' => self::_get_l10n('default_script'),
-			)
 		);
 	}
 
@@ -81,10 +76,13 @@ class Upfront_UmapView extends Upfront_Object{
 			),
 			'connectivity_warning' => __('Bitte überprüfe deine Internetverbindung.', 'upfront'),
 			'instructions' => __('Adresse eingeben:', 'upfront'),
-			'api_key_empty' => __('Gib deinen Google Maps API Key in das Feld ein', 'upfront'),
-			'api_key_url' => admin_url('admin.php?page=upfront#api-key-gmaps'),
+			'api_key_empty' => __('Bitte trage den API-Schlüssel des ausgewählten Kartenanbieters in den Upfront-Einstellungen ein.', 'upfront'),
+			'api_key_url' => admin_url('admin.php?page=upfront'),
 			'here' => __('hier', 'upfront'),
-			'api_key_empty_region' => __('Gib deinen Google Maps API Key im Admin unter dem Upfront-Menü, Untermenü Allgemein ein.', 'upfront'),
+			'api_key_empty_region' => __('Bitte trage den API-Schlüssel des ausgewählten Kartenanbieters unter Upfront > Allgemein ein.', 'upfront'),
+			'address_search_unavailable' => __('Die Adresssuche ist mit OpenFreeMap nicht verfügbar. Verwende Koordinaten im Format Breitengrad, Längengrad oder setze einen Marker per Kartenklick.', 'upfront'),
+			'map_load_error' => __('Die Karte konnte nicht geladen werden. Bitte prüfe die Verbindung und die Anbietereinstellungen.', 'upfront'),
+			'geocode_error' => __('Der Standort konnte nicht gefunden werden. Bitte prüfe die Adresse oder verwende Koordinaten.', 'upfront'),
 			'placeholder' => __('Straße, Stadt, Land', 'upfront'),
 			'or' => __('oder', 'upfront'),
 			'use_current_location' => __('Meine aktuelle Position verwenden', 'upfront'),
@@ -94,43 +92,30 @@ class Upfront_UmapView extends Upfront_Object{
 			'settings' => __('Map Einstellungen', 'upfront'),
 			'general_settings' => __('Allgemeine Einstellungen', 'upfront'),
 			'address' => __('Adresse:', 'upfront'),
-			'label' => __('Google Karte', 'upfront'),
+			'label' => __('Karte', 'upfront'),
 			'location_label' => __('Kartenstandort', 'upfront'),
 			'style' => array(
 				'roadmap' => __('Straßenkarte', 'upfront'),
 				'satellite' => __('Satellit', 'upfront'),
-				'hybrid' => __('Hybrid', 'upfront'),
+				'hybrid' => __('Satellit mit Beschriftungen', 'upfront'),
 				'terrain' => __('Gelände', 'upfront'),
+				'light' => __('Hell', 'upfront'),
+				'dark' => __('Dunkel', 'upfront'),
 			),
 			'ctrl' => array(
-				'pan' => __('Pan', 'upfront'),
 				'zoom' => __('Zoom', 'upfront'),
-				'type' => __('Kartentyp', 'upfront'),
 				'scale' => __('Maßstab', 'upfront'),
-				'street_view' => __('Straßenansicht', 'upfront'),
-				'overview' => __('Übersichtskarte', 'upfront'),
 			),
 			'zoom_level' => __('Map Zoom Level:', 'upfront'),
 			'map_style' => __('Map Stil', 'upfront'),
 			'map_controls' => __('Map Kontrollen', 'upfront'),
 			'draggable_map' => __('Karte verschiebbar', 'upfront'),
 			'hide_markers' => __('Marker ausblenden', 'upfront'),
-			'use_custom_map_code' => __('Benutzerdefinierten Karten-Code verwenden', 'upfront'),
-			'use_custom_map_code_info' => __('Code, der von Apps wie Snazzy Maps generiert wurde', 'upfront'),
-			'open_map_code_panel' => __('Karten-Code-Panel öffnen', 'upfront'),
-			'default_script' => __('/* Dein Code hier */', 'upfront'),
 			'unable_to_geolocate' => __('Dein aktueller Standort konnte nicht automatisch ermittelt werden.', 'upfront'),
 			'create' => array(
 				'change' => __('Zum Ändern klicken', 'upfront'),
 				'js_error' => __('JS Fehler:', 'upfront'),
 				'ok' => __('OK', 'upfront'),
-			),
-			'template' => array(
-				'custom_map_code' => __('Benutzerdefinierter Karten-Code', 'upfront'),
-				'paste_below' => __('Füge deinen generierten Code unten ein.', 'upfront'),
-				'code_error' => __('Es gibt einen Fehler in deinem JS-Code', 'upfront'),
-				'close' => __('Schließen', 'upfront'),
-				'save' => __('Speichern', 'upfront'),
 			),
 		);
 
@@ -143,6 +128,7 @@ class Upfront_UmapView extends Upfront_Object{
 
 function upfront_maps_add_context_menu ($paths) {
 	$paths['maps_context_menu'] = upfront_relative_element_url('js/ContextMenu', dirname(__FILE__));
+	$paths['upfront_map_provider'] = upfront_relative_element_url('js/map-provider', dirname(__FILE__));
 	return $paths;
 }
 add_filter('upfront-settings-requirement_paths', 'upfront_maps_add_context_menu');

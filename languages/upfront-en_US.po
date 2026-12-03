@@ -2138,17 +2138,9 @@ msgstr "Please, check your internet connectivity"
 msgid "Adresse eingeben:"
 msgstr "Please Enter Address:"
 
-#: elements/upfront-maps/lib/upfront_maps.php:84
-msgid "Gib deinen Google Maps API Key in das Feld ein"
-msgstr "Please enter your Google Maps API Key in the field"
-
 #: elements/upfront-maps/lib/upfront_maps.php:86
 msgid "hier"
 msgstr "here"
-
-#: elements/upfront-maps/lib/upfront_maps.php:87
-msgid "Gib deinen Google Maps API Key im Admin unter dem Upfront-Menü, Untermenü Allgemein ein."
-msgstr "Please enter your Google Maps API Key in the WordPress Admin under the Upfront menu, General submenu."
 
 #: elements/upfront-maps/lib/upfront_maps.php:88
 msgid "Straße, Stadt, Land"
@@ -2177,10 +2169,6 @@ msgstr "Map settings"
 #: elements/upfront-maps/lib/upfront_maps.php:96
 msgid "Adresse:"
 msgstr "Address:"
-
-#: elements/upfront-maps/lib/upfront_maps.php:97
-msgid "Google Karte"
-msgstr "Google Map"
 
 #: elements/upfront-maps/lib/upfront_maps.php:98
 msgid "Kartenstandort"
@@ -4620,10 +4608,6 @@ msgstr "Left Sidebar"
 #: layouts/single.php:426
 msgid "Right Sidebar"
 msgstr "Right Sidebar"
-
-#: library/admin/class_upfront_admin_api_keys.php:56
-msgid "Google Maps"
-msgstr "Google Maps"
 
 #: library/admin/class_upfront_admin_api_keys.php:58
 #, php-format
@@ -8605,10 +8589,6 @@ msgstr "May be helpful after core upgrades."
 #: library/admin/class_upfront_admin_general.php:171
 msgid "Upfront Cache leeren"
 msgstr "Clear Upfront Cache"
-
-#: library/admin/class_upfront_admin_general.php:174
-msgid "Google Maps API ausschließen"
-msgstr "Exclude Google Maps API"
 
 #: library/admin/class_upfront_admin_general.php:184
 msgid "Externe Avatare laden"

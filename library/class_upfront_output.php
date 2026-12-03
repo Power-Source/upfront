@@ -344,6 +344,8 @@ class Upfront_Output {
 	function add_scripts () {
 		upfront_add_element_script('upfront-layout', array('scripts/layout.js', dirname(__FILE__)));
 		upfront_add_element_script('upfront-effect', array('scripts/effect.js', dirname(__FILE__)));
+		$map_element_dir = trailingslashit(get_template_directory()) . 'elements/upfront-maps/lib';
+		upfront_add_element_script('upfront-map-provider', array('js/map-provider.js', $map_element_dir));
 		upfront_add_element_script('upfront-default-map', array('scripts/default-map.js', dirname(__FILE__)));
 		upfront_add_element_script('upfront-default-slider', array('scripts/default-slider.js', dirname(__FILE__)));
 		upfront_add_element_style('upfront-default-slider', array('styles/default-slider.css', dirname(__FILE__)));

@@ -32,7 +32,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 	use naming standard to include scripts directly into document body to reduce http requests
 
-	having two markers, one marker out of view causes google maps to adjust lat lng
+	having two markers, one marker out of view can adjust the map bounds
 
 	two maps share the same options.
 		- if two modules are both added via the command action, they share the same model.

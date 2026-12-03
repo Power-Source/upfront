@@ -1,86 +1,83 @@
-// If Google Maps has Authentication error (must be global function).
-function gm_authFailure() {return google_maps_auth_error = true};
-(function($){
-	var throttle = function(a,b,c){var d,e,f,g=null,h=0;c||(c={});var i=function(){h=c.leading===!1?0:new Date().getTime(),g=null,f=a.apply(d,e),g||(d=e=null)};return function(){var j=new Date().getTime();h||c.leading!==!1||(h=j);var k=b-(j-h);return d=this,e=arguments,0>=k||k>b?(clearTimeout(g),g=null,h=j,f=a.apply(d,e),g||(d=e=null)):g||c.trailing===!1||(g=setTimeout(i,k)),f}};
+(function ($) {
+	var DEFAULT_CENTER = [-37.8180, 144.9760];
 
-	function init_map ($el) {
-		if ( $el.data('map') )
+	function show_error ($el, error) {
+		$el.empty().append(
+			$('<p class="upfront-map-error"></p>').text(error.message || String(error))
+		);
+	}
+
+	function init_map ($el, maplibregl) {
+		var data,
+			center,
+			controls,
+			style,
+			map
+		;
+		if ($el.data('map')) return;
+		try {
+			data = JSON.parse($el.attr('data-bg-map'));
+		} catch (error) {
+			show_error($el, error);
 			return;
-		var data = JSON.parse($el.attr('data-bg-map')),
-			options = {
-				center: new google.maps.LatLng(data.center[0], data.center[1]),
-				zoom: parseInt(data.zoom, 10) || 0,
-				mapTypeId: google.maps.MapTypeId[data.style],
-				panControl: (data.controls && data.controls.indexOf("pan") >= 0),
-				zoomControl: (data.controls && data.controls.indexOf("zoom") >= 0),
-				mapTypeControl: (data.controls && data.controls.indexOf("map_type") >= 0),
-				scaleControl: (data.controls && data.controls.indexOf("scale") >= 0),
-				streetViewControl: (data.controls && data.controls.indexOf("street_view") >= 0),
-				overviewMapControl: (data.controls && data.controls.indexOf("overview_map") >= 0),
-				scrollwheel: false,
-				styles: (data.use_custom_map_code ? JSON.parse(data.styles) || false : false)
-			},
-			map = new google.maps.Map($el.get(0), options)
-		;
+		}
+
+		center = data.center || DEFAULT_CENTER;
+		controls = $.isArray(data.controls) ? data.controls : [data.controls];
+		style = UpfrontMapProvider.styleUrl(data.style);
+		if (!style) {
+			show_error($el, new Error(UpfrontMapProvider.message(
+				'key_missing',
+				'The selected map style is unavailable. Check the provider settings.'
+			)));
+			return;
+		}
+
+		map = new maplibregl.Map({
+			container: $el.get(0),
+			style: style,
+			center: [parseFloat(center[1]), parseFloat(center[0])],
+			zoom: parseInt(data.zoom, 10) || 10,
+			scrollZoom: false
+		});
+		if (controls.indexOf('zoom') >= 0) {
+			map.addControl(new maplibregl.NavigationControl({showCompass: false}));
+		}
+		if (controls.indexOf('scale') >= 0) {
+			map.addControl(new maplibregl.ScaleControl());
+		}
+		if (data.show_markers) {
+			new maplibregl.Marker({draggable: false})
+				.setLngLat([parseFloat(center[1]), parseFloat(center[0])])
+				.addTo(map);
+		}
+
 		$el.data('map', map);
-		if (!!data.show_markers) {
-			var mrk = new google.maps.Marker({
-				position: options.center,
-				draggable: false,
-				map: map
+	}
+
+	function init_maps () {
+		var $maps = $('[data-bg-map]');
+		if (!$maps.length) return;
+
+		UpfrontMapProvider.load(function (error, maplibregl) {
+			if (error) {
+				$maps.each(function () {
+					show_error($(this), error);
+				});
+				return;
+			}
+			$maps.each(function () {
+				if ($(this).css('display') !== 'none') init_map($(this), maplibregl);
 			});
-		}
-	}
-
-	function load_google_maps () {
-      // Check if admin bar is loaded.
-		if( $("#wpadminbar").length < 1){
-			if (1 === _upfront_exclude_google_maps_api) return false;
-			if ($("[data-bg-map]").length < 1) return false;
-		}
-		var key = (window._upfront_api_keys || {})['gmaps'] || '';
-		key = String(key || '').trim();
-		if (!key) return false;
-		if ($(document).data("upfront-google_maps-loading")) return false;
-		$(document).data("upfront-google_maps-loading", true);
-		if (typeof google === 'object' && typeof google.maps === 'object' && typeof google.maps.Map === 'object') return upfront_bg_map_init();
-		var protocol = '',
-			script = document.createElement("script")
-		;
-		try { protocol = document.location.protocol; } catch (e) { protocol = 'http:'; }
-		key = key ? '&key=' + key : '';
-		script.type = "text/javascript";
-		script.async = true;
-		script.src = "https://maps.googleapis.com/maps/api/js?" + (key ? key.substring(1) + "&" : "") + "libraries=places&loading=async&callback=upfront_maps_loaded";
-		document.body.appendChild(script);
-	}
-
-	function upfront_bg_map_init () {
-		$("[data-bg-map]").each(function () {
-			if ( $(this).css('display') != 'none' )
-				init_map($(this));
 		});
 	}
 
-	function init () {
-		if (!("Upfront" in window || $("[data-bg-map]").length)) {
-			// No Upfront object, no region maps - nothing to do
-			return false;
-		}
-
-		$(document).on('upfront-google_maps-loaded', upfront_bg_map_init);
-		var lazyUpfrontBgMapInit = throttle(upfront_bg_map_init, 100);
-
-		if (!window.upfront_maps_loaded) {
-			window.upfront_maps_loaded = window.upfront_maps_loaded || function () {
-				$(document).trigger("upfront-google_maps-loaded");
-				$(document).data("upfront-google_maps-loading", false);
-				$(window).on('resize', lazyUpfrontBgMapInit);
-			};
-			load_google_maps();
-		}
-	}
-
-	$(init);
+	$(init_maps);
+	$(window).on('resize', function () {
+		$('[data-bg-map]').each(function () {
+			var map = $(this).data('map');
+			if (map) map.resize();
+		});
+	});
 
 })(jQuery);
