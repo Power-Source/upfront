@@ -1,6 +1,20 @@
 Change Log
 ============
 
+1.3.9 - 2026-12-03
+-------------------------------------------------------------------------------
+- Neu: Karten-Element und Regionshintergründe verwenden MapLibre mit OpenFreeMap, Geoapify oder MapTiler statt Google Maps. OpenFreeMap benötigt keinen Schlüssel; die Adresssuche ist mit Geoapify oder MapTiler und entsprechendem Schlüssel verfügbar.
+- Neu: Das Video-Element bevorzugt eigene Mediathek-Videos mit Upload und optionalem Vollbild-Overlay; Vimeo und YouTube stehen als externe Quellen mit URL-Prüfung und optionaler Zustimmung bereit.
+- Verbesserung: Das Social-Element stellt Fediverse-Dienste wie Mastodon, PeerTube und Pixelfed in den Vordergrund; Mastodon-Teilen nutzt eine frei wählbare HTTPS-Instanz.
+- Neu: Eine lokale Community-Karte mit eigenen Links ersetzt die Facebook-Like-Box, auch bei bereits gespeicherten Elementen.
+- Verbesserung: Video, Social und Community-Karte bieten Vorlagen im Tab Darstellung und zusätzliche Selektoren für eigenes CSS.
+- Fix: Neue Navigationsmenüpunkte werden schneller hinzugefügt und die Menüstruktur lässt sich wieder bedienen und sortieren.
+- Fix: Regionsnamen lassen sich auch bei globalen Regionen wieder direkt in den Regionseinstellungen bearbeiten und werden beim Bestätigen korrekt gespeichert.
+- Fix: Der CSS-Editor bietet für Button-Elemente eigene Selektoren für Normal-, Hover- und Fokuszustand statt eines irreführenden Textcontainer-Eintrags.
+- Verbesserung: Neue Code-Elemente zeigen zuerst die Wahl zwischen eigenem HTML/CSS/JS-Code und Drittanbieter-Code. Ace wird erst für eigene Codebearbeitung geladen; Dateien lassen sich laden, Code wird geprüft und Theme-Schriften können eingefügt werden.
+- Fix: Die Perfect-Scrollbar-Bibliothek registriert ihre RequireJS-Modul-ID eindeutig, damit parallele Ladevorgänge im Editor keinen Konflikt verursachen.
+- Verbesserung: Die Inhaltsbreite einer Region lässt sich prozentual festlegen, ohne die bestehende Full-Width-Einstellung des Regionscontainers oder das Theme-Raster zu verändern.
+
 1.3.8 - 2026-11-15
 -------------------------------------------------------------------------------
 - Fix: Das Multisite-Menü der Admin-Leiste zieht Seiten auf kleinen Bildschirmen bei langen Website-Namen nicht mehr über die Bildschirmbreite hinaus.

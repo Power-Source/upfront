@@ -1,6 +1,20 @@
 Change Log
 ==========
 
+1.3.9 - 2026-12-03
+-------------------------------------------------------------------------------
+- New: The map element and region backgrounds use MapLibre with OpenFreeMap, Geoapify, or MapTiler instead of Google Maps. OpenFreeMap requires no key; address search is available with a Geoapify or MapTiler key.
+- New: The video element prioritizes media-library videos, with upload and an optional fullscreen overlay; Vimeo and YouTube are available as external sources with URL validation and optional consent.
+- Improvement: The social element highlights Fediverse services such as Mastodon, PeerTube, and Pixelfed; Mastodon sharing uses a configurable HTTPS instance.
+- New: A local community card with custom links replaces the Facebook Like Box, including in existing saved elements.
+- Improvement: Video, social, and community cards provide presets in the Appearance tab and additional selectors for custom CSS.
+- Fix: New navigation menu items are added faster, and the menu structure can again be operated and sorted.
+- Fix: Region names, including those of global regions, can again be edited in region settings and saved on confirmation.
+- Fix: The CSS editor offers button selectors for normal, hover, and focus states instead of a misleading text-container entry.
+- Improvement: New code elements first offer a choice between custom HTML/CSS/JS and third-party code. Ace loads only for custom code editing; files can be loaded, code checked, and theme fonts inserted.
+- Fix: The Perfect Scrollbar library registers its RequireJS module ID explicitly, preventing conflicts during parallel editor loading.
+- Improvement: A region's content width can be set as a percentage without changing the existing full-width setting of its container or the theme grid.
+
 1.3.8 - 2026-11-15
 -------------------------------------------------------------------------------
 - Fix: Long site names in the multisite admin-bar menu no longer make pages overflow on small screens.

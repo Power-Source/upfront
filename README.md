@@ -2,7 +2,7 @@
 
 **Deutsch** | [English](README.en.md)
 
-[![Version](https://img.shields.io/badge/Version-1.3.8-2271b1?style=flat-square)](readme.txt)
+[![Version](https://img.shields.io/badge/Version-1.3.9-2271b1?style=flat-square)](readme.txt)
 ![PHP](https://img.shields.io/badge/PHP-8.0%2B-777bb4?style=flat-square&logo=php&logoColor=white)
 ![WordPress](https://img.shields.io/badge/WordPress-bis%207.1.4-21759b?style=flat-square&logo=wordpress&logoColor=white)
 ![ClassicPress](https://img.shields.io/badge/ClassicPress-2.7.4-03768e?style=flat-square)
@@ -40,6 +40,18 @@ Der Editor zeigt Deine Website zusammen mit einer Seitenleiste. Du arbeitest dir
 5. Über das rote **×** am Element kannst Du es entfernen.
 
 Neben Text und Bildern stehen unter anderem Galerien, Slider, Menüs, Buttons, Beiträge und Kontaktformulare zur Verfügung. Welche Einstellungen Du siehst, hängt vom jeweiligen Element ab.
+
+### Datenschutzfreundliche Karten, Videos und Community
+
+Upfront bietet Dir Alternativen zu großen Plattformen und lässt Dich selbst entscheiden, welche externen Dienste Du nutzen möchtest:
+
+- **Karten ohne Google Maps:** Das Karten-Element und Karten als Regionshintergrund nutzen MapLibre. Mit OpenFreeMap kannst Du ohne API-Schlüssel Koordinaten verwenden; für Adresssuche stehen Geoapify und MapTiler mit eigenem Schlüssel zur Verfügung. Karteninhalte werden vom gewählten Anbieter geladen.
+- **Videos aus Deiner Mediathek:** Wähle oder lade ein eigenes Video hoch und zeige es direkt auf der Seite oder in einem Vollbild-Overlay. Vimeo und YouTube sind optionale externe Quellen; für sie kannst Du eine Zustimmung vor dem Laden aktivieren.
+- **Social und Community:** Verlinke beispielsweise Mastodon, PeerTube, Pixelfed und Bluesky oder biete Teilen-Schaltflächen an. Die Community-Karte ersetzt die Facebook-Like-Box durch eine lokale Karte mit eigenen Links, ohne Facebook-Inhalte einzubetten.
+
+Für Video, Social und Community-Karte kannst Du im Tab **Darstellung** Vorlagen anpassen und bei Bedarf eigenes CSS für einzelne Elementbereiche verwenden. Vorhandene Like-Boxen werden als Community-Karte angezeigt; ergänze dort Deine gewünschten Links.
+
+Mehr dazu findest Du in den Anleitungen zum [Karten-Element](docs/map-element.md), [Video-Element](docs/video-element.md) und [Social-Element](docs/social-element.md).
 
 ### Bereiche und Hintergründe
 

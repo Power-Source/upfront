@@ -2,11 +2,11 @@
 
 [Deutsch](README.md) | **English**
 
-[![Version](https://img.shields.io/badge/Version-1.3.8-2271b1?style=flat-square)](readme.txt)
+[![Version](https://img.shields.io/badge/Version-1.3.9-2271b1?style=flat-square)](readme.txt)
 ![PHP](https://img.shields.io/badge/PHP-8.0%2B-777bb4?style=flat-square&logo=php&logoColor=white)
-![WordPress](https://img.shields.io/badge/WordPress-bis%207.1.4-21759b?style=flat-square&logo=wordpress&logoColor=white)
+![WordPress](https://img.shields.io/badge/WordPress-up%20to%207.1.4-21759b?style=flat-square&logo=wordpress&logoColor=white)
 ![ClassicPress](https://img.shields.io/badge/ClassicPress-2.7.4-03768e?style=flat-square)
-[![Lizenz](https://img.shields.io/badge/Lizenz-GPL--2.0--or--later-2ea44f?style=flat-square)](https://www.gnu.org/licenses/gpl-2.0.html)
+[![License](https://img.shields.io/badge/License-GPL--2.0--or--later-2ea44f?style=flat-square)](https://www.gnu.org/licenses/gpl-2.0.html)
 
 With Upfront, you can design your website directly in your browser: arrange sections, edit text and images, and adapt your layout to different screen sizes.
 
@@ -40,6 +40,18 @@ The editor shows your website alongside a sidebar. You work directly on the layo
 5. Remove an element using its red **×**.
 
 Available elements include galleries, sliders, menus, buttons, posts, and contact forms as well as text and images. Settings vary by element.
+
+### Privacy-conscious maps, videos, and community
+
+Upfront offers alternatives to major platforms and lets you choose which external services to use:
+
+- **Maps without Google Maps:** The map element and region background maps use MapLibre. OpenFreeMap accepts coordinates without an API key; address search is available through Geoapify or MapTiler with your own key. Map content is loaded from the selected provider.
+- **Videos from your media library:** Select or upload your own video and display it inline or in a fullscreen overlay. Vimeo and YouTube are optional external sources, and you can enable consent before they load.
+- **Social and community:** Link to services such as Mastodon, PeerTube, Pixelfed, and Bluesky or offer sharing buttons. The community card replaces the Facebook Like Box with a local card containing your own links, without embedding Facebook content.
+
+For video, social, and community cards, use the **Appearance** tab to customize presets and, if needed, add custom CSS for individual parts. Existing Like Boxes are displayed as community cards; add the links you want to show.
+
+See the German guides for the [map element](docs/map-element.md), [video element](docs/video-element.md), and [social element](docs/social-element.md) for more details.
 
 ### Sections and backgrounds
 
