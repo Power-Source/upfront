@@ -97,7 +97,8 @@ define([
 
 			this.dataPartType = this.model.get_property_value_by_name('data_type');
 			this.modelType = this.options.model.get_property_value_by_name('type');
-			this.elementType = this.elementTypes[this.modelType] || {label: 'Unknown', id: 'unknown'};
+			this.elementType = this.elementTypes[this.modelType] ||
+				Upfront.Application.LayoutEditor.get_object_type(this.modelType) || {label: 'Unknown', id: 'unknown'};
 
 			// DO NOT DO THIS!!! DELEGATE STYLE RENDERING TO PRESET (look at preset-css module scripts/upfront/settings/modules/preset-css.js
 			// $style = $('#' + style_selector);

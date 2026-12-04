@@ -153,7 +153,7 @@ define([
 					UyoutubeModel: {label: l10n.youtube, id: 'youtube'},
 					PlainTxtModel: {label: l10n.text, id:'text'}
 				},
-				element_id = elementTypes[type] || 'default'
+				element_id = elementTypes[type] || {id: 'default'}
 			;
 
 			return 'upfront-icon-element upfront-icon-element-' + element_id.id;

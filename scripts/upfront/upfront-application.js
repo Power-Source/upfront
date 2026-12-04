@@ -314,6 +314,13 @@ var LayoutEditorSubapplication = Subapplication.extend({
 		this.Objects[name] = _.extend({}, Upfront.Mixins.Anchorable, data);
 	},
 
+	get_object_type: function (type) {
+		var object = _.find(this.Objects, function (definition) {
+			return definition.cssSelectorsId === type;
+		});
+		return object && object.cssEditorType;
+	},
+
 	remove_object: function (name) {
 		delete this.Objects[name];
 	},
@@ -934,7 +941,7 @@ var Application = new (Backbone.Router.extend({
 
 		app.create_sidebar();
 
-		require(
+		require(_.uniq(
 			[
 				"objects",
 				'media',
@@ -969,7 +976,7 @@ var Application = new (Backbone.Router.extend({
 				"uyoutube",
 				"upfront_code",
 				"uspacer"
-			],
+			].concat(Upfront.mainData.layoutEditorRequirements.entities)),
 			function (objects) {
 				app.currentUrl = window.location.pathname + window.location.search;
 				app.saveCache = true;

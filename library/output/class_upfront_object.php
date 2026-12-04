@@ -51,6 +51,9 @@ class Upfront_Object extends Upfront_Entity {
 			return '';
 		}
 		$view_class = 'Upfront_' . $this->_get_property("view_class");
+		if (!class_exists($view_class) && $this->_get_property('plugin_element')) {
+			return '<!-- ' . esc_html__('Plugin-Element nicht verfügbar. Die Einstellungen bleiben erhalten.', 'upfront') . ' -->';
+		}
 		if(!class_exists($view_class))
 			return apply_filters('upfront-output-get_markup-fallback', "{$view_class} class not found", $view_class);
 

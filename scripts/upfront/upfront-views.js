@@ -3125,7 +3125,9 @@ define([
 					is_obj_group = obj.get("objects") ? true : false,
 					default_view_class = is_obj_group ? "ObjectGroup" : "ObjectView",
 					view_class = view_class_prop.length ? view_class_prop[0].get("value") : default_view_class,
-					local_view = Upfront.Views[view_class] ? Upfront.data.object_views[obj.cid] || new Upfront.Views[view_class]({model: obj}) : false,
+					view_constructor = Upfront.Views[view_class] ||
+						(obj.get_property_value_by_name('plugin_element') ? Upfront.Views.MissingPluginView : false),
+					local_view = view_constructor ? Upfront.data.object_views[obj.cid] || new view_constructor({model: obj}) : false,
 					wrapper_id = obj.get_wrapper_id(),
 					wrapper = wrappers && wrapper_id ? wrappers.get_by_wrapper_id(wrapper_id) : false,
 					wrapper_view, wrapper_el

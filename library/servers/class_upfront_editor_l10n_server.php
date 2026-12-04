@@ -364,6 +364,7 @@ class Upfront_EditorL10n_Server implements IUpfront_Server {
 				'type_link_phone' => __('Telefonnummer eingeben:', 'upfront')
 			),
 			'views' => array(
+				'plugin_element_unavailable' => __('Das zugehörige Plugin oder seine Upfront-Anbindung ist nicht verfügbar. Deine Einstellungen bleiben erhalten.', 'upfront'),
 				'close_upfront' => __('Beenden', 'upfront'),
 				'wp_admin' => __('Dashboard', 'upfront'),
 				'help_and_support' => __('Hilfe &amp; Support', 'upfront'),

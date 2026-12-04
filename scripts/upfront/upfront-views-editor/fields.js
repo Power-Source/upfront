@@ -111,7 +111,7 @@
 			},
 			get_field_attr_html: function (attr) {
 				return _.map(attr, function(value, att){
-					return att + '="' + value + '"';
+					return att + '="' + _.escape(value) + '"';
 				}).join(' ');
 			}
 		});
@@ -1091,7 +1091,7 @@
 						$select_value.html('');
 						if ( $select_icon )
 							$select_value.append($select_icon);
-						$select_value.append('<span>'+select_text+'</span>');
+						$select_value.append($('<span>').text(select_text));
 					} else {
 						var select_texts = [];
 						$checked.each(function(){
@@ -1416,7 +1416,7 @@
                     $select_value.html('');
                     if ( $select_icon )
                         $select_value.append($select_icon);
-                    $select_value.append('<span>'+select_text+'</span>');
+                    $select_value.append($('<span>').text(select_text));
                 } else {
                     var select_texts = [];
                     $checked.each(function(){

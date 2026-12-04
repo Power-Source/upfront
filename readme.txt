@@ -42,6 +42,9 @@ OpenFreeMap funktioniert mit Koordinaten ohne Schlüssel; für die Adresssuche m
 == ChangeLog ==
 
 = 1.4.1 =
+* Fix: Anführungszeichen und Sonderzeichen in Editorfeldwerten bleiben beim erneuten Öffnen der Einstellungen erhalten.
+* Neu: Registrierte Plugin-Elemente werden beim Editorstart mitgeladen und können den Plugin-Tab sowie eigene CSS-Selektoren und Typbezeichnungen nutzen.
+* Verbesserung: Nicht verfügbare Plugin-Elemente behalten ihre Einstellungen und zeigen im Editor einen Hinweis statt zwischengespeicherter Inhalte.
 * Neu: Ein Icon-Element lässt sich im Raster platzieren und bietet eine Symbolauswahl, eigene Einstellungen und Presets.
 * Fix: Die Icon-Auswahl zeigt Änderungen sofort als Vorschau und markiert das gewählte Symbol deutlicher.
 * Fix: Die Icon-Liste lässt sich in der Seitenleiste wieder mit dem Mausrad scrollen.

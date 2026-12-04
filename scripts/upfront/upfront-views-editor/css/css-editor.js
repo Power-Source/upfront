@@ -216,7 +216,8 @@
 				this.global = ( options.global === true );
 
 				this.modelType = options.type ? options.type : this.model.get_property_value_by_name('type');
-				this.elementType = this.elementTypes[this.modelType] || {label: 'Unknown', id: 'unknown'};
+				this.elementType = this.elementTypes[this.modelType] ||
+					Upfront.Application.LayoutEditor.get_object_type(this.modelType) || {label: 'Unknown', id: 'unknown'};
 
 				// CSS editor treats global stylesheet as a separate case. When options.type is "Layout"
 				// and options.element_id is "layout" than global stylesheet is edited.
@@ -968,7 +969,7 @@
 
 			getElementType: function(model){
 				var type = model.get_property_value_by_name('type'),
-					styleType = this.elementTypes[type]
+					styleType = this.elementTypes[type] || Upfront.Application.LayoutEditor.get_object_type(type)
 				;
 				return styleType || type;
 			},
