@@ -30,6 +30,13 @@ Eine PHP-Ausgabeklasse `Upfront_<view_class>` rendert das Frontend.
 - `cssSelectorsId`: der gespeicherte Modelltyp.
 - `cssSelectors`: benannte CSS-Selektoren.
 - `cssEditorType`: `{label, id}`, wobei `id` dem `id_slug` entspricht.
+  `preset_scope` ergänzt bei Bedarf den Preset-Selektor, etwa um den
+  inneren Inhaltsbereich ` .upfront-mein-element-content`. Dieser muss im
+  Editor und Frontend identisch sein; der äußere `upfront-output-*`-Wrapper
+  ist dafür ungeeignet, da er im Frontend selbst die Presetklasse trägt.
+  So bleibt auch frei geschriebenes Preset-CSS auf diesen Elementtyp beschränkt.
+  Mit `preset_container: true` können die benannten Selektoren auch diesen
+  Inhaltscontainer selbst gestalten, statt einen weiteren Nachfahren zu verlangen.
 
 Modell- und View-Klassen zusätzlich unter ihren gespeicherten Namen in
 `Upfront.Models` und `Upfront.Views` bereitstellen.
@@ -37,6 +44,24 @@ Modell- und View-Klassen zusätzlich unter ihren gespeicherten Namen in
 Die Rasterbreite eines eigenständigen Elements gehört zum Modul, beispielsweise
 `c12`. Das enthaltene Objekt startet mit `c24`, damit es die Modulbreite vollständig
 ausfüllt. Individuelle Objektbreiten innerhalb von Objektgruppen bleiben erhalten.
+
+## Native Presets
+
+Auch Plugin-Elemente verwenden das reguläre `Appearance`-Panel mit
+`PresetManager`, statt einen eigenen direkten CSS-Zugang anzubieten.
+`preset: 'default'` und `usingNewAppearance: true` gehören zu ihren Defaults.
+Die Integration verwendet `preset-settings/util`, die regulären
+Gestaltungsmodule und eine gemeinsame PHP-/JavaScript-Stilvorlage.
+
+Für mitgelieferte Styles kann der Preset-Server von
+`Upfront_Plugin_Presets_Server` erben. Er definiert Elementnamen, Stilvorlage,
+Preset-Defaults und `get_bundled_presets()`, anschließend registriert ihn
+`serve()`. `get_model_type()` liefert den exakten gespeicherten Modellnamen,
+damit auch die Frontend-Ausgabe und Breakpoint-Presets den Server zuordnen.
+Die native Speicherung, Berechtigungen, Auswahl, Rücksetzung und
+CSS-Ausgabe bleiben erhalten. Child-Theme-Vorgaben übersteuern mitgelieferte
+Styles; gespeicherte Änderungen haben Vorrang. Pro Elementtyp wird eine
+eigene konkrete Serverklasse verwendet.
 
 ## Verhalten ohne Plugin
 
@@ -61,3 +86,12 @@ Powerform verwendet deshalb im Editor eine nicht interaktive Auswahlvorschau.
 Die veröffentlichten Inhalte werden im Plugin verwaltet; auf der Website
 verwenden die Elemente die vorhandenen Powerform-Renderer. Gestaltung und
 Funktionslogik der Formulare werden nicht in Upfront dupliziert.
+
+MarketPress stellt Produktliste, Einzelprodukt, Kaufbutton und Warenkorb bereit.
+Jeder Typ hat einen eigenen Preset-Server und den inneren Scope
+`.upfront-marketpress-<typ>-content`. Die Vorschau verwendet öffentliche
+Produktdaten und nicht interaktive native Klassen; der Beispielwarenkorb liest
+keinen Kundenwarenkorb. Shop-Skripte und globale MarketPress-Styles werden nicht
+für die Editorvorschau geladen. Auf der Website laufen die nativen Renderer;
+bei Warenkorbelementen wird der AJAX-Warenkorbkontext schon vor der Skriptausgabe
+gesetzt, damit Mengenänderungen und Entfernen auch die Summen aktualisieren.

@@ -1,8 +1,9 @@
 # Developer guide
 
-This guide covers the two catalogs that are intentionally generated or updated
-only while preparing a release. Neither catalog performs a discovery request
-in the editor, frontend, or dashboard.
+This guide covers release-time catalog updates and the shared development
+standards for plugin elements. The two catalogs below are generated or updated
+only while preparing a release; neither performs a discovery request in the
+editor, frontend, or dashboard.
 
 ## A. Updating the font catalog
 
@@ -120,3 +121,48 @@ contacted only when an administrator explicitly installs a selected theme.
 - Keep `tools/`, `test/`, Node dependencies, and package manifests out of
   production archives. `.gitattributes` already excludes them from
   `git archive`.
+
+## C. Gold standard for plugin elements
+
+Every element in the **Plugins** tab must behave like a native Upfront element.
+This applies equally to forms, polls, quizzes, newsletter signups, fundraisers,
+event lists, calendars, and future integrations.
+
+- Use normal modules and the native positioning grid, including dragging,
+  resizing, and content-driven height changes. A full-width object uses `c24`
+  inside its module. Refresh previews through `ObjectView.render()` so native
+  render hooks update grid geometry and controls; do not replace the content
+  outside that lifecycle.
+- Use the native **Appearance** panel and `PresetManager`. Supply **Default**,
+  **Light**, and **Dark** presets, and support creating, editing, resetting,
+  and selecting custom presets. Keep typography, colors, borders, and corners
+  in the appropriate native styling modules.
+- Define actual default colors in the presets, not independent preview CSS.
+  Color controls must match rendered preview and frontend colors, including
+  child text and links that theme rules might otherwise override.
+- Custom CSS belongs to the selected preset and its native CSS editor.
+  Do not add a competing direct design/CSS workflow. Provide meaningful
+  selectors for the element's actual parts.
+- Scope preset CSS to an element-type-specific inner content wrapper that is
+  identical in the editor and frontend. Preset IDs such as `dark` are shared
+  across types and must not cause styles to leak between elements.
+- Register a separate concrete `Upfront_Plugin_Presets_Server` per element
+  type. Its `get_model_type()` must match the saved model name exactly so
+  frontend output and breakpoint presets retain the selected style.
+- Reuse native plugin markup and safe styles for previews, without running
+  payment, submission, booking, voting, or mailing actions. Frontend rendering
+  remains with the plugin's established renderer.
+- Verify preset selection, preset CSS, cancellation, and grid behavior in the
+  editor and the resulting frontend structure. Do not save or reload a user's
+  working layout to perform tests.
+
+See [Plugin elements](docs/plugin-elements.md) for the integration contract.
+Focused shared checks:
+
+```sh
+node_modules/.bin/mocha test/js/plugin-elements.js test/js/css-editor.js
+wp --skip-plugins --user=1 eval-file test/php/plugin-presets-integration.php
+```
+
+Run the WP-CLI check on a local installation with Upfront active. It uses
+temporary, isolated preset options and removes them afterward.

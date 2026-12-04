@@ -436,6 +436,10 @@ define([
 				preset_class = preset_class + '.upost-data-object-' + this.dataPartType;
 			}
 
+			if (this.elementType.preset_scope) {
+				preset_class += this.elementType.preset_scope;
+			}
+
 			if(typeof this.elementType.preset_container === "undefined") {
 				preset_class = preset_class + ' ';
 			}

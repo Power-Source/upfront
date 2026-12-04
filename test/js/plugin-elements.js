@@ -87,4 +87,39 @@ describe('Plugin elements', function () {
 		assert.strictEqual($('.upfront-field-select-value img').length, 0);
 		dom.window.close();
 	});
+
+	it('isolates arbitrary preset CSS from other element types sharing the preset name', function () {
+		var source = fs.readFileSync(path.join(root, 'scripts/upfront/preset-settings/preset-css-editor.js'), 'utf8'),
+			start = source.indexOf('get_css_selector: function()'),
+			end = source.indexOf('\n\t\tupdateStyles:', start),
+			selectorMethods = source.slice(source.indexOf('stylesAddSelector: function('), source.indexOf('\n\t\tsave: function(')),
+			dom = new JSDOM('<div id="page"><div id="editor-fundraising" class="default"><div class="upfront-output-fundraising"><div class="upfront-fundraising-content"><span class="target"></span></div></div></div><div class="default upfront-output-fundraising"><div class="upfront-fundraising-content"><span class="target"></span></div></div><div class="default"><div class="upfront-output-events-calendar"><div class="upfront-events-calendar-content"><span class="target"></span></div></div></div><div class="default upfront-output-events-calendar"><div class="upfront-events-calendar-content"><span class="target"></span></div></div></div>'),
+			methods = vm.runInNewContext('({' + source.slice(start, end) + selectorMethods + '})', {
+				_: _, $: require('jquery')(dom.window)
+			}),
+			editor = {
+				options: {preset: {get: function () { return 'default'; }}},
+				elementType: {preset_scope: ' .upfront-fundraising-content', preset_container: true},
+				element_id: 'editor-fundraising',
+				modelType: 'FundraisingModel'
+			},
+			style = dom.window.document.createElement('style');
+		_.extend(editor, methods);
+		style.textContent = editor.stylesAddSelector(
+			'.upfront-fundraising-content { border-top: 7px solid black; } .upfront-fundraising-content .target { color: rgb(18, 52, 86); }',
+			'#page ' + editor.get_css_selector()
+		);
+		dom.window.document.head.appendChild(style);
+		var targets = dom.window.document.querySelectorAll('.target'),
+			containers = dom.window.document.querySelectorAll('.upfront-fundraising-content');
+		assert.strictEqual(dom.window.getComputedStyle(containers[0]).borderTopWidth, '7px');
+		assert.strictEqual(dom.window.getComputedStyle(containers[1]).borderTopWidth, '7px');
+		assert.strictEqual(dom.window.getComputedStyle(targets[0]).color, 'rgb(18, 52, 86)');
+		assert.strictEqual(dom.window.getComputedStyle(targets[1]).color, 'rgb(18, 52, 86)');
+		assert.notStrictEqual(dom.window.getComputedStyle(targets[2]).color, 'rgb(18, 52, 86)');
+		assert.notStrictEqual(dom.window.getComputedStyle(targets[3]).color, 'rgb(18, 52, 86)');
+		editor.elementType = {};
+		assert.strictEqual(editor.get_css_selector(), '.default ');
+		dom.window.close();
+	});
 });

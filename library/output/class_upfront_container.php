@@ -178,6 +178,12 @@ abstract class Upfront_Container extends Upfront_Entity {
 			);
 		}
 
+		foreach ( Upfront_PresetServer_Registry::get_instance()->get_all() as $server ) {
+			if ( $server instanceof Upfront_Plugin_Presets_Server ) {
+				self::$_presets[ $server->get_model_type() ] = $server->get_presets_ids();
+			}
+		}
+
 		return self::$_presets;
 	}
 	
