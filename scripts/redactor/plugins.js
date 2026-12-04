@@ -701,10 +701,21 @@
 						'keyup .upfront-font-icons-controlls input': "input_key_up"
 					},
 					render: function (options) {
-						this.$el.html(this.tpl({icons: Upfront.mainData.font_icons }));
-						this.stop_scroll_propagation(this.$el);
+						var icons = Upfront.mainData.font_icons,
+							additionalIcons = Upfront.mainData.additional_font_icons || [];
+						if (!$('#active-icon-font').length) {
+							additionalIcons = _.filter(additionalIcons, function (icon) {
+								return !_.contains(icons, icon.glyph);
+							});
+						}
+						this.$el.html(this.tpl({
+							icons: icons,
+							additionalIcons: additionalIcons
+						}));
+						this.stop_scroll_propagation(this.$('.icons'));
 					},
 					open: function (e, redactor) {
+						this.render();
 						this.redactor = redactor;
 						this.redactor.selection.restore();
 						this.redactor.buffer.set();

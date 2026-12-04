@@ -17,10 +17,6 @@ var CodeView = Upfront.Views.ObjectView.extend({
 		} else {
 			this.render_code_view();
 		}
-		if (!this.parent_module_view.$el.data("dragHandler")) {
-			this.parent_module_view.$el.on('dragstart', this.cover_iframes);
-			this.parent_module_view.$el.data("dragHandler", true);
-		}
 	},
 
 	loadAce: function (callback) {
@@ -47,10 +43,6 @@ var CodeView = Upfront.Views.ObjectView.extend({
 		}, function () {
 			me.$el.text(l10n.errors.editor_load);
 		});
-	},
-
-	cover_iframes: function (e, ui) {
-		ui.helper.append('<div class="upfront-iframe-draggable" style="width:100%;height:100%;position:absolute;top:0;left:0:z-index:1"></div>');
 	},
 
 	render_initial_view: function () {

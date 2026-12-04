@@ -1,6 +1,28 @@
 var assert = require('assert'),
 	fs = require('fs'),
-	path = require('path');
+	path = require('path'),
+	vm = require('vm');
+
+function loadDraggable() {
+	var dom = new (require('jsdom').JSDOM)('<!doctype html><html><body></body></html>'),
+		$ = require('jquery')(dom.window),
+		source = fs.readFileSync(path.join(__dirname, '../../scripts/upfront/modern-ui-draggable.js'), 'utf8'),
+		Draggable;
+
+	vm.runInNewContext(source, {
+		define: function (dependencies, factory) {
+			Draggable = factory(function () {
+				return {
+					draggable: function () {}
+				};
+			});
+		},
+		jQuery: $,
+		window: dom.window
+	});
+
+	return {Draggable: Draggable, $: $, document: dom.window.document};
+}
 
 describe('Sidebar element drag', function () {
 	it('uses the helper belonging to the current drag', function () {
@@ -11,6 +33,24 @@ describe('Sidebar element drag', function () {
 
 		assert.notEqual(updateSource.indexOf('this.ui && this.ui.helper ? this.ui.helper : this.$me'), -1);
 		assert.equal(updateSource.indexOf("$('.ui-draggable-dragging')"), -1);
+	});
+
+	it('covers iframe content in the drag helper and removes the overlay on stop', function () {
+		this.timeout(10000);
+		var fixture = loadDraggable(),
+			element = fixture.document.createElement('div'),
+			draggable;
+
+		element.style.width = '200px';
+		element.style.height = '120px';
+		element.innerHTML = '<iframe></iframe>';
+		fixture.document.body.appendChild(element);
+		draggable = new fixture.Draggable(element, {helper: 'clone', iframeFix: true});
+		draggable.start({pageX: 10, pageY: 10});
+
+		assert.strictEqual(draggable.drag.$helper.find('.upfront-draggable-iframe-fix').length, 1);
+		draggable.stop({pageX: 10, pageY: 10});
+		assert.strictEqual(fixture.$(fixture.document.body).find('.upfront-draggable-iframe-fix').length, 0);
 	});
 
 	it('notifies sidebar cleanup before the stop callback can replace the shadow element', function () {

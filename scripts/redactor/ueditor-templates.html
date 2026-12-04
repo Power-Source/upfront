@@ -130,6 +130,9 @@
         {[ _.each(icons, function(icon){  ]}
         <a href="javascript:void(0);" class="redactor_btn ueditor-font-icon"><span class="uf_font_icon">{{icon}}</span></a>
         {[ }); ]}
+        {[ _.each(additionalIcons, function(icon){ ]}
+        <a href="javascript:void(0);" class="redactor_btn ueditor-font-icon" title="{{_.escape(icon.label)}}" aria-label="{{_.escape(icon.label)}}"><span class="uf_font_icon upfront-builtin-font-icon">{{_.escape(icon.glyph)}}</span></a>
+        {[ }); ]}
     </div>
     <ul class="upfront-font-icons-controlls">
         <li>

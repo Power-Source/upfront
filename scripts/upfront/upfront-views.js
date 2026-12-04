@@ -2203,6 +2203,7 @@ define([
 					ThisPageModel: { id: 'thispage'},
 					ThisPostModel: { id: 'thispost'},
 					UwidgetModel: { id: 'widget'},
+					UiconModel: { id: 'icon'},
 					UyoutubeModel: { id: 'youtube'},
 					PlainTxtModel: { id:'text'}
 				};
@@ -2311,7 +2312,8 @@ define([
 						PostsModel: 'posts',
 						USliderModel: 'slider',
 						UtabsModel: 'tabs',
-						UwidgetModel: 'widget'
+						UwidgetModel: 'widget',
+						UiconModel: 'icon'
 					},
 					elType = this.model.get_property_value_by_name('type'),
 					elPreset = this.model.get_property_value_by_name('preset')

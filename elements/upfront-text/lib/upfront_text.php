@@ -130,6 +130,8 @@ class Upfront_PlainTxtView extends Upfront_Object {
 				'container_info' => __('Der Layer welcher all den Text des Elements enthält.', 'upfront'),
 				'p_label' => __('Text Absatz', 'upfront'),
 				'p_info' => __('Der Absatz, der den gesamten Text des Elements enthält.', 'upfront'),
+				'icon_label' => __('Textsymbol', 'upfront'),
+				'icon_info' => __('Symbole innerhalb des Textes.', 'upfront'),
 			),
 			'default_content' => __('<p>Mein großartiger Platzhalterinhalt kommt hier hin</p>', 'upfront'),
 			'dbl_click' => __('Doppelklick zum Bearbeiten des Textes', 'upfront'),

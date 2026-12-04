@@ -965,6 +965,7 @@ var Application = new (Backbone.Router.extend({
 				"this_page",
 				"uwidget",
 				"uwidgetarea",
+				"uicon",
 				"uyoutube",
 				"upfront_code",
 				"uspacer"

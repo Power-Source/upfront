@@ -319,6 +319,7 @@ class Upfront {
 		;
 		//wp_enqueue_style('upfront-global', self::get_root_url() . $global_style, array(), Upfront_ChildTheme::get_version());
 		$deps->add_header_style(self::get_root_url() . $global_style);
+		$deps->add_header_style(self::get_root_url() . '/styles/font-icons.css');
 
 		if (!Upfront_Permissions::current(Upfront_Permissions::BOOT)) {
 			// Don't queue the front grid if has permission to boot Upfront, queue editor grid instead
@@ -335,7 +336,6 @@ class Upfront {
 			$link_urls = array(
 				admin_url('admin-ajax.php?action=upfront_load_editor_grid'),
 				self::get_root_url() . '/scripts/chosen/chosen.min.css',
-				self::get_root_url() . '/styles/font-icons.css',
 			);
 			foreach ($link_urls as $url) {
 				$deps->add_style($url);

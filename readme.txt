@@ -41,6 +41,13 @@ OpenFreeMap funktioniert mit Koordinaten ohne Schlüssel; für die Adresssuche m
 
 == ChangeLog ==
 
+= 1.4.1 =
+* Neu: Ein Icon-Element lässt sich im Raster platzieren und bietet eine Symbolauswahl, eigene Einstellungen und Presets.
+* Fix: Die Icon-Auswahl zeigt Änderungen sofort als Vorschau und markiert das gewählte Symbol deutlicher.
+* Fix: Die Icon-Liste lässt sich in der Seitenleiste wieder mit dem Mausrad scrollen.
+* Fix: Neue Code-Elemente starten mit einer rastergerechten Breite. Beim Verschieben fangen iFrames und Videoflächen den Drag im Editor nicht mehr ab.
+* Verbesserung: Die Symbolauswahl im Texteditor bietet alle Symbole der vorhandenen lokalen Icon-Schrift. Diese bleiben auch bei eigenen Icon-Fonts nutzbar; Textsymbole sind im CSS-Editor als Selektor verfügbar.
+
 = 1.4.0 =
 * Neu: Widgetbereiche lassen sich unter Design → Widgets anlegen und benennen; das Widgetbereich-Element bietet Auswahl, Einstellungen, Presets und passende CSS-Selektoren.
 * Fix: Ein vorhandener Widgetbereich verhindert den JavaScript-Fehler der klassischen Widgetverwaltung bei Upfront-Themes.

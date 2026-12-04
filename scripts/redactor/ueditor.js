@@ -1738,18 +1738,12 @@
 				var sel = window.getSelection(),
 					self = this;
 				self.font_icon = false;
-				if(!_.isUndefined(  sel.anchorNode ) && sel.anchorNode.className === "uf_font_icon" ){
+				var $sourceIcon = $(sel.anchorNode).closest('.uf_font_icon');
+				if ($sourceIcon.length) {
 					var icon = document.createElement("span");
-					icon.className = "uf_font_icon";
-					icon.style.cssText = sel.anchorNode.style.cssText;
-					var html = $.trim(sel.toString());
-					html = html.replace(/\$/g, '&#36;');
-					html = html.replace(/”/g, '"');
-					html = html.replace(/“/g, '"');
-					html = html.replace(/‘/g, '\'');
-					html = html.replace(/’/g, '\'');
-
-					icon.innerHTML = html;
+					icon.className = $sourceIcon[0].className;
+					icon.style.cssText = $sourceIcon[0].style.cssText;
+					icon.textContent = $.trim(sel.toString());
 
 					setTimeout( function(){
 						if( self.redactor.$pasteBox === false ){

@@ -133,6 +133,23 @@ define(['interact'], function (interact) {
 		};
 	};
 
+	Draggable.prototype.createIframeFix = function ($helper) {
+		var selector = this.options.iframeFix === true ? 'iframe' : this.options.iframeFix;
+		if (typeof selector !== 'string' || (!$helper.is(selector) && !$helper.find(selector).length)) return $();
+
+		var $overlay = $('<div class="upfront-draggable-iframe-fix" aria-hidden="true" />').css({
+			position: 'absolute',
+			top: 0,
+			left: 0,
+			width: '100%',
+			height: '100%',
+			zIndex: 1,
+			background: 'transparent'
+		});
+		$helper.append($overlay);
+		return $overlay;
+	};
+
 	Draggable.prototype._adjustOffsetFromHelper = function (offset) {
 		if (!this.drag || !offset) return;
 		var pointerX = this.drag.pointer.pageX,
@@ -149,6 +166,7 @@ define(['interact'], function (interact) {
 
 		this.drag = {
 			$helper: $helper,
+			$iframeFix: this.options.iframeFix ? this.createIframeFix($helper) : $(),
 			isOriginal: $helper[0] === this.element,
 			originalPosition: {left: position.left, top: position.top},
 			position: {left: position.left, top: position.top},
@@ -192,6 +210,7 @@ define(['interact'], function (interact) {
 		ui = this.getUi();
 		this.triggerDragEvent('dragstop', event, ui);
 		if (typeof this.options.stop === 'function') this.options.stop.call(this.element, event, ui);
+		if (this.drag.$iframeFix) this.drag.$iframeFix.remove();
 		this.drag.$helper.removeClass('ui-draggable-dragging');
 
 		if (!this.drag.isOriginal) {

@@ -9,6 +9,13 @@
 	font-weight: normal;
 	font-style: normal;
 }
+@font-face {
+	font-family: 'upfront-builtin-icons';
+	src: url('../fonts/icomoon.woff?taxgy5') format('woff'),
+	url('../fonts/icomoon.ttf?taxgy5') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
 .uf_font_icon, .uf_font_icon *{
 	font-family: 'icomoon' !important;
 	speak: none;
@@ -21,6 +28,17 @@
 	/* Better Font Rendering =========== */
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+}
+.uf_font_icon.upfront-builtin-font-icon,
+.upfront-output-layout .uf_font_icon.upfront-builtin-font-icon {
+	font-family: 'upfront-builtin-icons' !important;
+}
+.redactor_air .redactor-dropdown.redactor-dropdown-box-upfrontIcons {
+	width: 310px;
+	max-width: calc(100vw - 20px);
+}
+.redactor_air .redactor-dropdown-box-upfrontIcons div.icons {
+	height: 240px;
 }
 #wpadminbar .upfront-edit_layout .ab-icon:before,
 .toplevel_page_upfront .dashicons-admin-generic:before {

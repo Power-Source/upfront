@@ -149,6 +149,7 @@ define([
 					ThisPostModel: {label: l10n.post, id: 'this_post'},
 					UwidgetModel: {label: l10n.widget, id: 'widget'},
 					UwidgetAreaModel: {id: 'widget'},
+					UiconModel: {id: 'symbol'},
 					UyoutubeModel: {label: l10n.youtube, id: 'youtube'},
 					PlainTxtModel: {label: l10n.text, id:'text'}
 				},

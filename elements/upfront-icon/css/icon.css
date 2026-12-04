@@ -1,0 +1,60 @@
+.upfront-icon-content {
+	line-height: 1;
+}
+
+.upfront-icon-align-left {
+	text-align: left;
+}
+
+.upfront-icon-align-center {
+	text-align: center;
+}
+
+.upfront-icon-align-right {
+	text-align: right;
+}
+
+.upfront-icon-content .upfront-icon-glyph {
+	display: inline-block;
+	font-size: var(--upfront-icon-size, 64px);
+}
+
+.upfront-ui .upfront-icon-element-symbol:before {
+	background: none;
+	content: "+";
+	font: 24px/24px upfront-builtin-icons;
+	text-align: center;
+}
+
+.upfront-icon-picker__grid {
+	display: flex;
+	flex-wrap: wrap;
+	max-height: 240px;
+	overflow-y: auto;
+	position: relative;
+}
+
+.upfront-icon-picker__button {
+	background: transparent;
+	border: 1px solid transparent;
+	box-sizing: border-box;
+	cursor: pointer;
+	height: 36px;
+	padding: 0;
+	width: 36px;
+}
+
+.upfront-icon-picker__button:hover,
+.upfront-icon-picker__button:focus {
+	border-color: #1687c9;
+}
+
+.upfront-icon-picker__button[aria-pressed="true"] {
+	background: #d9effc;
+	border: 2px solid #1687c9;
+	box-shadow: inset 0 0 0 1px #fff;
+}
+
+.upfront-icon-picker__button .uf_font_icon {
+	font-size: 22px;
+}

@@ -226,7 +226,8 @@
 			"ContextMenu": TextMenu,
 			cssSelectors: {
 				'.plain-text-container': {label: l10n.css.container_label, info: l10n.css.container_info},
-				'.plain-text-container p': {label: l10n.css.p_label, info: l10n.css.p_info}
+				'.plain-text-container p': {label: l10n.css.p_label, info: l10n.css.p_info},
+				'.uf_font_icon': {label: l10n.css.icon_label, info: l10n.css.icon_info}
 			},
 			cssSelectorsId: 'PlainTxtModel'
 		});

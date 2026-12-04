@@ -91,6 +91,7 @@ define(function() {
 				ThisPageModel: {label: l10n.page, id: 'this_page'},
 				ThisPostModel: {label: l10n.post, id: 'this_post'},
 				UwidgetModel: {label: l10n.widget, id: 'widget'},
+				UiconModel: {label: Upfront.Settings.l10n.icon_element.name, id: 'icon'},
 				UyoutubeModel: {label: l10n.youtube, id: 'youtube'},
 				PlainTxtModel: {label: l10n.text, id:'text'}
 			};

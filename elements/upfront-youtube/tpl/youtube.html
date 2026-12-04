@@ -63,6 +63,9 @@
 			<div class="upfront-video-empty" role="status"><?php echo $escape_html($external_video_empty) ?></div>
 		<?php } ?>
 		<?php } ?>
+		<?php if (!empty($editor_mode) && (($video_source === 'local' && !empty($local_video_embed)) || ($video_source !== 'local' && !empty($external_video_valid)))) { ?>
+			<div class="upfront-video-editor-drag-overlay" aria-hidden="true"></div>
+		<?php } ?>
 	</div>
 
 	<!-- Thumbnails -->

@@ -426,6 +426,7 @@ class Upfront_JavascriptMain extends Upfront_Server {
 				'json' => true
 			)
 		);
+		$additional_font_icons = wp_json_encode($this->_get_builtin_font_icons());
 
 
 		// Use compression or not
@@ -485,6 +486,7 @@ Upfront.mainData = {
 	content_settings: {$content_settings},
 	l10n: {$l10n},
 	font_icons: {$redactor_font_icons},
+	additional_font_icons: {$additional_font_icons},
 	menus: {$menus},
 	isRTL: {$is_rtl},
 	externalAvatarsEnabled: {$external_avatars_enabled},
@@ -535,7 +537,6 @@ EOMainJs;
 		return json_encode( array(
 			"~",
 			"1",
-			"2",
 			"3",
 			"4",
 			"5",
@@ -581,5 +582,49 @@ EOMainJs;
 			">",
 			"?",
 		) );
+	}
+
+	private function _get_builtin_font_icons() {
+		$ranges = array(
+			array(0x21, 0x31), array(0x33, 0x7e), array(0xa1, 0xa3),
+			array(0xa5, 0xa5), array(0xa7, 0xac), array(0xae, 0xb1),
+			array(0xb4, 0xb8), array(0xba, 0xbb), array(0xbf, 0xbf),
+			array(0xc1, 0xc2), array(0xc5, 0xc7), array(0xcd, 0xcf),
+			array(0xd2, 0xd4), array(0xd8, 0xd8), array(0xda, 0xda),
+			array(0xdf, 0xdf), array(0xe5, 0xe7), array(0xf7, 0xf8),
+			array(0x131, 0x131), array(0x152, 0x153), array(0x192, 0x192),
+			array(0x221, 0x221), array(0x2c6, 0x2c7), array(0x2d8, 0x2dd),
+			array(0x3a9, 0x3a9), array(0x3c0, 0x3c0), array(0x2013, 0x2014),
+			array(0x2018, 0x201a), array(0x201c, 0x201e), array(0x2020, 0x2022),
+			array(0x2026, 0x2026), array(0x2030, 0x2030), array(0x2039, 0x203a),
+			array(0x2044, 0x2044), array(0x20ac, 0x20ac), array(0x2122, 0x2122),
+			array(0x2202, 0x2202), array(0x2206, 0x2206), array(0x220f, 0x220f),
+			array(0x2211, 0x2211), array(0x221e, 0x221e), array(0x222b, 0x222b),
+			array(0x2248, 0x2248), array(0x2260, 0x2260), array(0x2264, 0x2265),
+			array(0x25ca, 0x25ca), array(0xe600, 0xe60c), array(0xe66b, 0xe66b),
+			array(0xe68f, 0xe690), array(0xe692, 0xe692), array(0xe69d, 0xe69d),
+			array(0xe6b4, 0xe6b4), array(0xe900, 0xe900), array(0xf8ff, 0xf8ff),
+			array(0xfb01, 0xfb02),
+		);
+		$labels = array(
+			0x21 => __('Standort', 'upfront'),
+			0x22 => __('Essen', 'upfront'),
+			0x23 => __('Getränk', 'upfront'),
+			0x24 => __('Wein', 'upfront'),
+			0x25 => __('Bier', 'upfront'),
+			0x2c => __('Pfeil links', 'upfront'),
+			0x2e => __('Pfeil rechts', 'upfront'),
+		);
+		$icons = array();
+		foreach ($ranges as $range) {
+			for ($code = $range[0]; $code <= $range[1]; $code++) {
+				$hex = strtoupper(sprintf('%04x', $code));
+				$icons[] = array(
+					'glyph' => json_decode('"\\u' . $hex . '"'),
+					'label' => isset($labels[$code]) ? $labels[$code] : sprintf(__('Symbol U+%s', 'upfront'), $hex),
+				);
+			}
+		}
+		return $icons;
 	}
 }

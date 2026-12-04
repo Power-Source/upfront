@@ -1,0 +1,7 @@
+#page .upfront-object.<?php echo $properties['id'] ?> .upfront-icon-content,
+#page .upfront-output-object.<?php echo $properties['id'] ?> .upfront-icon-content,
+#page .upfront-output-uicon.<?php echo $properties['id'] ?> .upfront-icon-content {
+	<?php if (!empty($properties['icon-color'])) { ?>color: <?php echo $properties['icon-color'] ?>;<?php } ?>
+	<?php if (!empty($properties['icon-background'])) { ?>background-color: <?php echo $properties['icon-background'] ?>;<?php } ?>
+}
+<?php if (!empty($properties['preset_style'])) { ?><?php echo $properties['preset_style'] ?><?php } ?>

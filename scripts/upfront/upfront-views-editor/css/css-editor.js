@@ -171,6 +171,7 @@
 				ThisPageModel: {label: l10n.page, id: 'this_page'},
 				ThisPostModel: {label: l10n.post, id: 'this_post'},
 				UwidgetModel: {label: l10n.widget, id: 'uwidget'},
+				UiconModel: {label: Upfront.mainData.l10n.icon_element.name, id: 'uicon'},
 				UyoutubeModel: {label: l10n.youtube, id: 'uyoutube'},
 				PlainTxtModel: {label: l10n.text, id:'plain_text'},
 				CodeModel: {label: l10n.code, id: 'upfront-code_element'},
