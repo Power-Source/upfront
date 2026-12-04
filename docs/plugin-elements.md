@@ -95,3 +95,24 @@ keinen Kundenwarenkorb. Shop-Skripte und globale MarketPress-Styles werden nicht
 für die Editorvorschau geladen. Auf der Website laufen die nativen Renderer;
 bei Warenkorbelementen wird der AJAX-Warenkorbkontext schon vor der Skriptausgabe
 gesetzt, damit Mengenänderungen und Entfernen auch die Summen aktualisieren.
+
+Der Terminmanager stellt Terminbuchung und separate Dienstleistungs- und
+Dienstleisterauswahlen bereit. Das Buchungselement kombiniert die nativen
+Shortcodes einschließlich Kalender, Bestätigung und Zahlung. Seine Auswahlen
+lassen sich deaktivieren, wenn die separaten Elemente verwendet werden, da
+die nativen Selektoren auf derselben Seite nicht doppelt vorkommen dürfen.
+Die Editorvorschau enthält ausschließlich nicht interaktive Beispieldaten.
+
+PS Maps ergänzt ein Kartenelement zur Auswahl bestehender Karten. Der native
+Renderer übernimmt die Ausgabe auf der Website und füllt die Rasterbreite;
+Karteneinstellungen und Höhe bleiben im Plugin. Die statische Editorvorschau
+lädt weder Kartendaten noch Google-Maps-Skripte. Presets gestalten den
+Kartenrahmen und die pluginseitigen Informationen, nicht die Google-Kartenkacheln.
+
+PS Community stellt Mitgliederverzeichnis, Profil, Aktivitätswall, Gruppen und
+Freunde bereit. Die Vorschau enthält ausschließlich statische Beispieldaten;
+Frontend-Ausgabe und Zugriffsprüfung bleiben bei den Community-Shortcodes.
+Deaktivierte Community-Module werden angezeigt, aber mit einem Hinweis versehen.
+Die nativen Assets werden anhand des Layouts frühzeitig geladen. Profil und
+Aktivitätswall sollten wegen gemeinsamer nativer IDs nicht mehrfach auf derselben
+Seite vorkommen; die Profilseite muss in PS Community eingerichtet sein.

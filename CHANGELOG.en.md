@@ -1,6 +1,17 @@
 Change Log
 ==========
 
+1.4.1 - 2026-12-04
+-------------------------------------------------------------------------------
+- Fix: Quotes and special characters in editor field values are preserved when reopening settings.
+- New: Registered plugin elements load when the editor starts and can use the Plugins tab, custom CSS selectors, and type labels.
+- Improvement: Unavailable plugin elements retain their settings and display an editor notice instead of cached content.
+- New: An icon element can be placed on the grid and provides icon selection, settings, and presets.
+- Fix: The icon picker immediately previews changes and more clearly marks the selected icon.
+- Fix: The icon list in the sidebar can again be scrolled with the mouse wheel.
+- Fix: New code elements start at a grid-aligned width. Iframes and video surfaces no longer intercept dragging in the editor.
+- Improvement: The text editor's icon picker provides all icons from the bundled local icon font. They remain available with custom icon fonts, and text icons have a selector in the CSS editor.
+
 1.4.0 - 2026-12-03
 -------------------------------------------------------------------------------
 - New: Create and name widget areas under Appearance → Widgets; the widget-area element provides selection, settings, presets, and matching CSS selectors.
