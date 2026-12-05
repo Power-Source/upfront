@@ -7,11 +7,12 @@ class Upfront_Virtual_Region {
 	protected $modules = array();
 	protected $current_wrapper;
 	protected $current_wrapper_col = array();
-	protected $current_group_wrapper;
+	protected $current_group_wrapper = array();
 	protected $current_group_wrapper_col = array();
 	protected $current_module;
 	protected $current_group;
 	protected $current_group_col = array();
+	protected $group_parents = array();
 	protected $grid;
 	public $side_regions = array();
 
@@ -40,19 +41,26 @@ class Upfront_Virtual_Region {
 	}
 
 	public function get_data () {
+		$modules = array();
 		foreach ( $this->modules as $id => $module ){
-			if ( isset($module['modules']) ){
-				$this->modules[$id]['modules'] = array_values($module['modules']);
-				$this->modules[$id]['wrappers'] = array_values($module['wrappers']);
-			}
+			if ( isset($this->group_parents[$id]) ) continue;
+			$modules[] = $this->_get_module_data($module);
 		}
 		return array_merge(
 			$this->data,
 			array(
 				'wrappers' => array_values($this->wrappers),
-				'modules' => array_values($this->modules)
+				'modules' => $modules
 			)
 		);
+	}
+
+	protected function _get_module_data ($module) {
+		if ( isset($module['modules']) ) {
+			$module['modules'] = array_map(array($this, '_get_module_data'), array_values($module['modules']));
+			$module['wrappers'] = array_values($module['wrappers']);
+		}
+		return $module;
 	}
 
 	public function set_property ($property, $value) {
@@ -89,7 +97,7 @@ class Upfront_Virtual_Region {
 		}
 		if ( $group && $this->modules[$group] ){
 			$this->modules[$group]['wrappers'][$wrapper_id] = $wrapper_data;
-			$this->current_group_wrapper = $wrapper_id;
+			$this->current_group_wrapper[$group] = $wrapper_id;
 		}
 		else {
 			$this->wrappers[$wrapper_id] = $wrapper_data;
@@ -98,7 +106,7 @@ class Upfront_Virtual_Region {
 		$breakpoints = $this->grid->get_breakpoints(true);
 		foreach ( $breakpoints as $breakpoint ){
 			if ( $group && $this->modules[$group] )
-				$this->current_group_wrapper_col[$breakpoint->get_id()] = 0;
+				$this->current_group_wrapper_col[$group][$breakpoint->get_id()] = 0;
 			else
 				$this->current_wrapper_col[$breakpoint->get_id()] = 0;
 		}
@@ -109,8 +117,8 @@ class Upfront_Virtual_Region {
 		$breakpoint_data = array();
 		foreach ( $breakpoints as $breakpoint ){
 			if ( $group && $this->modules[$group] ){
-				$wrapper_col = $this->current_group_wrapper_col[$breakpoint->get_id()];
-				$group_col = $this->current_group_col[$breakpoint->get_id()];
+				$wrapper_col = $this->current_group_wrapper_col[$group][$breakpoint->get_id()];
+				$group_col = $this->current_group_col[$group][$breakpoint->get_id()];
 				$col = $group_col > $wrapper_col ? $wrapper_col : $group_col;
 				if ( $breakpoint->is_default() ) {
 					$default_wrapper_class = $breakpoint->get_prefix('width') . $col;
@@ -133,9 +141,10 @@ class Upfront_Virtual_Region {
 
 		}
 		if ( $group && $this->modules[$group] ){
-			$class = $this->get_property('class', $this->modules[$group]['wrappers'][$this->current_group_wrapper]);
-			$current_breakpoint_data = $this->get_property('breakpoint', $this->modules[$group]['wrappers'][$this->current_group_wrapper]);
-			$this->_set_property('class', $class . ' ' . $default_wrapper_class, $this->modules[$group]['wrappers'][$this->current_group_wrapper]);
+			$wrapper_id = $this->current_group_wrapper[$group];
+			$class = $this->get_property('class', $this->modules[$group]['wrappers'][$wrapper_id]);
+			$current_breakpoint_data = $this->get_property('breakpoint', $this->modules[$group]['wrappers'][$wrapper_id]);
+			$this->_set_property('class', $class . ' ' . $default_wrapper_class, $this->modules[$group]['wrappers'][$wrapper_id]);
 			if ( !empty($current_breakpoint_data) ){
 				foreach ( $current_breakpoint_data as $id => $data ){
 					if ( !empty($breakpoint_data[$id]) )
@@ -144,8 +153,8 @@ class Upfront_Virtual_Region {
 						$breakpoint_data[$id] = $data;
 				}
 			}
-			$this->_set_property('breakpoint', $breakpoint_data, $this->modules[$group]['wrappers'][$this->current_group_wrapper]);
-			$this->current_group_wrapper = null;
+			$this->_set_property('breakpoint', $breakpoint_data, $this->modules[$group]['wrappers'][$wrapper_id]);
+			$this->current_group_wrapper[$group] = null;
 		}
 		else {
 			$class = $this->get_property('class', $this->wrappers[$this->current_wrapper]);
@@ -194,8 +203,8 @@ class Upfront_Virtual_Region {
 			}
 			$total_col = $total_col <= $breakpoint_col ? $total_col : $breakpoint_col;
 			if ( $group && $this->modules[$group] ){
-				$wrapper_col = $this->current_group_wrapper_col[$breakpoint->get_id()];
-				$this->current_group_wrapper_col[$breakpoint->get_id()] = ( $total_col > $wrapper_col ) ? $total_col : $wrapper_col;
+				$wrapper_col = $this->current_group_wrapper_col[$group][$breakpoint->get_id()];
+				$this->current_group_wrapper_col[$group][$breakpoint->get_id()] = ( $total_col > $wrapper_col ) ? $total_col : $wrapper_col;
 			}
 			else {
 				$wrapper_col = $this->current_wrapper_col[$breakpoint->get_id()];
@@ -208,7 +217,7 @@ class Upfront_Virtual_Region {
 		}
 		$this->_set_property('element_id', $module_id, $module_data);
 		if ( $group && $this->modules[$group] ){
-			$this->_set_property('wrapper_id', $this->current_group_wrapper, $module_data);
+			$this->_set_property('wrapper_id', $this->current_group_wrapper[$group], $module_data);
 			$this->modules[$group]['modules'][$module_id] = $module_data;
 		}
 		else {
@@ -222,12 +231,12 @@ class Upfront_Virtual_Region {
 		$this->current_module = null;
 	}
 
-	public function start_module_group($position = array(), $properties = array(), $other_data = array()){
+	public function start_module_group($position = array(), $properties = array(), $other_data = array(), $group = ''){
 		$group_id = !empty($properties['element_id']) ? $properties['element_id'] : upfront_get_unique_id('group');
 		$group_data = array_merge(array('name' => '', 'properties' => array(), 'modules' => array(), 'wrappers' => array()), $other_data);
 		$pos_class = '';
 		$breakpoints = $this->grid->get_breakpoints(true);
-		$this->current_group_col = array();
+		$this->current_group_col[$group_id] = array();
 		foreach ( $breakpoints as $breakpoint ) {
 			$total_col = 0;
 			if ( !$breakpoint->is_default() ) {
@@ -250,17 +259,27 @@ class Upfront_Virtual_Region {
 				if ( in_array($pfx, array('width', 'margin-left', 'margin-right')) )
 					$total_col += $value;
 			}
-			$wrapper_col = $this->current_wrapper_col[$breakpoint->get_id()];
-			$this->current_wrapper_col[$breakpoint->get_id()] = ( $total_col > $wrapper_col ) ? $total_col : $wrapper_col;
-			$this->current_group_col[$breakpoint->get_id()] = $position['width'];
+			if ( $group ) {
+				$wrapper_col = $this->current_group_wrapper_col[$group][$breakpoint->get_id()];
+				$this->current_group_wrapper_col[$group][$breakpoint->get_id()] = max($total_col, $wrapper_col);
+			}
+			else {
+				$wrapper_col = $this->current_wrapper_col[$breakpoint->get_id()];
+				$this->current_wrapper_col[$breakpoint->get_id()] = max($total_col, $wrapper_col);
+			}
+			$this->current_group_col[$group_id][$breakpoint->get_id()] = $position['width'];
 		}
 		$properties['class'] = rtrim($pos_class) . ( isset($properties['class']) ? ' ' . $properties['class'] : '' );
 		foreach ( $properties as $prop => $value ) {
 			$this->_set_property($prop, $value, $group_data);
 		}
 		$this->_set_property('element_id', $group_id, $group_data);
-		$this->_set_property('wrapper_id', $this->current_wrapper, $group_data);
+		$this->_set_property('wrapper_id', $group ? $this->current_group_wrapper[$group] : $this->current_wrapper, $group_data);
 		$this->modules[$group_id] = $group_data;
+		if ( $group ) {
+			$this->group_parents[$group_id] = $group;
+			$this->modules[$group]['modules'][$group_id] =& $this->modules[$group_id];
+		}
 		$this->current_group = $group_id;
 	}
 
@@ -433,7 +452,7 @@ class Upfront_Virtual_Region {
 			return;
 		}
 
-		if ((!$this->current_wrapper && !$options['group']) || (!$this->current_group_wrapper && $options['group'])) {
+		if ((!$this->current_wrapper && !$options['group']) || (empty($this->current_group_wrapper[$options['group']]) && $options['group'])) {
 			$wrapper_props = array();
 			if (isset($options['wrapper_breakpoint']) && !empty($options['wrapper_breakpoint']))
 				$wrapper_props['breakpoint'] = $options['wrapper_breakpoint'];
@@ -455,6 +474,10 @@ class Upfront_Virtual_Region {
 	 * @param array $options
 	 */
 	public function add_group ($options) {
+		$parent = !empty($options['group']) ? $options['group'] : '';
+		if ( $parent && !isset($this->modules[$parent]['modules']) ) {
+			throw new InvalidArgumentException('Parent module group not found: ' . $parent);
+		}
 		$properties = array();
 		if (isset($options['id']) && !empty($options['id'])) {
 			$properties['element_id'] = $options['id'];
@@ -478,24 +501,24 @@ class Upfront_Virtual_Region {
 			'margin-left' => $pos['margin_left'],
 			'margin-top' => $pos['margin_top']
 		);
-		if(!$this->current_wrapper) {
+		if ( $parent ? empty($this->current_group_wrapper[$parent]) : !$this->current_wrapper ) {
 			$wrapper_props = array();
 			if (isset($options['wrapper_breakpoint']) && !empty($options['wrapper_breakpoint']))
 				$wrapper_props['breakpoint'] = $options['wrapper_breakpoint'];
-			$this->start_wrapper($options['wrapper_id'], $options['new_line'], $wrapper_props);
+			$this->start_wrapper($options['wrapper_id'], $options['new_line'], $wrapper_props, $parent);
 		}
 		foreach ($options as $option => $value) {
-			if ( !in_array($option, array('id', 'close_wrapper', 'new_line', 'columns', 'margin_left', 'margin_top', 'margin_right', 'margin_bottom', 'wrapper_breakpoint')) ) {
+			if ( !in_array($option, array('id', 'group', 'close_wrapper', 'new_line', 'columns', 'margin_left', 'margin_top', 'margin_right', 'margin_bottom', 'wrapper_breakpoint')) ) {
 				$properties[$option] = $value;
 			}
 		}
 
-		$this->start_module_group($position, $properties);
+		$this->start_module_group($position, $properties, array(), $parent);
 		$group_id = $this->current_group;
 		$this->end_module_group();
 
 		if ($options['close_wrapper']) {
-			$this->end_wrapper();
+			$this->end_wrapper($parent);
 		}
 		return $group_id;
 	}

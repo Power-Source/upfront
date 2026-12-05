@@ -264,7 +264,8 @@
 						setTimeout(function () {
 							var styles = Upfront.Util.Transient.pop('css-' + me.element_id);
 							if (styles) {
-								me.get_style_element().html(styles.replace(/#page/g, 'div#page.upfront-layout-view .upfront-editable_entity.upfront-module'));
+								me.get_style_element().html(me.is_global_stylesheet ? styles :
+									styles.replace(/#page/g, 'div#page.upfront-layout-view .upfront-editable_entity.upfront-module'));
 								me.render();
 							}
 						}, 200);
@@ -444,6 +445,7 @@
 				});
 
 				styles = Upfront.Util.colors.convert_string_color_to_ufc(this.get_style_element().html().replace(/div#page.upfront-layout-view .upfront-editable_entity.upfront-module/g, '#page'));
+				if (this.is_global_stylesheet) styles = styles.replace(/div#page\.upfront-layout-view/g, '#page');
 				if (this.is_global_stylesheet === false) {
 					selector = this.get_css_selector().replace(/[\\.+*?^$()[\]{}|]/g, '\\$&');
 					scope = new RegExp(selector + '\\s*', 'g');
@@ -604,7 +606,8 @@
 				);
 				contents = Upfront.Util.colors.convert_string_ufc_to_color(contents);
 				$el.html(
-					contents.replace(/#page/g, 'div#page.upfront-layout-view .upfront-editable_entity.upfront-module')
+					contents.replace(/#page/g, this.is_global_stylesheet ? 'div#page.upfront-layout-view' :
+						'div#page.upfront-layout-view .upfront-editable_entity.upfront-module')
 				);
 				this.trigger('updateStyles', this.element_id);
 			},

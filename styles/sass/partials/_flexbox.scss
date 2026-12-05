@@ -75,6 +75,17 @@
 }*/
 
 /* Firefox specific hack (lighter usage of Flexbox) */
+.upfront-layout-group {
+	position: relative;
+	box-sizing: border-box;
+}
+.flexbox-support .upfront-layout-group {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: stretch;
+	align-content: flex-start;
+}
+
 @media screen and (min--moz-device-pixel-ratio:0) {
   .flexbox-support .upfront-grid-layout,
   .flexbox-support .upfront-region,

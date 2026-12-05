@@ -530,6 +530,16 @@ del {
 	order: 0;
 }
 /* End flexbox */
+.upfront-output-layout-group {
+	position: relative;
+	box-sizing: border-box;
+}
+.flexbox-support .upfront-output-layout-group {
+	display: flex;
+	flex-flow: row wrap;
+	align-items: flex-start;
+	align-content: flex-start;
+}
 
 /* Lightbox Frontend rendering */
 div.close_lightbox {

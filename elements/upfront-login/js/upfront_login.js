@@ -63,8 +63,8 @@ define([
 				var me = this;
 
 				// Username
-				$username = this.$el.find('label[for="user_login"]');
-				$username_input_label = $('<input type="text" class="upfront-input-labels" value="'+ $username.text() +'"/>');
+				var $username = this.$el.find('label[for="user_login"]'),
+					$username_input_label = $('<input type="text" class="upfront-input-labels"/>').val($username.text());
 				$username_input_label.on('change', function(){
 					var text = $(this).val();
 					if (text) me.model.set_property('username_label', text, true);
@@ -72,8 +72,8 @@ define([
 				$username.replaceWith($username_input_label);
 
 				// Password
-				$password = this.$el.find('label[for="user_pass"]');
-				$password_input_label = $('<input type="text" class="upfront-input-labels" value="'+ $password.text() +'"/>');
+				var $password = this.$el.find('label[for="user_pass"]'),
+					$password_input_label = $('<input type="text" class="upfront-input-labels"/>').val($password.text());
 				$password_input_label.on('change', function(){
 					var text = $(this).val();
 					if (text) me.model.set_property('password_label', text, true);
@@ -81,9 +81,9 @@ define([
 				$password.replaceWith($password_input_label);
 
 				// Remember
-				$remember = this.$el.find('.login-remember > label');
-				$remember_checkbox = $remember.find('input');
-				$remember_input_label = $('<input type="text" class="upfront-input-labels" value="'+ $remember.text() +'"/>');
+				var $remember = this.$el.find('.login-remember > label'),
+					$remember_checkbox = $remember.find('input'),
+					$remember_input_label = $('<input type="text" class="upfront-input-labels"/>').val($remember.text());
 				$remember.html($remember_checkbox);
 				$remember_input_label.on('change', function(){
 					var text = $(this).val();
@@ -92,8 +92,8 @@ define([
 				$remember.append($remember_input_label);
 
 				// Login button
-				$login_button = this.$el.find('.login-submit input.button-primary');
-				$login_button_label = $('<input type="text" class="upfront-input-labels" value="'+ $login_button.val() +'"/>');
+				var $login_button = this.$el.find('.login-submit input.button-primary'),
+					$login_button_label = $('<input type="text" class="upfront-input-labels"/>').val($login_button.val());
 				$login_button_label.on('change', function(){
 					var text = $(this).val();
 					if (text) me.model.set_property('login_button_label', text, true);
@@ -101,8 +101,8 @@ define([
 				$login_button.replaceWith($login_button_label);
 
 				// Lost Password Text
-				$lost_password_text = this.$el.find('span.login-lostpassword-label');
-				$lost_password_text_input_label = $('<input type="text" class="upfront-input-labels" value="'+ $lost_password_text.text() +'"/>');
+				var $lost_password_text = this.$el.find('span.login-lostpassword-label'),
+					$lost_password_text_input_label = $('<input type="text" class="upfront-input-labels"/>').val($lost_password_text.text());
 				$lost_password_text_input_label.on('change', function(){
 					var text = $(this).val();
 					if (text) me.model.set_property('lost_password_text', text, true);
@@ -110,8 +110,8 @@ define([
 				$lost_password_text.replaceWith($lost_password_text_input_label);
 
 				// Lost Password Link
-				$lost_password_link = this.$el.find('a.login-lostpassword-link');
-				$lost_password_link_input_label = $('<input type="text" class="upfront-input-labels lostpassword-link" value="'+ $lost_password_link.text() +'"/>');
+				var $lost_password_link = this.$el.find('a.login-lostpassword-link'),
+					$lost_password_link_input_label = $('<input type="text" class="upfront-input-labels lostpassword-link"/>').val($lost_password_link.text());
 				$lost_password_link_input_label.on('change', function(){
 					var text = $(this).val();
 					if (text) me.model.set_property('lost_password_link', text, true);
@@ -119,7 +119,7 @@ define([
 				$lost_password_link.replaceWith($lost_password_link_input_label);
 
 				// Login Link
-				$login_link = this.$el.find('span.upfront_login-label');
+				var $login_link = this.$el.find('span.upfront_login-label');
 				$login_link.ueditor({
 					linebreaks: true,
 					disableLineBreak: true,
@@ -135,7 +135,7 @@ define([
 				});
 
 				// Logout Link
-				$logout_link = this.$el.find('a.logout_link');
+				var $logout_link = this.$el.find('a.logout_link');
 				$logout_link.ueditor({
 					linebreaks: true,
 					disableLineBreak: true,
@@ -152,9 +152,7 @@ define([
 				
 				// tweaking z-index for triggered forms
 				var current_style = me.model.get_property_value_by_name("style");
-				if ( current_style && current_style !== 'form' ) {
-					me.$el.closest('.upfront-objects_container').css('z-index',3000);
-				}
+				me.$el.closest('.upfront-objects_container').css('z-index', current_style && current_style !== 'form' ? 3000 : '');
 			}
 
 			this.events = _.extend({}, this.events, {

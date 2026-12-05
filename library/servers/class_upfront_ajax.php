@@ -26,6 +26,7 @@ class Upfront_Ajax extends Upfront_Server {
 
 			upfront_add_ajax('upfront_list_scoped_regions', array($this, "list_scoped_regions"));
 			upfront_add_ajax('upfront_get_scoped_regions', array($this, "get_scoped_regions"));
+			upfront_add_ajax('upfront_global_groups', array($this, 'global_groups'));
 			upfront_add_ajax('upfront_user_done_font_intro', array($this, "user_done_font_intro"));
 		}
 
@@ -349,8 +350,9 @@ class Upfront_Ajax extends Upfront_Server {
 		upfront_switch_stylesheet($stylesheet);
 
 		// for post and virtual pages still save on options
-		$layout = Upfront_Layout::from_php($data, $storage_key);
+		$layout = Upfront_Layout::from_php($data, $storage_key, false);
 		$key = $layout->save();
+		if (is_wp_error($key)) return $this->_out(new Upfront_JsonResponse_Error($key->get_error_message()));
 
 		$this->_out(new Upfront_JsonResponse_Success($key));
 	}
@@ -370,7 +372,9 @@ class Upfront_Ajax extends Upfront_Server {
 
 		upfront_switch_stylesheet($stylesheet);
 
-		$layout = Upfront_Layout::from_php($data);
+		$result = Upfront_Global_Groups::save_regions($data['regions'], isset($_POST['storage_key']) ? sanitize_text_field(wp_unslash($_POST['storage_key'])) : '');
+		if (is_wp_error($result)) return $this->_out(new Upfront_JsonResponse_Error($result->get_error_message()));
+		$layout = Upfront_Layout::from_php($data, '', false);
 		// get layout keys from layout data passed
 		$layout_ids = $layout->get('layout');
 
@@ -463,7 +467,7 @@ class Upfront_Ajax extends Upfront_Server {
 			if ( false === $layout_data ) {
 				$layout_data = !empty($data['data']) ? json_decode(stripslashes_deep($data['data']), true) : false;
 			}
-			$layout = Upfront_Layout::from_php($layout_data);
+			$layout = Upfront_Layout::from_php($layout_data, '', false);
 			// create or update page template
 			$saved_template_post_id = Upfront_Server_PageTemplate::get_instance()->save_template($template_post_id, $layout, $save_dev, $template_slug);
 			if ( $saved_template_post_id ) {
@@ -598,6 +602,38 @@ class Upfront_Ajax extends Upfront_Server {
 		$this->_out(new Upfront_JsonResponse_Success((object) array(
 			'template_post_id' => $template_post_id
 		)));
+	}
+
+	function global_groups () {
+		if (!Upfront_Permissions::current(Upfront_Permissions::BOOT)) $this->_reject();
+		foreach (array('storage_key', 'operation', 'id', 'name', 'groups') as $field) {
+			if (isset($_POST[$field]) && !is_string($_POST[$field])) return $this->_out(new Upfront_JsonResponse_Error('Invalid global group request'));
+		}
+		$key = isset($_POST['storage_key']) ? sanitize_text_field(wp_unslash($_POST['storage_key'])) : '';
+		$operation = isset($_POST['operation']) ? sanitize_key(wp_unslash($_POST['operation'])) : '';
+		if ($operation) {
+			if (!Upfront_Permissions::current(Upfront_Permissions::SAVE)) $this->_reject();
+			$id = isset($_POST['id']) ? sanitize_key(wp_unslash($_POST['id'])) : '';
+			$name = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
+			$result = Upfront_Global_Groups::update($id, $operation, $name, $key);
+			if (is_wp_error($result)) return $this->_out(new Upfront_JsonResponse_Error($result->get_error_message()));
+		}
+		$groups = Upfront_Global_Groups::get($key);
+		$instances = isset($_POST['groups']) ? json_decode(wp_unslash($_POST['groups']), true) : array();
+		if (!is_array($instances)) return $this->_out(new Upfront_JsonResponse_Error('Invalid global groups'));
+		$hashes = array();
+		foreach ($instances as $instance) {
+			if (!isset($instance['modules'], $instance['wrappers'], $instance['properties'])) {
+				return $this->_out(new Upfront_JsonResponse_Error('Invalid global group'));
+			}
+			$definition = Upfront_Global_Groups::definition($instance);
+			if (isset($groups[$definition['id']]) && $groups[$definition['id']]['hash'] === $definition['hash']) {
+				$hashes[upfront_get_property_value('element_id', $instance)] = $definition['hash'];
+			}
+		}
+		$list = array();
+		foreach ($groups as $group) if (empty($group['trashed'])) $list[] = $group;
+		$this->_out(new Upfront_JsonResponse_Success(array('groups' => $list, 'hashes' => (object)$hashes)));
 	}
 
 	function list_scoped_regions () {

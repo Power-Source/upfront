@@ -3,12 +3,17 @@ Change Log
 
 1.4.2 - 2026-12-05
 -------------------------------------------------------------------------------
-- Verbesserung: Umschalt-Klick wählt Elemente auch über ihren Inhalten aus und wieder ab; eine kompakte Aktionsleiste bietet „Gruppieren“ und „Auswahl aufheben“. Aktive Textbearbeitung und Eingabefelder bleiben davon ausgenommen.
-- Fix: Gruppen behalten die ursprüngliche Modulreihenfolge. Auswahllücken werden vor dem Gruppieren gekennzeichnet, statt dazwischenliegende Elemente unbemerkt zu verschieben.
-- Neu: „Gruppe duplizieren“ im vorhandenen Gruppenmenü kopiert die komplette Baugruppe mit eigenen Element- und Wrapper-IDs; Inhalte, Rasteranordnung und Preset-Zuordnungen bleiben erhalten.
-- Verbesserung: Die vorhandene „Fertig“-Aktion für Gruppen ist per Tastatur bedienbar; die gewohnte Elementbearbeitung bleibt unverändert.
-- Fix: Beim Loslassen wird das letzte Drop-Ziel einschließlich der benachbarten Elemente berechnet. Die Drop-Rückmeldung zeigt Zielregion beziehungsweise Gruppe, Einfügeposition und native Spaltenbreite.
-- Fix: Die Passwortstärke-Bibliothek wird im Editor über RequireJS geladen, damit ihr anonymes AMD-Modul keinen Konflikt beim Editorstart auslöst.
+- Neu: Globale Gruppen mit eigenen oder fortlaufenden Namen speichern und im Tab „Gruppen“ wiederverwenden. Verknüpfte Instanzen werden gemeinsam aktualisiert; „Verknüpfung lösen“ macht eine Kopie unabhängig.
+- Neu: Gemeinsame Verwaltung für globale Gruppen, Regionen und Lightboxes unter „Theme-Einstellungen → Verschiedenes“. Umbenennen erhält Verknüpfungen; entfernte Vorlagen hinterlassen lokale Kopien und werden durch ältere Layouts nicht wieder angelegt.
+- Verbesserung: Gruppieren mit Umschalt-Klick, klarer Auswahl und erhaltener Modulreihenfolge. „Gruppe duplizieren“ übernimmt Inhalte, Presets und Rasteranordnung mit eigenen Kennungen und korrekter Breite; „Fertig“ ist per Tastatur bedienbar.
+- Verbesserung: Verständliche Gruppen-Tooltips mit Verknüpfungsstatus und Quellnamen, eindeutige Aktionssymbole und ausgerichtete Seitenleisten-Schaltflächen. Nur das Namensfenster ist kompakt; die Verwaltungsübersicht bleibt dreispaltig.
+- Verbesserung: Zuverlässigeres Ziehen in Gruppen, freie Spalten und neue Zeilen mit größeren Fangzonen und genauer Ablagevorschau. Kleine Unterschiede benachbarter Oberkanten und Höhen werden rastergerecht ausgeglichen, ohne Inhalte zu verkleinern.
+- Verbesserung: Drei Rasterstufen – einfach, technisch und aus – mit Zeilen, Spaltenkanten und Elementrahmen. Alt + G und Kontextmenü bleiben nach Seitenleisten-, Regions- und Breakpointwechseln zuverlässig nutzbar.
+- Fix: Speichern und Theme-Export erhalten verschachtelte Gruppen, Reihenfolge und Elementkennungen. Vorschaucaches und interne Ziehvorlagen verursachen keine falschen Gruppenkonflikte; echte Speicherfehler werden gemeldet und geben den Editor wieder frei.
+- Fix: Globales Theme-CSS greift im Editor korrekt auf Gruppen, Regionen und einzelne Elemente. Die Selektorauswahl im CSS-Editor ist kompakter.
+- Verbesserung (Login): Einheitliche Grundgestaltung in Editor und Website, klare Abstände und Tastaturfokus. Einstellungen betreffen nur den gewählten Formularbereich; Schriftwerte, Beschriftungen und der Wechsel zwischen Dropdown und eingebettetem Formular funktionieren zuverlässig.
+- Verbesserung (Community): Echte Mitglieder, Gruppen und Aktivitäten statt Beispielkarten im Builder, mit direkter Vorschau für Anzahl und Presets sowie korrekten Symbolen. Links und Formulare bleiben beim Gestalten inaktiv.
+- Fix: Lokale Plugin-Icons laden auch im Theme Builder; Community- und Veranstaltungselemente behalten ihre Einstellungen nach dem Export. Die Passwortstärke-Bibliothek verursacht beim Editorstart keinen AMD-Ladekonflikt mehr.
 
 1.4.1 - 2026-12-04
 -------------------------------------------------------------------------------

@@ -448,7 +448,6 @@
 				<div class="upfront-css-sidebar">
 					{[ if (selectors) { ]}
 					<div class="upfront-css-selectors upfront-scroll-panel">
-						<p>{{Upfront.Settings.l10n.global.content.available_element_selectors}}</p>
 						{[ _.each(selectors, function(data, s){ ]}
 						<span class="upfront-css-selector" title="{{ data.info }}" data-selector="{{ s }}">{{data.label}}</span>
 						{[ }); ]}

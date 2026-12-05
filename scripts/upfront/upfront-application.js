@@ -450,9 +450,11 @@ var LayoutEditorSubapplication = Subapplication.extend({
 		this.listenTo(ue, "command:layout:save_error", function(){ stop(false); });
 		this.listenTo(ue, "command:themefontsmanager:open", lay_ed.open_theme_fonts_manager);
 		this.listenTo(ue, "command:layout:edit_global_regions", lay_ed.open_global_region_manager);
+		this.listenTo(ue, "command:layout:edit_global_groups", lay_ed.open_global_group_manager);
 
 		this.listenTo(ue, "command:layout:save_success", lay_ed.clean_region_css);
 		this.listenTo(ue, "command:layout:save_success", lay_ed.clean_global_regions);
+		this.listenTo(ue, "command:layout:save_success", lay_ed.refresh_global_group_hashes);
 	},
 
 	create_properties: function (view, model) {
@@ -1328,11 +1330,15 @@ var Application = new (Backbone.Router.extend({
 			.addClass(bodyClasses)
 		;
 	},
-	set_gridstate: function( state ) {
-		this.gridstate = state;
+	set_gridstate: function( state, mode ) {
+		this.gridstate = !!state;
+		this.gridmode = state ? (mode === 'technical' ? 'technical' : 'simple') : 'off';
 	},
 	get_gridstate: function() {
 		return this.gridstate;
+	},
+	get_gridmode: function() {
+		return this.gridmode || (this.get_gridstate() ? 'simple' : 'off');
 	},
 
 	get_current: function () {
@@ -1445,7 +1451,9 @@ var Application = new (Backbone.Router.extend({
 					Upfront.data.styles[elementType].push(name);
 					var styleNode = $('#'+name);
 					// Increase element style priority over preset styles
-					var styleOutput = style.replace(/#page/g, 'div#page.upfront-layout-view .upfront-editable_entity.upfront-module');
+					var styleOutput = style.replace(/#page/g, name === 'layout-style'
+						? 'div#page.upfront-layout-view'
+						: 'div#page.upfront-layout-view .upfront-editable_entity.upfront-module');
 					if(!styleNode.length){
 						styleNode = $('<style id="' + name + '">' + styleOutput + '</style>');
 						$('body').append(styleNode);

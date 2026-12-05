@@ -3,12 +3,17 @@ Change Log
 
 1.4.2 - 2026-12-05
 -------------------------------------------------------------------------------
-- Improvement: Shift-click selects and deselects elements through their contents; a compact toolbar provides grouping and clearing the selection. Active text editing and form fields remain unaffected.
-- Fix: Grouping preserves the original module order. Gaps in the selection are identified before grouping instead of silently moving intervening elements.
-- New: “Duplicate group” in the existing group menu copies the complete assembly with independent element and wrapper IDs, preserving content, grid arrangement, and preset assignments.
-- Improvement: The existing group “Done” action is keyboard-accessible; normal element editing remains unchanged.
-- Fix: Releasing a drag calculates the final drop target and neighboring elements. Drop feedback identifies the target region or group, insertion position, and native column width.
-- Fix: The editor loads the password-strength library through RequireJS, preventing its anonymous AMD module from conflicting with editor startup.
+- New: Save global groups with custom or sequential names and reuse them from the Groups tab. Linked instances update together; Unlink creates an independent local copy.
+- New: Shared management for global groups, regions, and lightboxes under Theme Settings → Miscellaneous. Renaming retains links; removing a template leaves local copies and prevents older layouts from restoring it.
+- Improvement: Shift-click grouping with clear selection and preserved module order. Duplicate Group retains content, presets, and grid arrangement with independent IDs and the correct width; Done is keyboard-accessible.
+- Improvement: Clear group tooltips identify link status and source names, with distinct action icons and aligned sidebar buttons. Only the naming dialog is compact; the management overview retains its three columns.
+- Improvement: More reliable dragging into groups, free columns, and new rows, with larger snap zones and accurate drop previews. Small differences between neighboring top edges and heights align to the grid without shrinking content.
+- Improvement: Three grid modes—simple, technical, and off—with rows, column edges, and element frames. Alt + G and the context menu remain reliable across sidebar, region, and breakpoint changes.
+- Fix: Saving and theme export preserve nested groups, order, and element identities. Preview caches and internal drag templates no longer cause false group conflicts; genuine save errors are reported and release the editor.
+- Fix: Global theme CSS correctly targets groups, regions, and individual elements in the editor. The CSS selector picker is more compact.
+- Improvement (Login): Consistent editor and frontend styling, clearer spacing, and keyboard focus. Settings apply only to the selected form part; typography, labels, and switching between dropdown and inline forms work reliably.
+- Improvement (Community): Real members, groups, and activity replace Builder sample cards, with immediate count and preset previews and correct symbols. Links and forms remain inactive while designing.
+- Fix: Local plugin icons also load in the Theme Builder; Community and event elements retain settings after export. The password-strength library no longer causes an AMD loading conflict during editor startup.
 
 1.4.1 - 2026-12-04
 -------------------------------------------------------------------------------

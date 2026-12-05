@@ -7,9 +7,10 @@
         'scripts/upfront/upfront-views-editor/sidebar/sidebar-panel',
         'scripts/upfront/upfront-views-editor/sidebar/sidebar-panel-settings-section-layout-elements',
         'scripts/upfront/upfront-views-editor/sidebar/sidebar-panel-settings-section-data-elements',
-        'scripts/upfront/upfront-views-editor/sidebar/sidebar-panel-settings-section-plugins-elements'
+        'scripts/upfront/upfront-views-editor/sidebar/sidebar-panel-settings-section-plugins-elements',
+        'scripts/upfront/upfront-views-editor/sidebar/sidebar-panel-settings-section-groups'
 
-    ], function ( SidebarPanel, SidebarPanel_Settings_Section_LayoutElements, SidebarPanel_Settings_Section_DataElements, SidebarPanel_Settings_Section_PluginsElements ) {
+    ], function ( SidebarPanel, SidebarPanel_Settings_Section_LayoutElements, SidebarPanel_Settings_Section_DataElements, SidebarPanel_Settings_Section_PluginsElements, SidebarPanel_Settings_Section_Groups ) {
         return SidebarPanel.extend({
             "className": "sidebar-panel sidebar-panel-elements",
             initialize: function () {
@@ -17,7 +18,8 @@
                 this.sections = _([
                     new SidebarPanel_Settings_Section_LayoutElements({"model": this.model}),
                     new SidebarPanel_Settings_Section_DataElements({"model": this.model}),
-                    new SidebarPanel_Settings_Section_PluginsElements({"model": this.model})
+                    new SidebarPanel_Settings_Section_PluginsElements({"model": this.model}),
+                    new SidebarPanel_Settings_Section_Groups({"model": this.model})
                 ]);
 
 								if (!this.reset_modules) {
@@ -49,6 +51,8 @@
             },
             on_render: function () {
                 var me = this;
+                this.stopListening(this.get_section('groups'), 'groups:updated');
+                this.listenTo(this.get_section('groups'), 'groups:updated', this._reset_modules);
 								if (!this.reset_modules) {
 									this.reset_modules = _.debounce(this._reset_modules, 500);
 								}
@@ -85,6 +89,7 @@
                     active_section_with_elements = false;
                 this.sections.each(function(section){
                     if ( section.elements && section.elements.size() > 0 ){
+                        me.$el.find('.sidebar-panel-tabspane [data-target='+section.cid+']').show();
                         section_have_els++;
                         if ( ! first_section_with_elements )
                             first_section_with_elements = section;

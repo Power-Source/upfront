@@ -625,7 +625,7 @@ var LayoutEditor = {
 		});
 	},
 
-	_do_group: function (lines, region, force_add_wrapper, do_split, allow_nested_groups)  {
+	_do_group: function (lines, region, force_add_wrapper, do_split, allow_nested_groups, layout_group)  {
 		var ed = this,
 			grid_ed = Upfront.Behaviors.GridEditor,
 			has_real_modules = false,
@@ -660,6 +660,10 @@ var LayoutEditor = {
 			});
 		});
 		if (!has_real_modules || real_module_count < 2) return false;
+		if (layout_group) {
+			group.set_property('layout_group', true, true);
+			group.set_property('use_padding', false, true);
+		}
 
 		_.each(lines, function (l, li) {
 			group_col = l.col > group_col ? l.col : group_col;
@@ -782,6 +786,7 @@ var LayoutEditor = {
 			});
 		group.add_to(region_modules, add_index);
 		Upfront.Events.trigger("entity:module_group:group", group, region);
+		return group;
 	},
 
 	_prepare_group_copy: function (data) {
@@ -827,6 +832,146 @@ var LayoutEditor = {
 		return remap(copy, '');
 	},
 
+	_global_group_models: function () {
+		var groups = [];
+		function visit(model) {
+			if (model.get('name') === 'shadow') return;
+			var modules = model.get('modules'), regions = model.get('regions');
+			if (modules && model.get('wrappers') && model.get_property_value_by_name('global_group_id')) groups.push(model);
+			if (regions) regions.each(visit);
+			if (modules) modules.each(visit);
+		}
+		visit(Upfront.Application.layout);
+		return groups;
+	},
+
+	_global_group_request: function (groups) {
+		return Upfront.Util.post({
+			action: 'upfront_global_groups',
+			storage_key: _upfront_save_storage_key,
+			groups: JSON.stringify(groups || [])
+		}).fail(function (error) {
+			Upfront.Util.log(error);
+			Upfront.Views.Editor.notify(Upfront.Settings.l10n.global.views.global_group_error);
+		});
+	},
+
+	_global_group_definitions: function (groups) {
+		var definitions = _.indexBy(groups, 'id');
+		this._global_group_models().forEach(function (model) {
+			var id = model.get_property_value_by_name('global_group_id');
+			if (definitions[id]) return;
+			definitions[id] = {
+				id: id, name: model.get_property_value_by_name('global_group_name'),
+				data: Upfront.Util.model_to_json(model),
+				hash: model.get_property_value_by_name('global_group_hash'), unsaved: true,
+				columns: Upfront.Behaviors.GridEditor.get_class_num(model.get_property_value_by_name('class'), 'c')
+			};
+		});
+		return _.sortBy(_.values(definitions), 'name');
+	},
+
+	_change_global_group: function (operation, id, name) {
+		var ed = this, source = _.findWhere(Upfront.data.global_groups, {id: id}),
+			request = source && source.unsaved ? $.Deferred().resolve().promise() : Upfront.Util.post({
+				action: 'upfront_global_groups', operation: operation, id: id, name: name,
+				storage_key: _upfront_save_storage_key
+			});
+		return request.done(function () {
+			ed.create_undo();
+			ed._global_group_models().forEach(function (model) {
+				if (model.get_property_value_by_name('global_group_id') !== id) return;
+				if (operation === 'delete') {
+					ed._localize_group_model(model);
+				} else {
+					model.set_property('global_group_name', name, true);
+					model.get('properties').trigger('change');
+				}
+				var view = Upfront.data.module_views[model.cid];
+				if (view) view.updateControls();
+			});
+			Upfront.Events.trigger('global:groups:changed');
+			ed.refresh_global_group_hashes();
+		}).fail(function (error) {
+			Upfront.Util.log(error);
+			Upfront.Views.Editor.notify(Upfront.Settings.l10n.global.views.global_group_save_error);
+		});
+	},
+
+	refresh_global_group_hashes: function () {
+		var ed = Upfront.Behaviors.LayoutEditor,
+			models = ed._global_group_models(),
+			data = models.map(function (model) { return Upfront.Util.model_to_json(model); }),
+			snapshots = data.map(function (group) { return JSON.stringify(group); });
+		if (!models.length) return;
+		return ed._global_group_request(data).done(function (response) {
+			models.forEach(function (model, index) {
+				var hash = response.data.hashes[model.get_element_id()];
+				if (hash && JSON.stringify(Upfront.Util.model_to_json(model)) === snapshots[index]) {
+					model.set_property('global_group_hash', hash, true);
+				}
+			});
+		});
+	},
+
+	make_global_group: function (view) {
+		if (!Upfront.Application.user_can_modify_layout()) return false;
+		var ed = this, l10n = Upfront.Settings.l10n.global.views;
+		return Upfront.Popup.open(function (data, $top) {
+			var $content = $(this);
+			$top.append($('<h3></h3>').text(view.model.get_property_value_by_name('global_group_id') ? l10n.rename_group : l10n.make_global_group));
+			$content.html($('<p class="upfront-popup-placeholder"></p>').text(l10n.global_group_loading));
+			ed._global_group_request().done(function (response) {
+				Upfront.data.global_groups = ed._global_group_definitions(response.data.groups);
+				var number = 0, names = response.data.groups.map(function (group) { return group.name; });
+				ed._global_group_models().forEach(function (model) { names.push(model.get_property_value_by_name('global_group_name')); });
+				names.forEach(function (name) {
+					var match = /^Gruppe(\d+)$/.exec(name);
+					if (match) number = Math.max(number, Number(match[1]));
+				});
+				var defaultName = 'Gruppe' + (number + 1),
+					$form = $('<form class="upfront-global-group-form"></form>'),
+					$label = $('<label for="upfront-global-group-name"></label>').text(l10n.global_group_name),
+					$input = $('<input id="upfront-global-group-name" class="upfront-field-text" type="text">')
+						.attr('placeholder', defaultName)
+						.val(view.model.get_property_value_by_name('global_group_name') || '');
+				$form.append($label, $input, $('<button class="upfront-save-button" type="submit"></button>').text(l10n.save));
+				$form.on('submit', function (event) {
+					event.preventDefault();
+					if (view.model.get_property_value_by_name('global_group_id')) {
+						ed._change_global_group('rename', view.model.get_property_value_by_name('global_group_id'), $input.val().trim() || defaultName)
+							.done(function () { Upfront.Popup.close(); });
+						return;
+					}
+					ed.create_undo();
+					view.model.set_property('global_group_id', view.model.get_property_value_by_name('global_group_id') || Upfront.Util.get_unique_id('global-group'), true);
+					view.model.set_property('global_group_name', $input.val().trim() || defaultName, true);
+					view.model.get('properties').trigger('change');
+					view.updateControls();
+					Upfront.Events.trigger('global:groups:changed');
+					Upfront.Popup.close();
+				});
+				$content.empty().append($form);
+				$input.trigger('focus');
+			});
+		}, {width: 420}, 'global-group-name');
+	},
+
+	localize_group: function (view) {
+		if (!Upfront.Application.user_can_modify_layout()) return false;
+		this.create_undo();
+		this._localize_group_model(view.model);
+		view.updateControls();
+		Upfront.Events.trigger('global:groups:changed');
+	},
+
+	_localize_group_model: function (model) {
+		['global_group_id', 'global_group_name', 'global_group_hash'].forEach(function (name) {
+			model.remove_property(name, true);
+		});
+		model.get('properties').trigger('change');
+	},
+
 	duplicate_group: function (view) {
 		if (!Upfront.Application.user_can_modify_layout()) return false;
 		var parent = view.group_view ? view.group_view.model : view.region,
@@ -842,6 +987,8 @@ var LayoutEditor = {
 			group = new Upfront.Models.ModuleGroup(data.modules[0]),
 			group_wrapper = new Upfront.Models.Wrapper(data.wrappers[0]),
 			index = modules.indexOf(view.model);
+		var grid = Upfront.Behaviors.GridEditor, classes = view.model.get_property_value_by_name('class');
+		group_wrapper.replace_class('c' + (grid.get_class_num(classes, 'c') + grid.get_class_num(classes, 'ml') + grid.get_class_num(classes, 'mr')));
 		modules.each(function (module, position) {
 			if (module.get_wrapper_id() === wrapper.get_wrapper_id()) index = Math.max(index, position);
 		});
@@ -1264,24 +1411,28 @@ var LayoutEditor = {
 		Upfront.data.global_regions = false;
 	},
 
-	open_global_region_manager: function () {
+	open_global_group_manager: function () {
+		Upfront.Behaviors.LayoutEditor.open_global_region_manager('groups');
+	},
+
+	open_global_region_manager: function (focus) {
 		var ed = Upfront.Behaviors.LayoutEditor;
 		Upfront.Popup.open(
 			function (data, $top, $bottom) {
 				var $me = $(this);
 				$me.html('<p class="upfront-popup-placeholder">' + Upfront.Settings.l10n.global.behaviors.loading_content + '</p>');
 
-				if ( !Upfront.data.global_regions ){
-					ed._refresh_global_regions().done(function(){
-						ed._render_global_region_manager($me);
+				var regions = Upfront.data.global_regions ? $.Deferred().resolve().promise() : ed._refresh_global_regions(),
+					groups = ed._global_group_request().done(function (response) {
+						Upfront.data.global_groups = ed._global_group_definitions(response.data.groups);
 					});
-				}
-				else {
+				$.when(regions, groups).done(function () {
 					ed._render_global_region_manager($me);
-				}
+					if (focus === 'groups') $me.find('.global-region-manager-groups')[0].scrollIntoView({block: 'nearest'});
+				});
 			},
 			{
-				width: 600
+				width: Math.min(900, $(window).width() - 40)
 			},
 			'global-region-manager'
 		);
@@ -1378,7 +1529,9 @@ var LayoutEditor = {
 					return;
 				}
 
-				if (scope === 'global') {
+				if (scope === 'global-group') {
+					ed._change_global_group('rename', name, title).done(function () { ed._refresh_global_group_manager($el); });
+				} else if (scope === 'global') {
 					Upfront.Util.post({
 						action: 'upfront_rename_scoped_region',
 						scope: 'global',
@@ -1413,6 +1566,13 @@ var LayoutEditor = {
 					data: Upfront.Util.model_to_json( collection.filter(function(model){
 						return model.get('sub') == 'lightbox';
 					}) )
+				},
+				{
+					title: Upfront.Settings.l10n.global.views.edit_global_groups,
+					classname: 'groups',
+					data: _.map(Upfront.data.global_groups || [], function (group) {
+						return {name: group.id, title: group.name, scope: 'global-group'};
+					})
 				}
 			];
 		$el.html('');
@@ -1462,6 +1622,14 @@ var LayoutEditor = {
 			var name = $(this).attr('data-name');
 			var scope = $(this).attr('data-scope');
 			var target = e.target;
+			if (scope === 'global-group') {
+				if (confirm(Upfront.Settings.l10n.global.views.confirm_delete_group)) {
+					ed._change_global_group('delete', name).done(function () {
+						ed._refresh_global_group_manager($el);
+					});
+				}
+				return;
+			}
 			//if ( $(this).closest('.global-region-manager-wrap').hasClass('global-region-manager-global') ){
 			// Confirm user wishes to delete the region.
 			if (scope === 'global') {
@@ -1499,6 +1667,14 @@ var LayoutEditor = {
 		});
 	},
 
+	_refresh_global_group_manager: function ($el) {
+		var ed = this;
+		return ed._global_group_request().done(function (response) {
+			Upfront.data.global_groups = ed._global_group_definitions(response.data.groups);
+			ed._render_global_region_manager($el);
+		});
+	},
+
 	remove_from_global_region_list: function (name, target, collection, $el, ed) {
 		// Remove the region from the layout.
 		var model = collection.get_by_name(name);
@@ -1514,7 +1690,8 @@ var LayoutEditor = {
 				has_main = false,
 				regionName = _.escape(region.name),
 				regionScope = _.escape(region.scope || (type === 'global' ? 'global' : 'local')),
-				regionTitle = _.escape(region.title);
+				regionTitle = _.escape(region.title),
+				renameLabel = _.escape(type === 'groups' ? Upfront.Settings.l10n.global.views.rename_group : Upfront.Settings.l10n.global.behaviors.rename_region);
 			if ( !region.container || region.name == region.container ){
 				classes.push('region-list-main');
 			}
@@ -1529,7 +1706,7 @@ var LayoutEditor = {
 				'<li class="' + classes.join(' ') + '">' +
 					'<span class="region-list-name">' + regionTitle + '</span>' +
 					'<span class="region-list-control">' +
-						'<a href="#" class="region-list-rename upfront-icon upfront-icon-region-labelEdit" data-name="' + regionName + '" data-scope="' + regionScope + '" title="' + _.escape(Upfront.Settings.l10n.global.behaviors.rename_region) + '" aria-label="' + _.escape(Upfront.Settings.l10n.global.behaviors.rename_region) + '"></a>' +
+						'<a href="#" class="region-list-rename upfront-icon upfront-icon-region-labelEdit" data-name="' + regionName + '" data-scope="' + regionScope + '" title="' + renameLabel + '" aria-label="' + renameLabel + '"></a>' +
 						'<a href="#" class="region-list-trash upfront-icon upfront-icon-region-remove" data-name="' + regionName + '" data-scope="' + regionScope + '" title="' + _.escape(Upfront.Settings.l10n.global.behaviors.trash) + '" aria-label="' + _.escape(Upfront.Settings.l10n.global.behaviors.trash) + '"></a>' +
 					'</span>' +
 				'</li>'
@@ -1537,10 +1714,12 @@ var LayoutEditor = {
 		});
 		// If no regions, display message.
 		if (regions.length < 1) {
-			if (type === 'lightbox') {
-				var message = Upfront.Settings.l10n.global.behaviors.no_lightboxes;
+			if (type === 'groups') {
+				var message = Upfront.Settings.l10n.global.views.no_global_groups;
+			} else if (type === 'lightbox') {
+				message = Upfront.Settings.l10n.global.behaviors.no_lightboxes;
 			} else {
-				var message = Upfront.Settings.l10n.global.behaviors.no_global_regions;
+				message = Upfront.Settings.l10n.global.behaviors.no_global_regions;
 			}
 			$lists = '<span class="region-list-empty">' + message + '</span>';
 		}

@@ -22,6 +22,58 @@
 	-moz-box-sizing: border-box;
 }
 
+#upfront-popup.global-group-name {
+	width: 420px;
+	max-width: calc(100% - 40px);
+	max-height: calc(100% - 40px);
+	top: 50%;
+	bottom: auto;
+	transform: translateY(-50%);
+}
+
+#upfront-popup.global-group-name #upfront-popup-content {
+	padding: 20px;
+	max-height: calc(100vh - 140px);
+	overflow-y: auto;
+}
+
+#upfront-popup.global-group-name #upfront-popup-top {
+	height: auto;
+	min-height: 50px;
+	padding: 13px 40px 13px 20px;
+	background: #354758;
+}
+
+#upfront-popup.global-group-name #upfront-popup-top h3 {
+	margin: 0;
+	color: #fff;
+	line-height: 24px;
+}
+
+#upfront-popup.global-group-name #upfront-popup-close {
+	z-index: 1;
+}
+
+#upfront-popup.global-group-name #upfront-popup-bottom:empty {
+	display: none;
+}
+
+#upfront-popup.global-group-name .upfront-global-group-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+#upfront-popup.global-group-name input[type=text] {
+	width: 100%;
+	min-height: 32px;
+	margin: 0;
+}
+
+#upfront-popup.global-group-name .upfront-save-button {
+	margin: 0;
+}
+
 @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
    #upfront-popup {
 		left: 50%;

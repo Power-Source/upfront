@@ -73,7 +73,7 @@
 }
 
 #upfront-popup.global-region-manager {
-	max-width: 600px;
+	max-width: 900px;
 	max-height: 400px;
 }
 
@@ -98,14 +98,14 @@
 
 #upfront-popup.global-region-manager #upfront-popup-content {
   overflow: hidden;
-  background: -webkit-linear-gradient(left, #e2f3ff 50%, #c8e1f6 0);
-  background: -moz-linear-gradient(left, #e2f3ff 50%, #c8e1f6 0);
-  background: -ms-linear-gradient(left, #e2f3ff 50%, #c8e1f6 0);
-  background: -o-linear-gradient(left, #e2f3ff 50%, #c8e1f6 0);
-  background: linear-gradient(to right, #e2f3ff 50%, #c8e1f6 0);
+  background: -webkit-linear-gradient(left, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
+  background: -moz-linear-gradient(left, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
+  background: -ms-linear-gradient(left, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
+  background: -o-linear-gradient(left, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
+  background: linear-gradient(to right, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
 }
 .global-region-manager-wrap {
-  width: 50%;
+  width: 33.333%;
   float: left;
 }
 .global-region-manager-title {

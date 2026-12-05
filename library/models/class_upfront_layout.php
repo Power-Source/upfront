@@ -103,12 +103,13 @@ class Upfront_Layout extends Upfront_JsonModel {
 		return self::from_php($data, $storage_key);
 	}
 
-	public static function from_php ($data, $storage_key = '') {
+	public static function from_php ($data, $storage_key = '', $resolve_global_groups = true) {
 		if ( isset($data['layout']) ) self::$cascade = $data['layout'];
 		self::set_storage_key($storage_key);
 		$layout = new self($data);
 		if ( !$layout->is_empty() ){
 			$layout->convert_layout();
+			if ($resolve_global_groups) $layout->_data = Upfront_Global_Groups::resolve($layout->_data, Upfront_Global_Groups::get());
 		}
 		return $layout;
 	}
@@ -636,6 +637,8 @@ class Upfront_Layout extends Upfront_JsonModel {
 
 	public function save () {
 		$key = $this->get_id();
+		$result = Upfront_Global_Groups::save_regions($this->_data['regions']);
+		if (is_wp_error($result)) return $result;
 		$this->save_global_region();
 		if ( $this->_data['properties'] ) {
 			Upfront_Cache_Utils::update_option(self::_get_layout_properties_id(), json_encode($this->_data['properties']));

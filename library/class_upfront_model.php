@@ -481,6 +481,7 @@ abstract class Upfront_Cache {
 
 require_once('models/class_upfront_entity_resolver.php');
 require_once('models/class_upfront_json_model.php');
+require_once('models/class_upfront_global_groups.php');
 require_once('models/class_upfront_layout.php');
 require_once('models/class_upfront_post_model.php');
 require_once('models/class_upfront_postmeta_model.php');

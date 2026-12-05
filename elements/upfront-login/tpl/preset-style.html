@@ -65,11 +65,15 @@
 		<?php if(!empty($properties['hover_field_labels_line_height'])) { ?>line-height: <?php echo $properties['hover_field_labels_line_height']  ?><?php if(!empty($properties['hover_field_labels_line_height-unit'])) { ?><?php echo $properties['hover_field_labels_line_height-unit'] ?><?php } ?>;<?php } ?>
 	<?php } ?>
 }
+#page .<?php echo $properties['id'] ?> .upfront-output-upfront-login_element form p:not(.login-submit):focus-within input.upfront-input-labels,
 #page .<?php echo $properties['id'] ?> .upfront-output-upfront-login_element form p:not(.login-submit) input.upfront-input-labels:focus {
 	<?php if(!empty($properties['focus_field_labels_use_typography']) && $properties['focus_field_labels_use_typography'] == 'yes') { ?>
 		<?php if(!empty($properties['focus_field_labels_color'])) { ?>-webkit-text-fill-color: <?php echo $properties['focus_field_labels_color']  ?>; <?php } ?>
 	<?php } ?>
 }
+#page .<?php echo $properties['id'] ?> .upfront-output-upfront-login_element form p:focus-within label,
+#page .<?php echo $properties['id'] ?> .upfront-output-upfront-login_element form p:not(.login-submit):focus-within input.upfront-input-labels,
+#page .<?php echo $properties['id'] ?>.upfront-output-upfront-login_element form p:focus-within label,
 #page .<?php echo $properties['id'] ?> .upfront-output-upfront-login_element form label:focus,
 #page .<?php echo $properties['id'] ?> .upfront-output-upfront-login_element form p:not(.login-submit) input.upfront-input-labels:focus,
 #page .<?php echo $properties['id'] ?>.upfront-output-upfront-login_element form label:focus {
@@ -355,7 +359,7 @@
 	<?php if(!empty($properties['hover_lost_password_text_use_typography']) && $properties['hover_lost_password_text_use_typography'] == 'yes') { ?>
 		<?php if(!empty($properties['hover_lost_password_text_color'])) { ?>color: <?php echo $properties['hover_lost_password_text_color']  ?>; <?php } ?>
 		<?php if(!empty($properties['hover_lost_password_text_font_face'])) { ?>font-family: <?php echo $properties['hover_lost_password_text_font_face']  ?>; <?php } ?>
-		<?php if(!empty($properties['hover_lost_password_text_font_size'])) { ?>font-size: <?php echo $properties['hover_lost_password_text_font_size']  ?><?php if(!empty($properties['hover_lost_password_text_font_size-unit'])) { ?><?php echo $properties['hover_lost_password_text_font_size-unit'] ?><?php } else { ?>px<?php } ?> <?php } ?>
+		<?php if(!empty($properties['hover_lost_password_text_font_size'])) { ?>font-size: <?php echo $properties['hover_lost_password_text_font_size']  ?><?php if(!empty($properties['hover_lost_password_text_font_size-unit'])) { ?><?php echo $properties['hover_lost_password_text_font_size-unit'] ?><?php } else { ?>px<?php } ?>; <?php } ?>
 		<?php if(!empty($properties['hover_lost_password_text_weight'])) { ?>font-weight: <?php echo $properties['hover_lost_password_text_weight']  ?>;<?php } ?>
 		<?php if(!empty($properties['hover_lost_password_text_style'])) { ?>font-style: <?php echo $properties['hover_lost_password_text_style']  ?>;<?php } ?>
 		<?php if(!empty($properties['hover_lost_password_text_line_height'])) { ?>line-height: <?php echo $properties['hover_lost_password_text_line_height']  ?><?php if(!empty($properties['hover_lost_password_text_line_height-unit'])) { ?><?php echo $properties['hover_lost_password_text_line_height-unit'] ?><?php } ?>;<?php } ?>
@@ -376,6 +380,8 @@
 		<?php if(!empty($properties['focus_lost_password_text_color'])) { ?>-webkit-text-fill-color: <?php echo $properties['focus_lost_password_text_color']  ?>; <?php } ?>
 	<?php } ?>
 }
+#page .<?php echo $properties['id'] ?> .upfront-output-upfront-login_element .login-lostpassword:focus-within,
+#page .<?php echo $properties['id'] ?>.upfront-output-upfront-login_element .login-lostpassword:focus-within,
 #page .<?php echo $properties['id'] ?> .upfront-output-upfront-login_element .login-lostpassword input.upfront-input-labels:focus,
 #page .<?php echo $properties['id'] ?>.upfront-output-upfront-login_element .login-lostpassword:focus {
 	<?php if(!empty($properties['focus_lost_password_text_use_typography']) && $properties['focus_lost_password_text_use_typography'] == 'yes') { ?>
@@ -397,7 +403,7 @@
 	<?php if(!empty($properties['login_trigger_use_typography'])) { ?>
 		<?php if(!empty($properties['login_trigger_color'])) { ?>color: <?php echo $properties['login_trigger_color']  ?>; <?php } ?>
 		<?php if(!empty($properties['login_trigger_font_face'])) { ?>font-family: <?php echo $properties['login_trigger_font_face']  ?>; <?php } ?>
-		<?php if(!empty($properties['login_trigger_font_size'])) { ?>font-size: <?php echo $properties['login_trigger_font_size']  ?><?php if(!empty($properties['login_trigger_font_size-unit'])) { ?><?php echo $properties['login_trigger_font_size-unit'] ?><?php } else { ?>px<?php } ?> <?php } ?>
+		<?php if(!empty($properties['login_trigger_font_size'])) { ?>font-size: <?php echo $properties['login_trigger_font_size']  ?><?php if(!empty($properties['login_trigger_font_size-unit'])) { ?><?php echo $properties['login_trigger_font_size-unit'] ?><?php } else { ?>px<?php } ?>; <?php } ?>
 		<?php if(!empty($properties['login_trigger_weight'])) { ?>font-weight: <?php echo $properties['login_trigger_weight']  ?>;<?php } ?>
 		<?php if(!empty($properties['login_trigger_style'])) { ?>font-style: <?php echo $properties['login_trigger_style']  ?>;<?php } ?>
 		<?php if(!empty($properties['login_trigger_line_height'])) { ?>line-height: <?php echo $properties['login_trigger_line_height']  ?><?php if(!empty($properties['login_trigger_line_height-unit'])) { ?><?php echo $properties['login_trigger_line_height-unit'] ?><?php } ?>;<?php } ?>

@@ -1033,21 +1033,6 @@ em {
   padding: 0;
 }
 
-#sidebar-ui .command-edit-bg, #sidebar-ui .command-edit-global-regions {
-  margin-top: 10px !important;
-}
-
-#sidebar-ui .command-edit-bg,
-#sidebar-ui .command-edit-global-regions {
-  width: 46% !important;
-  padding: 0px !important;
-  margin-top: 15px !important;
-}
-
-#sidebar-ui .command-edit-bg {
-  float: right !important;
-}
-
 #sidebar-ui .command-link {
   display: inline;
   cursor: pointer;
@@ -1061,13 +1046,17 @@ em {
   margin: 5px 0px !important;
 }
 
-#sidebar-ui .command-edit-bg {
-  display: inline-block;
-  width: 150px;
-}
-
-#sidebar-ui .command-edit-global-regions {
-  display: inline-block;
+#sidebar-ui .command-link.command-edit-bg,
+#sidebar-ui .command-link.command-edit-global-regions,
+#sidebar-ui .command-link.command-edit-global-groups {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  float: none !important;
+  width: 100% !important;
+  height: 32px;
+  padding: 6px 8px !important;
+  margin: 0 0 8px !important;
 }
 
 /* Corrections for create theme mode sidebar */
@@ -1257,6 +1246,21 @@ em {
 .sidebar-panel-content .draggable-element {
   width: 25%;
   border-left: none;
+}
+
+.sidebar-panel-content .draggable-element[data-global-group] {
+  width: 50%;
+  text-transform: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upfront-global-group-form label, .upfront-global-group-form input {
+  display: block;
+  width: 100%;
+}
+.upfront-global-group-form input {
+  margin: 8px 0 16px;
 }
 
 .draggable-element.upfront-icon-element {
@@ -7444,6 +7448,44 @@ span.upfront-settings-item-title:after {
   float: left;
 }
 
+.upfront-overlay-grid-technical::before {
+  background: linear-gradient(to bottom, rgba(6, 118, 190, 0.3) 1px, transparent 1px);
+  background-size: 100% var(--upfront-grid-major-line);
+}
+
+.upfront-overlay-grid-technical::after {
+  background: linear-gradient(to bottom, rgba(6, 118, 190, 0.12) 1px, transparent 1px);
+  background-size: 100% var(--upfront-grid-baseline);
+}
+
+.upfront-overlay-grid.upfront-overlay-grid-technical .upfront-grid-border {
+  float: left;
+  background: linear-gradient(rgba(6, 118, 190, 0.14), rgba(6, 118, 190, 0.14)) repeat-y left top, linear-gradient(rgba(6, 118, 190, 0.14), rgba(6, 118, 190, 0.14)) repeat-y right top;
+  background-size: var(--upfront-grid-column-padding) 100%;
+  box-shadow: inset 1px 0 rgba(6, 118, 190, 0.5), inset -1px 0 rgba(6, 118, 190, 0.2);
+  color: #086ca4;
+  font-weight: 600;
+}
+
+.command-grid.upfront-icon-grid-technical {
+  box-shadow: inset 0 -3px #0676be;
+}
+
+.upfront-layout-view.upfront-grid-visible {
+  --upfront-grid-box-line: rgba(72, 89, 106, 0.22);
+  --upfront-grid-box-glow: rgba(72, 89, 106, 0.12);
+}
+
+.upfront-layout-view.upfront-grid-technical {
+  --upfront-grid-box-line: rgba(6, 118, 190, 0.4);
+  --upfront-grid-box-glow: rgba(6, 118, 190, 0.2);
+}
+
+.upfront-layout-view.upfront-grid-visible .upfront-wrapper,
+.upfront-layout-view.upfront-grid-visible .upfront-module:not(.upfront-module-active):not(.ui-resizable-resizing) {
+  box-shadow: inset 0 0 0 1px var(--upfront-grid-box-line), 0 0 2px var(--upfront-grid-box-glow);
+}
+
 .upfront-layout {
   position: relative;
   z-index: 1;
@@ -7690,6 +7732,11 @@ span.upfront-settings-item-title:after {
 .upfront-module {
   position: relative;
   z-index: 2;
+}
+
+.upfront-module-group.upfront-group-drop-target {
+  outline: 2px solid #00a0d2;
+  outline-offset: -2px;
 }
 
 #page.upfront-layout-view .upfront-module.upfront-module-disabled-all {
@@ -10216,6 +10263,34 @@ body.upfront-disable-selection * {
   background-position: -39px -176px;
 }
 
+.upfront-ui .upfront-icon-element-group:before {
+  background: none;
+  content: "\f509";
+  font-family: dashicons;
+  font-size: 24px;
+  line-height: 24px;
+}
+
+.upfront-ui .upfront-icon-region-global-group:before,
+.upfront-ui .upfront-icon-region-unlink:before {
+  background: none;
+  font-family: dashicons;
+  font-size: 18px;
+  font-style: normal;
+  line-height: 24px;
+  width: 24px;
+  height: 24px;
+  text-align: center;
+}
+
+.upfront-ui .upfront-icon-region-global-group:before {
+  content: "\f319";
+}
+
+.upfront-ui .upfront-icon-region-unlink:before {
+  content: "\f225";
+}
+
 .upfront-icon-element-text:before {
   background-position: -39px -40px;
 }
@@ -11486,6 +11561,58 @@ i.upfront-field-icon-burger-trigger {
   font-size: 14px;
   box-sizing: border-box;
   -moz-box-sizing: border-box;
+}
+
+#upfront-popup.global-group-name {
+  width: 420px;
+  max-width: calc(100% - 40px);
+  max-height: calc(100% - 40px);
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+#upfront-popup.global-group-name #upfront-popup-content {
+  padding: 20px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+
+#upfront-popup.global-group-name #upfront-popup-top {
+  height: auto;
+  min-height: 50px;
+  padding: 13px 40px 13px 20px;
+  background: #354758;
+}
+
+#upfront-popup.global-group-name #upfront-popup-top h3 {
+  margin: 0;
+  color: #fff;
+  line-height: 24px;
+}
+
+#upfront-popup.global-group-name #upfront-popup-close {
+  z-index: 1;
+}
+
+#upfront-popup.global-group-name #upfront-popup-bottom:empty {
+  display: none;
+}
+
+#upfront-popup.global-group-name .upfront-global-group-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#upfront-popup.global-group-name input[type=text] {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+}
+
+#upfront-popup.global-group-name .upfront-save-button {
+  margin: 0;
 }
 
 @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
@@ -21708,6 +21835,18 @@ li#new-custom-breakpoint {
 	float: none;
 }*/
 /* Firefox specific hack (lighter usage of Flexbox) */
+.upfront-layout-group {
+  position: relative;
+  box-sizing: border-box;
+}
+
+.flexbox-support .upfront-layout-group {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: stretch;
+  align-content: flex-start;
+}
+
 @media screen and (min--moz-device-pixel-ratio: 0) {
   .flexbox-support .upfront-grid-layout,
   .flexbox-support .upfront-region,
@@ -22930,7 +23069,7 @@ html {
 }
 
 #upfront-popup.global-region-manager {
-  max-width: 600px;
+  max-width: 900px;
   max-height: 400px;
 }
 
@@ -22955,15 +23094,15 @@ html {
 
 #upfront-popup.global-region-manager #upfront-popup-content {
   overflow: hidden;
-  background: -webkit-linear-gradient(left, #e2f3ff 50%, #c8e1f6 0);
-  background: -moz-linear-gradient(left, #e2f3ff 50%, #c8e1f6 0);
-  background: -ms-linear-gradient(left, #e2f3ff 50%, #c8e1f6 0);
-  background: -o-linear-gradient(left, #e2f3ff 50%, #c8e1f6 0);
-  background: linear-gradient(to right, #e2f3ff 50%, #c8e1f6 0);
+  background: -webkit-linear-gradient(left, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
+  background: -moz-linear-gradient(left, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
+  background: -ms-linear-gradient(left, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
+  background: -o-linear-gradient(left, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
+  background: linear-gradient(to right, #e2f3ff 33.333%, #c8e1f6 33.333%, #c8e1f6 66.666%, #e2f3ff 66.666%);
 }
 
 .global-region-manager-wrap {
-  width: 50%;
+  width: 33.333%;
   float: left;
 }
 
@@ -24541,7 +24680,7 @@ div#page .upfront-object.upfront-image .swap-image-overlay p:before,
 .upfront-module-group .upfront-icon.upfront-icon-region-clone:before {
   background-image: none;
   content: "\f105";
-  font: 18px/28px dashicons;
+  font: 18px/24px dashicons;
   text-align: center;
 }
 

@@ -1630,11 +1630,11 @@ define([
 					cls = 'upfront-ctx-' + this.label().replace(/[^a-z0-9]/ig, '_').toLowerCase()
 				;
 				this.$el.empty().addClass(cls);
-				this.$el.append(this.label);
+				this.$el.text(this.label());
 
 				this.$el.on('click', function(e) {
 					e.preventDefault();
-					me.action(this.for_view, e);
+					me.action(me.for_view, e);
 					Upfront.Events.trigger("entity:contextmenu:deactivate", this);
 				});
 			},
@@ -1712,14 +1712,36 @@ define([
 
 				menuitems.push(new Upfront.Views.ContextMenuItem({
 					get_label: function() {
-						return Upfront.Application.get_gridstate() ? l10n.hide_grid: l10n.show_grid;
+						var mode = Upfront.Application.get_gridmode();
+						return mode === 'simple' ? l10n.show_technical_grid
+							: (mode === 'technical' ? l10n.hide_grid : l10n.show_grid);
 					},
 					action: function() {
-						var togglegrid = new Upfront.Views.Editor.Command_ToggleGrid();
-						togglegrid.on_click();
+						Upfront.Events.trigger("grid:toggle");
 					}
 				}));
 
+				menuitems.push(new Upfront.Views.ContextMenuItem({
+					get_label: function() {
+						var model = this.for_view.model,
+							id = model.get_property_value_by_name('global_group_id'),
+							name = model.get_property_value_by_name('global_group_name');
+						return id ? l10n.rename_global_group.replace('%s', name || id) : l10n.make_global_group;
+					},
+					in_context: function() {
+						return this.for_view instanceof Upfront.Views.ModuleGroup;
+					},
+					action: function(for_view) {
+						for_view.on_make_global();
+					}
+				}));
+				menuitems.push(new Upfront.Views.ContextMenuItem({
+					get_label: function() { return l10n.localize_group; },
+					in_context: function() {
+						return this.for_view instanceof Upfront.Views.ModuleGroup && !!this.for_view.model.get_property_value_by_name('global_group_id');
+					},
+					action: function(for_view) { for_view.on_localize(); }
+				}));
 				menuitems.push(new Upfront.Views.ContextMenuItem({
 					get_label: function() {
 						return l10n.clone;
@@ -3651,7 +3673,10 @@ define([
 		}),
 
 		ModuleGroup = _Upfront_EditableEntity.extend({
-			className: "upfront-editable_entity upfront-module-group",
+			className: function () {
+				return 'upfront-editable_entity ' + (this.model.get_property_value_by_name('layout_group') ?
+					'upfront-layout-group' : 'upfront-module-group');
+			},
 			id: function(){ return this.model.get_property_value_by_name('element_id'); },
 			cssSelectors: {
 				'.upfront-module-group': {label: l10n.mg_label, info: l10n.mg_info},
@@ -3665,6 +3690,7 @@ define([
 				"click > .upfront-module-hidden-toggle > a.upfront-entity-hide_trigger": "on_hide_click",
 				"click > .upfront-entity_meta > a.upfront-entity-delete_trigger": "on_delete_click",
 				"click > .upfront-module-group-finish-edit": "on_finish",
+				"contextmenu": "on_context_menu",
 				"click": "on_click",
 				"dblclick": "on_dblclick"
 			},
@@ -3771,9 +3797,36 @@ define([
 				moreOptions.sub_items['link'] = this.createGroupLinkControl();
 				moreOptions.sub_items['edit_elements'] = this.createControl('edit_elements', l10n.edit_elements, 'on_edit');
 				moreOptions.sub_items['clone'] = this.createControl('clone', l10n.duplicate_group, 'on_duplicate');
+				moreOptions.sub_items['global'] = this.createControl('global-group', function () {
+					var id = me.model.get_property_value_by_name('global_group_id'),
+						name = me.model.get_property_value_by_name('global_group_name');
+					return id ? l10n.global_group_linked.replace('%s', _.escape(name || id)) : l10n.global_group_unlinked;
+				}, 'on_make_global');
+				if (this.model.get_property_value_by_name('global_group_id')) {
+					moreOptions.sub_items['local'] = this.createControl('unlink', l10n.localize_group, 'on_localize');
+				}
 				moreOptions.sub_items['ungroup'] = this.createControl('ungroup', l10n.ungroup, 'on_ungroup');
-
+				this.moreOptionsControl = moreOptions;
 				return moreOptions;
+			},
+
+			updateControls: function () {
+				var more = this.moreOptionsControl;
+				if (more) {
+					var linked = this.model.get_property_value_by_name('global_group_id'),
+						local = more.sub_items.local;
+					if (linked && !local) {
+						var ungroup = more.sub_items.ungroup;
+						delete more.sub_items.ungroup;
+						more.sub_items.local = this.createControl('unlink', l10n.localize_group, 'on_localize');
+						more.sub_items.ungroup = ungroup;
+					} else if (!linked && local) {
+						this.stopListening(local);
+						local.$el.remove();
+						delete more.sub_items.local;
+					}
+				}
+				return _Upfront_EditableEntity.prototype.updateControls.call(this);
 			},
 
 			createPaddingControl: function(){
@@ -3831,10 +3884,12 @@ define([
 					}),
 					height = ( props.row ) ? props.row * Upfront.Settings.LayoutEditor.Grid.baseline : 0,
 					model = _.extend(this.model.toJSON(), {"properties": props, "height": height, "href": ""}),
-					template = _.template(_Upfront_Templates["module_group"], model)
+					template = props.layout_group ? '<div class="upfront-modules_container"></div>' :
+						_.template(_Upfront_Templates["module_group"], model)
 				;
 
 				Upfront.Events.trigger("entity:module_group:before_render", this, this.model);
+				if (this.model.get('shadow')) this.$el.attr('data-shadow', this.model.get('shadow'));
 
 
 				// Id the element by anchor, if anchor is defined
@@ -3855,6 +3910,10 @@ define([
 				}
 
 				this.$el.html(template);
+				if (props.layout_group) {
+					this.editing = !this.group_view || this.group_view.editing;
+					this.$el.toggleClass('upfront-module-group-on-edit', !!this.editing);
+				}
 
 				// Create Group Handles.
 				var group_container = this.$el.find('> .upfront-modules_container');
@@ -3862,8 +3921,10 @@ define([
 				var $handle_e = $("<b/>").addClass('upfront-resize-handle-group').addClass('upfront-resize-handle-group-right');
 
 				// Add Group Handles.
-				group_container.append($handle_w);
-				group_container.append($handle_e);
+				if (!props.layout_group) {
+					group_container.append($handle_w);
+					group_container.append($handle_e);
+				}
 
 				// Add Hover Class on group resize handle hover.
 				me = this;
@@ -3892,10 +3953,12 @@ define([
 
 				if (!Upfront.Application.user_can_modify_layout()) this.$el.addClass('upfront-module-group-no-edit');
 
-				this.create_size_hint(this.$el);
-				this.$control_el = this.$el;
-				this.updateControls();
-				this.toggleControls();
+				if (!props.layout_group) {
+					this.create_size_hint(this.$el);
+					this.$control_el = this.$el;
+					this.updateControls();
+					this.toggleControls();
+				}
 
 				setTimeout(function() {
 					if(me.paddingControl && typeof me.paddingControl.isOpen !== 'undefined' && !me.paddingControl.isOpen)	me.paddingControl.refresh();
@@ -3991,8 +4054,8 @@ define([
 				}
 				var preset = this.model.decode_preset(breakpoint.id, true);
 				if (this._preset) this.$el.removeClass(this._preset);
-				this._preset = 'module_group-preset-' + preset;
-				this.$el.addClass(this._preset);
+				this._preset = this.model.get_property_value_by_name('layout_group') ? '' : 'module_group-preset-' + preset;
+				if (this._preset) this.$el.addClass(this._preset);
 				this.update_size_hint();
 				this.update_background();
 				this.trigger('update_position', this, this.model);
@@ -4006,6 +4069,10 @@ define([
 				;
 				this._modules_view.normalize_child_modules(col, prev_col, this.model.get('wrappers'));
 			},
+			on_click: function (e) {
+				if (this.model.get_property_value_by_name('layout_group')) return;
+				return _Upfront_EditableEntity.prototype.on_click.call(this, e);
+			},
 			on_settings_click: function (e) {
 				if( typeof e !== "undefined" ){
 					e.preventDefault();
@@ -4018,6 +4085,14 @@ define([
 			on_duplicate: function () {
 				this.closeControlPanel();
 				Upfront.Behaviors.LayoutEditor.duplicate_group(this);
+			},
+			on_make_global: function () {
+				this.closeControlPanel();
+				Upfront.Behaviors.LayoutEditor.make_global_group(this);
+			},
+			on_localize: function () {
+				this.closeControlPanel();
+				Upfront.Behaviors.LayoutEditor.localize_group(this);
 			},
 			on_ungroup: function () {
 				var me = this,
@@ -4309,6 +4384,7 @@ define([
 				Upfront.Events.trigger('entity:module_group:edit', this, this.model);
 			},
 			on_finish: function () {
+				if (this.model.get_property_value_by_name('layout_group')) return;
 				if ( !this.editing ){
 					return;
 				}
@@ -4337,6 +4413,7 @@ define([
 				this.update_size_hint();
 			},
 			on_dblclick: function (e) {
+				if (this.model.get_property_value_by_name('layout_group')) return;
 				var breakpoint = Upfront.Views.breakpoints_storage.get_breakpoints().get_active().toJSON();
 				// We don't want to activate the Group when Settings sidebar is open
 				if($('#element-settings-sidebar').html() !== '' || $('#settings').html() !== '') return false;
@@ -4396,6 +4473,12 @@ define([
 				this.model.get('modules').each(function(module){
 					var module_view = Upfront.data.module_views ? Upfront.data.module_views[module.cid] : false;
 					if ( module_view ) {
+						if (module.get_property_value_by_name('layout_group')) {
+							module_view.editing = !!enable;
+							module_view.$el.toggleClass('upfront-module-group-on-edit', !!enable);
+							module_view.toggle_modules_interaction(enable, can_edit, force);
+							return;
+						}
 						if ( enable ) {
 							module_view.enable_interaction(true);
 							if ( !force ) { // element inside group has limited interaction, when force is passed, we allow all interaction
@@ -4614,7 +4697,7 @@ define([
 			render_module: function (module, options) {
 				var $el = this.$el,
 					index = options && typeof options.index != 'undefined' ? options.index-1 : -2,
-					$el_index = index >= 0 ? $el.find('> .upfront-wrapper > .upfront-module-view, > .upfront-wrapper > .upfront-module-group').eq(index) : false,
+					$el_index = index >= 0 ? $el.find('> .upfront-wrapper > .upfront-module-view, > .upfront-wrapper > .upfront-module-group, > .upfront-wrapper > .upfront-layout-group').eq(index) : false,
 					default_view_class = module.get('modules') ? "ModuleGroup" : "Module",
 					view_class_prop = module.get("properties").where({"name": "view_class"}),
 					view_class = view_class_prop.length ? view_class_prop[0].get("value") : default_view_class,

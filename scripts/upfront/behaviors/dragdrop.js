@@ -7,7 +7,7 @@ var DragDrop = function (view, model) {
 };
 
 DragDrop.prototype = {
-	module_selector: '> .upfront-module-view > .upfront-module, > .upfront-module-group',
+	module_selector: '> .upfront-module-view > .upfront-module, > .upfront-module-group, > .upfront-layout-group',
 	object_selector: '> .upfront-object-view > .upfront-object',
 	el_selector: '',
 
@@ -28,6 +28,8 @@ DragDrop.prototype = {
 	region_model: false,
 	current_region_model: false,
 	current_wrappers: false,
+	target_group_view: false,
+	region_drop_areas: false,
 
 	is_group: false,
 	is_object: false,
@@ -98,7 +100,7 @@ DragDrop.prototype = {
 	},
 
 	setup: function () {
-		this.is_group = this.view.$el.hasClass('upfront-module-group');
+		this.is_group = this.view.$el.is('.upfront-module-group, .upfront-layout-group');
 		this.is_object = this.view.$el.hasClass('upfront-object-view');
 		this.is_parent_group = ( typeof this.view.group_view != 'undefined' );
 		this.is_disabled = ( ( this.is_parent_group && !this.view.group_view.$el.hasClass('upfront-module-group-on-edit') ) || ( this.is_object && this.view.object_group_view && !this.view.object_group_view.$el.hasClass('upfront-object-group-on-edit') ) );
@@ -160,6 +162,9 @@ DragDrop.prototype = {
 		this.ui = ui;
 		this.breakpoint = Upfront.Views.breakpoints_storage.get_breakpoints().get_active().toJSON();
 		this.is_parent_group = ( typeof this.view.group_view != 'undefined' );
+		this.source_layout_group = this.is_parent_group && this.view.group_view.model.get_property_value_by_name('layout_group')
+			? this.view.group_view : false;
+		this.source_boundary_view = false;
 
 		this.prepare_drag();
 
@@ -216,6 +221,7 @@ DragDrop.prototype = {
 
 		// Add drop animation
 		var $me = this.is_group ? this.view.$el : this.view.$el.find('.upfront-editable_entity:first');
+		this.ed.align_neighbor_edges($me);
 		var ani_event_end = 'animationend.drop_ani webkitAnimationEnd.drop_ani MSAnimationEnd.drop_ani oAnimationEnd.drop_ani';
 		$me.one(ani_event_end, function(){
 			$(this).removeClass('upfront-dropped');
@@ -492,6 +498,11 @@ DragDrop.prototype = {
 									},
 									priority_index: 8,
 									type: 'full',
+									edge_position: {
+										top: that.get_row_edge(row_wraps, false),
+										left: area.position.left,
+										right: area.position.right
+									},
 									insert: ['before', wrap.$el],
 									region: region,
 									is_me: is_drop_me,
@@ -656,6 +667,8 @@ DragDrop.prototype = {
 				});
 			});
 
+			that.create_free_span_points(lines, area_model, region);
+
 			// Don't add another droppable if this is not the first el from wrapper, only on responsive
 			if ( breakpoint && !breakpoint['default'] && has_siblings && sibling_index > 0 ){
 				return;
@@ -699,6 +712,11 @@ DragDrop.prototype = {
 						},
 						priority_index: 8,
 						type: 'full',
+						edge_position: {
+							bottom: that.get_row_edge(last_wrappers, true),
+							left: area.position.left,
+							right: area.position.right
+						},
 						insert: ['append', $area],
 						region: region,
 						is_me: is_drop_me,
@@ -763,7 +781,7 @@ DragDrop.prototype = {
 			drop_change = function () {
 				Upfront.Events.trigger("entity:drag:drop_change", that.view, that.model);
 			},
-			$insert_rel = ( drop.type == 'inside' && !drop.insert[1].hasClass('upfront-module-group') ) ?  drop.insert[1].parent() : drop.insert[1],
+			$insert_rel = ( drop.type == 'inside' && !drop.insert[1].is('.upfront-module-group, .upfront-layout-group') ) ?  drop.insert[1].parent() : drop.insert[1],
 			insert_order = drop.insert[1].data('breakpoint_order') || 0,
 			ani_width = me.width,
 			ani_height = me.height
@@ -782,7 +800,14 @@ DragDrop.prototype = {
 		}
 		$drop.css('order', insert_order);
 
-		if ( drop.type == 'full' || drop.type == 'inside' ) {
+		if ( drop.type === 'span' ) {
+			$drop.css({
+				position: 'absolute',
+				width: (drop.right-drop.left+1)*ed.col_size,
+				height: Math.max(ed.baseline * 3, me.height)
+			}).offset({left: drop.edge_position.left, top: drop.edge_position.bottom});
+		}
+		else if ( drop.type == 'full' || drop.type == 'inside' ) {
 			$drop.css('width', (drop.right-drop.left+1)*ed.col_size);
 			// Add height too in case of full region drop
 			if ( !drop.priority || drop.is_me ) {
@@ -873,6 +898,7 @@ DragDrop.prototype = {
 			breakpoint = this.breakpoint
 		;
 		this.$main.addClass('upfront-dragging');
+		this.target_group_view = false;
 		// remove position which might be set to the module view
 		this.view.$el.css("position", "");
 
@@ -950,6 +976,18 @@ DragDrop.prototype = {
 		}
 
 
+		this.region_drop_areas = this.drop_areas;
+		if (this.source_layout_group) {
+			var boundary = this.source_layout_group.group_view;
+			while (boundary && boundary.model.get_property_value_by_name('layout_group')) boundary = boundary.group_view;
+			this.source_boundary_view = boundary || false;
+			if (boundary) {
+				var boundary_area = ed.get_position(boundary.$el);
+				boundary_area.view = boundary;
+				this.region_drop_areas = [boundary_area];
+			}
+			else this.region_drop_areas = ed.regions;
+		}
 		this.current_row_wraps = false;
 
 		this.create_drop_point();
@@ -967,16 +1005,64 @@ DragDrop.prototype = {
 
 	update_drop_timeout: function () {
 		var breakpoint = this.breakpoint;
+		this.update_drop_group();
 		this.update_compare_area();
 		this.update_focus_state();
 
-		if ( ( !breakpoint || breakpoint['default'] ) && !this.is_parent_group && !this.is_object ) {
+		if ( this.target_group_view ) {
+			this.set_current_region(this.ed.get_region(this.target_group_view.$el.closest('.upfront-region')));
+		}
+		else if ( ( !breakpoint || breakpoint['default'] ) && (!this.is_parent_group || this.source_layout_group) && !this.is_object ) {
 			this.update_current_region();
 		}
 		else {
 			this.set_current_region();
 		}
 		this.update_current_drop_point();
+	},
+
+	find_drop_group: function () {
+		if ( this.is_group || this.is_object || (this.is_parent_group && !this.source_layout_group) || (this.breakpoint && !this.breakpoint['default']) ) return false;
+		var that = this, target = false;
+		_.each(this.region_drop_areas, function (area) {
+			area.$el.find('.upfront-module-group, .upfront-layout-group').add(area.$el.filter('.upfront-module-group, .upfront-layout-group')).each(function () {
+				var $group = $(this), offset = $group.offset(),
+					inset = 8, width = $group.outerWidth(), height = $group.outerHeight(),
+					active = that.target_group_view && that.target_group_view.$el.get(0) === this,
+					vertical_tolerance = active ? Math.max(12, that.ed.baseline * 2) : 0;
+				if ( width <= inset * 2 || height <= 0 ||
+					that.event.pageX <= offset.left + inset || that.event.pageX >= offset.left + width - inset ||
+					that.event.pageY <= offset.top - vertical_tolerance || that.event.pageY >= offset.top + height + vertical_tolerance ||
+					$group.hasClass('upfront-module-group-element-editing') ) return;
+				var model = that.ed.get_el_model($group),
+					view = model && Upfront.data.module_views[model.cid];
+				if ( view && !view.hidden ) target = view;
+			});
+		});
+		return target || this.source_boundary_view || false;
+	},
+
+	update_drop_group: function () {
+		var group = this.find_drop_group();
+		if ( group === this.target_group_view ) return;
+		$('.upfront-group-drop-target').removeClass('upfront-group-drop-target');
+		this.target_group_view = group;
+		var $container = group ? group.$el.find('.upfront-editable_entities_container:first') :
+			(this.source_layout_group ? this.$region.find('.upfront-modules_container > .upfront-editable_entities_container:first') : this.ed.containment.$el);
+		this.ed.update_position_data($container, false);
+		if ( group ) {
+			var area = this.ed.get_position(group.$el);
+			area.view = group;
+			group.$el.addClass('upfront-group-drop-target');
+			this.drop_areas = [area];
+		}
+		else {
+			this.drop_areas = this.region_drop_areas;
+		}
+		this.drops = [];
+		this.drop = false;
+		this.set_current_region(group ? this.ed.get_region(group.$el.closest('.upfront-region')) : this.region);
+		this.create_drop_point();
 	},
 
 	update_compare_area: function () {
@@ -1079,9 +1165,15 @@ DragDrop.prototype = {
 	},
 
 	update_current_drop_point: function () {
+		var edge_drop = this.find_edge_drop();
+		if ( edge_drop ) {
+			this.select_drop_point(edge_drop);
+			this.update_drop_position();
+			return;
+		}
 		var that = this,
 			drops_area = _.map(this.drops, function(each){
-				if ( each.region._id != that.current_region._id ) return false;
+				if ( each.type === 'span' || each.region._id != that.current_region._id ) return false;
 				var area = that.get_area_compared(each);
 				return {
 					area: area,
@@ -1116,6 +1208,108 @@ DragDrop.prototype = {
 		this.update_drop_position();
 	},
 
+	get_row_edge: function (wrappers, bottom) {
+		var that = this, edge = bottom ? -Infinity : Infinity;
+		_.each(wrappers, function (wrap) {
+			_.each(that.ed.get_wrap_els(wrap), function (element) {
+				if ( element.$el.get(0) === that.$me.get(0) ) return;
+				edge = bottom ? Math.max(edge, element.position.bottom) : Math.min(edge, element.position.top);
+			});
+		});
+		return edge;
+	},
+
+	create_free_span_points: function (lines, parent, region) {
+		var that = this, ed = this.ed;
+		if ( (this.breakpoint && !this.breakpoint['default']) || this.is_object || this.is_group ) return;
+		_.each(lines, function (line) {
+			if (line.wrappers.length < 3) return;
+			var columns = _.map(line.wrappers, function (w) {
+				var view = Upfront.data.wrapper_views[w.model.cid];
+				if (!view || w.spacer) return false;
+				var wrap = ed.get_wrap(view.$el),
+					elements = _.filter(ed.get_wrap_els(wrap), function (el) {
+						return el.$el.get(0) !== that.$me.get(0);
+					});
+				if (!elements.length) return false;
+				return {
+					model: w.model, col: w.col, wrap: wrap,
+					modules: _.filter(w.modules, function (module) { return module.model !== that.model; }),
+					bottom: _.max(elements, function (el) { return el.position.bottom; }).position.bottom,
+					grid_bottom: _.max(elements, function (el) { return el.grid.bottom; }).grid.bottom
+				};
+			}), seen = {};
+			_.each(columns, function (edge) {
+				if (!edge) return;
+				var run = [];
+				function add_run() {
+					if (run.length < 2 || run.length === columns.length) { run = []; return; }
+					var key = _.map(run, function (column) { return column.model.cid; }).join(':');
+					if (seen[key]) { run = []; return; }
+					seen[key] = true;
+					var selected = run.slice(), first = selected[0], last = _.last(selected),
+						col = _.reduce(selected, function (sum, column) { return sum + column.col; }, 0),
+						top = _.max(_.pluck(selected, 'grid_bottom')) + 1;
+					that.drops.push({
+						_id: ed._new_id(), type: 'span', region: region,
+						top: top, bottom: top + Math.max(3, that.me.row || 3),
+						left: first.wrap.grid.left, right: first.wrap.grid.left + col - 1,
+						priority: null, priority_index: 10,
+						insert: ['after', last.wrap.$el],
+						edge_position: {
+							left: Math.min(first.wrap.position.left, first.wrap.position.right, last.wrap.position.left, last.wrap.position.right),
+							right: Math.max(first.wrap.position.left, first.wrap.position.right, last.wrap.position.left, last.wrap.position.right),
+							bottom: _.max(_.pluck(selected, 'bottom'))
+						},
+						span_columns: selected, span_parent: parent,
+						is_me: false, is_clear: false, is_use: false,
+						row_wraps: false, me_in_row: false
+					});
+					run = [];
+				}
+				_.each(columns, function (column) {
+					if (!column || column.bottom > edge.bottom + ed.baseline * 2) { add_run(); return; }
+					if (run.length && Math.abs(_.last(run).wrap.position.right - column.wrap.position.left) > 1 &&
+						Math.abs(_.last(run).wrap.position.left - column.wrap.position.right) > 1) add_run();
+					run.push(column);
+				});
+				add_run();
+			});
+		});
+	},
+
+	find_edge_drop: function () {
+		var that = this, closest = false, distance = Math.max(12, this.ed.baseline * 2);
+		_.each(this.drops, function (drop) {
+			if ( drop.is_me || (drop.type !== 'inside' && drop.type !== 'full' && drop.type !== 'span') || drop.region._id !== that.current_region._id ) return;
+			var span = drop.type === 'span',
+				full = drop.type === 'full' || span,
+				append = span || drop.insert[0] === 'append',
+				position = drop.edge_position;
+			if ( !full ) {
+				var $reference = drop.insert[1];
+				if ( append ) {
+					$reference = Upfront.Util.find_sorted($reference, that.el_selector).not(that.$me).last();
+				}
+				var element = $reference.length && that.ed.get_el($reference);
+				if ( !element ) return;
+				position = element.position;
+			}
+			if ( !position ) return;
+			var edge = append ? position.bottom : position.top,
+				delta = Math.abs(that.event.pageY - edge),
+				limit = full ? distance : Math.min(distance, (position.bottom - position.top) / 4);
+			if ( full && (append ? that.event.pageY < edge : that.event.pageY > edge) ) return;
+			if ( that.event.pageX < Math.min(position.left, position.right) ||
+				that.event.pageX > Math.max(position.left, position.right) || delta > limit ) return;
+			if (delta === distance && closest && closest.type === 'span' && !span) return;
+			if ( delta === distance && closest && closest.type === 'full' && !full ) return;
+			closest = drop;
+			distance = delta;
+		});
+		return closest;
+	},
+
 	update_drop_position: function () {
 		if ( !this.drop ) return;
 		var ed = this.ed,
@@ -1144,6 +1338,19 @@ DragDrop.prototype = {
 			}
 			else {
 				this.drop_col = drop.priority ? drop.priority.right-drop.priority.left+1 : drop.right-drop.left+1;
+			}
+		}
+		if ( (!breakpoint || breakpoint['default']) && drop.type === 'inside' && wrap_only && this.current_row_wraps ) {
+			var $target_wrap = drop.insert[1].closest('.upfront-wrapper'),
+				row_wraps = _.filter(this.current_row_wraps, function (wrap) {
+					return wrap.$el.get(0) !== this.$wrap.get(0) &&
+						wrap.$el.find(this.el_selector).not('.upfront-module-spacer, .upfront-object-spacer').length > 0;
+				}, this),
+				target_index = _.findIndex(row_wraps, function (wrap) { return wrap.$el.get(0) === $target_wrap.get(0); });
+			if ( target_index !== -1 ) {
+				var distribution = this.find_column_distribution(this.current_row_wraps, true, false, this.area_col);
+				this.drop_col = distribution.apply_col + (target_index < distribution.remaining_col ? 1 : 0);
+				$('.upfront-drop-use').css('width', this.drop_col * ed.col_size);
 			}
 		}
 
@@ -1176,9 +1383,10 @@ DragDrop.prototype = {
 		var labels = Upfront.Settings.l10n.global.behaviors,
 			drop = this.drop,
 			action = drop.is_me ? labels.drop_current :
+				(drop.type === 'span' ? labels.drop_span :
 				(drop.type === 'inside' ? labels.drop_inside :
-					(drop.insert[0] === 'before' ? labels.drop_before : labels.drop_after)),
-			target = this.is_parent_group || this.is_object ? labels.drop_group :
+					(drop.insert[0] === 'before' ? labels.drop_before : labels.drop_after))),
+			target = this.target_group_view || this.is_parent_group || this.is_object ? labels.drop_group :
 				labels.drop_region.replace('%s', this.current_region_model.get('title') || this.current_region.region),
 			description = target + ' · ' + action + ' · ' + labels.drop_columns.replace('%d', this.drop_col),
 			$preview = $('#upfront-drop-preview');
@@ -1256,14 +1464,18 @@ DragDrop.prototype = {
 			: false
 		;
 
-		this.current_wrappers = this.is_parent_group
+		this.current_wrappers = this.target_group_view
+			? this.target_group_view.model.get('wrappers')
+			: this.is_parent_group && !this.source_layout_group
 			? this.view.group_view.model.get('wrappers')
 			: ( this.is_object
 				? (this.view.object_group_view.ref_model || this.view.object_group_view.model).get('wrappers')
 				: current_region_model_wrapper
 			)
 		;
-		this.$current_container = this.is_parent_group
+		this.$current_container = this.target_group_view
+			? this.target_group_view.$el.find('.upfront-editable_entities_container:first')
+			: this.is_parent_group && !this.source_layout_group
 			? this.view.group_view.$el.find('.upfront-editable_entities_container:first')
 			: ( this.is_object
 				? this.view.object_group_view.$el.find('.upfront-editable_entities_container:first')
@@ -1271,7 +1483,10 @@ DragDrop.prototype = {
 			)
 		;
 		this.move_region = ( this.region._id != this.current_region._id );
-		if ( !this.is_parent_group && !this.is_object ) {
+		if ( this.target_group_view ) {
+			this.current_area_col = this.ed.get_position(this.target_group_view.$el).col;
+		}
+		else if ( (!this.is_parent_group || this.source_layout_group) && !this.is_object ) {
 			this.current_area_col = this.current_region.col;
 		}
 	},
@@ -1317,6 +1532,23 @@ DragDrop.prototype = {
 	},
 
 	render_drop: function () {
+		if (this.drop.type === 'span') {
+			var span = this.drop,
+				group = Upfront.Behaviors.LayoutEditor._do_group([{
+					wrappers: span.span_columns,
+					col: this.drop_col
+				}], span.span_parent, false, false, false, true),
+				group_view = Upfront.data.module_views[group.cid];
+			this.ed.align_neighbor_edges(group_view._modules_view.$el.children('.upfront-wrapper').find(this.el_selector).first());
+			this.target_group_view = group_view;
+			this.current_wrappers = group.get('wrappers');
+			this.$current_container = group_view._modules_view.$el;
+			this.current_area_col = this.drop_col;
+			this.drop = _.extend({}, span, {
+				type: 'full', insert: ['append', this.$current_container], me_in_row: true
+			});
+			$('.upfront-drop-use').appendTo(this.$current_container);
+		}
 		var ed = this.ed,
 			breakpoint = this.breakpoint,
 			$drop = $('.upfront-drop-use')
@@ -1393,6 +1625,7 @@ DragDrop.prototype = {
 			$me = this.$me,
 			$wrap = this.$wrap,
 			region_view = Upfront.data.region_views[this.current_region_model.cid],
+			move_container = this.move_region || this.target_group_view || this.source_layout_group,
 			breakpoints = Upfront.Views.breakpoints_storage.get_breakpoints().get_enabled()
 		;
 		// normalize clear
@@ -1419,7 +1652,7 @@ DragDrop.prototype = {
 		}
 
 		// Remove breakpoint value if dropped to other region
-		if ( this.move_region ) {
+		if ( move_container ) {
 			var wrap_model = wrappers.get_by_wrapper_id($wrap.attr('ref_id') || $wrap.attr('id'));
 			if ( wrap_model ) {
 				wrap_model.remove_property('breakpoint', true);
@@ -1550,7 +1783,10 @@ DragDrop.prototype = {
 			}
 		}
 
-		if ( this.is_parent_group ) {
+		if ( this.target_group_view ) {
+			ed.update_wrappers(this.target_group_view.model, this.target_group_view.$el);
+		}
+		else if ( this.is_parent_group ) {
 			ed.update_wrappers(this.view.group_view.model, this.view.group_view.$el);
 		}
 		else if ( this.is_object ) {
@@ -1560,13 +1796,14 @@ DragDrop.prototype = {
 			ed.update_wrappers(this.current_region_model, this.current_region.$el);
 		}
 
-		if ( this.move_region ) {
+		if ( move_container ) {
 			ed.update_model_margin_classes( this.$container.find('.upfront-wrapper').find(this.el_selector) );
 			ed.update_wrappers(this.region_model, this.region.$el);
+			if (this.source_layout_group) ed.update_wrappers(this.source_layout_group.model, this.source_layout_group.$el);
 		}
 
 		if ( !breakpoint || breakpoint['default'] ){
-			if ( !this.move_region ){
+			if ( !move_container ){
 				// Preserve breakpoint order to prevent element shifting due to changing position in collection
 				this.view.parent_view.preserve_wrappers_breakpoint_order();
 				this.view.resort_bound_collection();
@@ -1574,13 +1811,15 @@ DragDrop.prototype = {
 				this.view.parent_view.normalize_child_spacing();
 			}
 			else {
-				var modules = this.current_region_model.get('modules'),
+				var parent_view = this.target_group_view ? this.target_group_view._modules_view : region_view._modules_view,
+					modules = parent_view.model,
 					models = [],
 					me_id = $me.attr('ref_id') || $me.attr('id')
 				;
 				// Preserve breakpoint order to prevent element shifting due to changing position in collection
 				this.view.region_view._modules_view.preserve_wrappers_breakpoint_order();
 				this.model.collection.remove(this.model, {silent: true});
+				if (this.source_layout_group) this.source_layout_group._modules_view.normalize_child_spacing();
 				if ( this.model.get('shadow') ){
 					this.view.trigger('on_layout');
 					this.model.unset('shadow', {silent: true});
@@ -1588,7 +1827,7 @@ DragDrop.prototype = {
 				// Normalize child spacers
 				this.view.region_view._modules_view.normalize_child_spacing();
 
-				region_view._modules_view.preserve_wrappers_breakpoint_order();
+				parent_view.preserve_wrappers_breakpoint_order();
 				$me.removeAttr('data-shadow');
 				this.$current_container.find('.upfront-wrapper').find(this.el_selector).each(function(){
 					var element_id = $(this).attr('ref_id') || $(this).attr('id'),
@@ -1695,11 +1934,20 @@ DragDrop.prototype = {
 		var view = this.view,
 			model = this.model
 		;
-		if ( this.move_region ){
+		if ( this.move_region || this.target_group_view || this.source_layout_group ){
 			view.region = this.current_region_model;
 			view.region_view = Upfront.data.region_views[view.region.cid];
-			view.parent_view = view.region_view._modules_view;
-			this.new_wrap_view.parent_view = view.parent_view;
+			view.parent_view = this.target_group_view ? this.target_group_view._modules_view : view.region_view._modules_view;
+			view.wrapper_view.parent_view = view.parent_view;
+			if ( this.target_group_view ) {
+				view.group_view = this.target_group_view;
+				this.$me.addClass('upfront-module-parent-group');
+				this.target_group_view.toggle_modules_interaction(this.target_group_view.editing, this.target_group_view.editing);
+			}
+			else if (this.source_layout_group) {
+				delete view.group_view;
+				this.$me.removeClass('upfront-module-parent-group');
+			}
 			if ( !_.isUndefined(view._modules_view) ) { // this is grouped modules, also fix the child views
 				view._modules_view.region_view = view.region_view;
 				if ( !_.isUndefined(model.get('modules')) ){
@@ -1718,6 +1966,7 @@ DragDrop.prototype = {
 	clean_elements: function () {
 		$('.upfront-drop').remove();
 		$('#upfront-drop-preview').remove();
+		$('.upfront-group-drop-target').removeClass('upfront-group-drop-target');
 		$('.upfront-drop-view').remove();
 		$('#upfront-compare-area').remove();
 		if ( this.$wrap_move && this.$wrap_move.length > 0 ) this.$wrap_move.remove();
@@ -1744,6 +1993,8 @@ DragDrop.prototype = {
 		this.drop_areas_created = [];
 		this.drops = [];
 		this.drop = false;
+		this.target_group_view = false;
+		this.region_drop_areas = false;
 	},
 
 	find_column_distribution: function (row_wraps, me_in_row, add, area_col, count_spacer) {

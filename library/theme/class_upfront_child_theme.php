@@ -89,6 +89,7 @@ abstract class Upfront_ChildTheme implements IUpfront_Server {
 
 		add_filter('upfront_get_theme_styles', array($this, 'getThemeStyles'));
 		add_filter('upfront_get_global_regions', array($this, 'getGlobalRegions'));
+		add_filter('upfront_get_global_groups', array($this, 'getGlobalGroups'));
 		add_filter('upfront_get_responsive_settings', array($this, 'getResponsiveSettings'));
 		add_filter('upfront_prepare_theme_styles', array($this, 'prepareThemeStyles'), 10, 2);
 
@@ -438,6 +439,14 @@ abstract class Upfront_ChildTheme implements IUpfront_Server {
 	private function _expand_passive_relative_url ($content) {
 		$contextless_uri = preg_replace('/^https?:/', '', get_stylesheet_directory_uri());
 		return preg_replace('/' . preg_quote(self::THEME_BASE_URL_MACRO, '/') . '/', $contextless_uri, $content);
+	}
+
+	public function getGlobalGroups ($groups = array()) {
+		$is_builder = (function_exists('upfront_exporter_is_exporter_referer') && upfront_exporter_is_exporter_referer())
+			|| (function_exists('upfront_exporter_is_exporter_uri') && upfront_exporter_is_exporter_uri());
+		$path = get_stylesheet_directory() . '/global-groups.php';
+		if (($is_builder || !$groups) && file_exists($path)) return require $path;
+		return $groups;
 	}
 
 	public function getGlobalRegions($global_regions = array()) {

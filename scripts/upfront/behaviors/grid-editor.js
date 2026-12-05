@@ -48,8 +48,8 @@ var GridEditor = {
 
 	el_selector: '',
 	el_selector_direct: '',
-	module_selector: '.upfront-module-view > .upfront-module, .upfront-module-group',
-	module_selector_direct: '> .upfront-module-view > .upfront-module, > .upfront-module-group',
+	module_selector: '.upfront-module-view > .upfront-module, .upfront-module-group, .upfront-layout-group',
+	module_selector_direct: '> .upfront-module-view > .upfront-module, > .upfront-module-group, > .upfront-layout-group',
 	object_selector: '.upfront-object-view > .upfront-object, .upfront-object-group-view > .upfront-object-group',
 	object_selector_direct: '> .upfront-object-view > .upfront-object, > .upfront-object-group-view > .upfront-object-group',
 
@@ -648,6 +648,107 @@ var GridEditor = {
 		this.time_end('fn adjust_affected_bottom');
 	},
 
+	align_neighbor_edges: function ($element) {
+		var ed = this, baseline = ed.baseline, tolerance = baseline * 2,
+			$wrapper = $element.closest('.upfront-wrapper'),
+			$container = $wrapper.parent('.upfront-editable_entities_container');
+		if ( !$container.length || $wrapper.closest('.upfront-region').data('name') === 'shadow' ) return false;
+		var top = $wrapper.offset().top,
+			columns = [], changed = false;
+		$container.children('.upfront-wrapper').each(function () {
+			var $wrap = $(this);
+			if ( Math.abs($wrap.offset().top - top) > 0.5 || !$wrap.outerWidth() ) return;
+			columns.push({
+				$el: $wrap,
+				elements: $wrap.find(ed.module_selector_direct).filter('.upfront-module').filter(function () {
+					return $(this).outerWidth() > 0 && $(this).outerHeight() > 0 &&
+						!$(this).is('.upfront-module-spacer');
+				}).toArray(),
+				index: 0
+			});
+		});
+		if ( columns.length < 2 ) return false;
+		columns = _.sortBy(columns, function (column) { return column.$el.offset().left; });
+
+		function align(members) {
+			if ( members.length < 2 ) return;
+			var target_top = _.max(members, function (member) { return member.top; }).top,
+				row = Math.ceil(_.max(members, function (member) { return member.height; }).height / baseline);
+			// Keep native margin rows instead of introducing fractional offsets.
+			if ( _.some(members, function (member) {
+				var rows = (target_top - member.top) / baseline;
+				return Math.abs(rows - Math.round(rows)) > 0.01;
+			}) ) return;
+			_.each(members, function (member) {
+				var $el = member.$el, model = ed.get_el_model($el),
+					objects = model.get('objects'),
+					margin_rows = Math.round((target_top - member.top) / baseline);
+				if ( margin_rows ) {
+					ed.init_margin({$el: $el});
+					$el.data('margin').current.top += margin_rows;
+					ed.update_margin_classes($el);
+					ed.update_model_margin_classes($el);
+					changed = true;
+				}
+				if ( objects && objects.length === 1 ) {
+					objects.each(function (object) {
+						if ( object.get_breakpoint_property_value('row', true) === row ) return;
+						object.set_breakpoint_property('row', row);
+						changed = true;
+					});
+				}
+				if ( model.get_breakpoint_property_value('row', true) !== row ) {
+					model.set_breakpoint_property('row', row);
+					changed = true;
+				}
+			});
+		}
+
+		// Read each next line after applying the previous one, so small offsets cannot accumulate.
+		while ( true ) {
+			var heads = [];
+			_.each(columns, function (column, index) {
+				var element = column.elements[column.index];
+				if ( !element ) return;
+				var $el = $(element), offset = $el.offset(), height = $el.outerHeight();
+				heads.push({$el: $el, column: index, top: offset.top, height: height, bottom: offset.top + height});
+			});
+			if ( !heads.length ) break;
+			var first_top = _.min(heads, function (head) { return head.top; }).top,
+				line = _.filter(heads, function (head) { return head.top - first_top <= tolerance; }),
+				pending = _.sortBy(line, function (head) { return -head.height; });
+			while ( pending.length ) {
+				var anchor = pending.shift(), band = [anchor], remaining = [],
+					min_bottom = anchor.bottom, max_bottom = anchor.bottom;
+				_.each(pending, function (head) {
+					if ( anchor.height - head.height <= tolerance &&
+						Math.max(max_bottom, head.bottom) - Math.min(min_bottom, head.bottom) <= tolerance ) {
+						band.push(head);
+						min_bottom = Math.min(min_bottom, head.bottom);
+						max_bottom = Math.max(max_bottom, head.bottom);
+					}
+					else remaining.push(head);
+				});
+				pending = remaining;
+				var run = [], previous = false;
+				_.each(_.sortBy(band, 'column'), function (head) {
+					if ( previous && (head.column !== previous.column + 1 ||
+						Math.abs(columns[previous.column].$el.offset().left + columns[previous.column].$el.outerWidth() -
+							columns[head.column].$el.offset().left) > 1) ) {
+						align(run);
+						run = [];
+					}
+					run.push(head);
+					previous = head;
+				});
+				align(run);
+			}
+			_.each(line, function (head) { columns[head.column].index++; });
+		}
+		if ( changed ) ed.update_position_data($container);
+		return changed;
+	},
+
 	/**
 	 * Normalize elements and wrappers
 	 */
@@ -671,9 +772,9 @@ var GridEditor = {
 		_.each(wraps, function(wrap){
 			var $wrap_els= wrap.$el.find(ed.module_selector_direct + ', ' + ed.object_selector_direct),
 				region = ed.get_region(wrap.$el.closest('.upfront-region')),
-				$parent_group = wrap.$el.closest('.upfront-objects_container').length == 0 ? wrap.$el.closest('.upfront-module-group') : false,
+				$parent_group = wrap.$el.closest('.upfront-objects_container').length == 0 ? wrap.$el.closest('.upfront-module-group, .upfront-layout-group') : false,
 				is_parent_group = ( $parent_group !== false && $parent_group.length > 0 ),
-				group = is_parent_group ? ed.get_el($parent_group) : false,
+				group = is_parent_group ? (ed.get_el($parent_group) || ed.get_position($parent_group)) : false,
 				$object_group = !is_parent_group ? wrap.$el.closest('.upfront-object-group') : false,
 				is_object = ( $object_group !== false && $object_group.length > 0 ),
 				object_group = is_object ? ed.get_el($object_group) : false,
@@ -903,7 +1004,7 @@ var GridEditor = {
 			$regions = $layout.find('.upfront-region').not('.upfront-region-locked'),
 			$region = $containment.closest('.upfront-region'),
 			region_name = $region.data('name'),
-			$group = $containment.closest('.upfront-module-group'),
+			$group = $containment.closest('.upfront-module-group, .upfront-layout-group'),
 			group_id = $group.length > 0 ? $group.attr('id') : false
 		;
 		// If region isn't shadow, we ignore not-visible elements
@@ -912,7 +1013,7 @@ var GridEditor = {
 			$els = $wraps.find(ed.el_selector_direct);
 		}
 		else {
-			$els = $containment.find('> .upfront-module-view > .upfront-module');
+			$els = $containment.find('> .upfront-module-view > .upfront-module').add($wraps.find(ed.module_selector_direct));
 		}
 		ed.els = _.map($els, ed.get_position ); // Generate elements position data
 		_.each(ed.els, function(el){
@@ -1040,9 +1141,10 @@ var GridEditor = {
 	 * @param {Object} model
 	 */
 	create_resizable: function(view, model){
+		if (model.get_property_value_by_name('layout_group')) return;
 		var app = this,
 			ed = Upfront.Behaviors.GridEditor,
-			is_group = view.$el.hasClass('upfront-module-group'),
+			is_group = view.$el.is('.upfront-module-group, .upfront-layout-group'),
 			is_object = view.$el.hasClass('upfront-object-view'),
 			$me = is_group ? view.$el : view.$el.find('>.upfront-editable_entity'),
 			is_parent_group = ( typeof view.group_view != 'undefined' ),
@@ -1307,6 +1409,7 @@ var GridEditor = {
 
 				view.trigger('entity:resize_stop', {row: rsz_row, col: rsz_col, height: rsz_row*ed.baseline, width: rsz_col*ed.col_size, axis: axis}, view, view.model);
 				Upfront.Events.trigger("entity:resize_stop", view, view.model, ui);
+				ed.align_neighbor_edges($me);
 				Upfront.Events.trigger("entity:resized", view, view.model);
 			}
 		});
@@ -1402,6 +1505,7 @@ var GridEditor = {
 		}
 
 		view.trigger('entity:resize_stop', {row: row, col: col}, view, view.model);
+		ed.align_neighbor_edges($me);
 		Upfront.Events.trigger("entity:resized", view, view.model);
 		return true;
 	},
@@ -1519,7 +1623,7 @@ var GridEditor = {
 				also_model = false;
 				also_view = false;
 				also_is_spacer = false;
-				has_group = ( $me.find('> .upfront-module-group').length > 0 );
+				has_group = ( $me.find('> .upfront-module-group, > .upfront-layout-group').length > 0 );
 				max_col = me.col;
 				min_col = ed.min_col;
 				also_min_col = ed.min_col;
@@ -1556,7 +1660,7 @@ var GridEditor = {
 					if ( !child_view ) return;
 					child_els.push({
 						view: child_view,
-						is_group: !is_object ? $(this).hasClass('upfront-module-group') : false,
+						is_group: !is_object ? $(this).is('.upfront-module-group, .upfront-layout-group') : false,
 						el: ed.get_el($(this))
 					});
 				});
@@ -1595,7 +1699,7 @@ var GridEditor = {
 				$('body').append($resize);
 				also_child_els = [];
 				if ( $also_resize && $also_resize.length ) {
-					also_has_group = ( $also_resize.find('> .upfront-module-group').length > 0 );
+					also_has_group = ( $also_resize.find('> .upfront-module-group, > .upfront-layout-group').length > 0 );
 
 					$also_resize.find(ed.el_selector_direct).each(function () {
 						var child_model = modules.get_by_element_id($(this).attr('id')),
@@ -1604,7 +1708,7 @@ var GridEditor = {
 						if ( !child_view ) return;
 						also_child_els.push({
 							view: child_view,
-							is_group: !is_object ? $(this).hasClass('upfront-module-group') : false,
+							is_group: !is_object ? $(this).is('.upfront-module-group, .upfront-layout-group') : false,
 							el: ed.get_el($(this))
 						});
 					});
@@ -1698,6 +1802,8 @@ var GridEditor = {
 				_.each(also_child_els, function (child) {
 					child.view.trigger('entity:resize_start', {row: child.el.row, col: child.el.col, height: child.el.height, width: child.el.width, axis: ( axis == 'w' ? 'e' : 'w' )}, child.view, child.view.model);
 				});
+
+				ed.align_neighbor_edges($me);
 
 				// Trigger main event
 				view.trigger('entity:wrapper:resize_start', {row: me.row, col: me.col, height: me.height, width: me.width, axis: axis}, view, view.model);
@@ -1965,6 +2071,7 @@ var GridEditor = {
 	 * @param {Object} model
 	 */
 	create_draggable: function (view, model) {
+		if (model.get_property_value_by_name('layout_group')) return;
 		var ed = Upfront.Behaviors.GridEditor;
 		if ( ed.drag_instances[view.cid] ) {
 			// Instance already there, run setup again

@@ -67,6 +67,30 @@
 .upfront-icon-element-undefined:before {
 	background-position: -39px -176px;
 }
+.upfront-ui .upfront-icon-element-group:before {
+	background: none;
+	content: "\f509";
+	font-family: dashicons;
+	font-size: 24px;
+	line-height: 24px;
+}
+.upfront-ui .upfront-icon-region-global-group:before,
+.upfront-ui .upfront-icon-region-unlink:before {
+	background: none;
+	font-family: dashicons;
+	font-size: 18px;
+	font-style: normal;
+	line-height: 24px;
+	width: 24px;
+	height: 24px;
+	text-align: center;
+}
+.upfront-ui .upfront-icon-region-global-group:before {
+	content: "\f319";
+}
+.upfront-ui .upfront-icon-region-unlink:before {
+	content: "\f225";
+}
 .upfront-icon-element-text:before {
 	background-position: -39px -40px;
 }

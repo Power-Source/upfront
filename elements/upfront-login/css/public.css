@@ -1,39 +1,63 @@
 /* GENERAL FORM STYLE 
 	 ================== */
 	 
-.upfront_login-block .upfront_login-form {
-	padding: 10px;
+.upfront_login .upfront_login-form {
+	padding: 20px;
+	background: #fff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	color: #0f172a;
+	font-family: inherit;
+	box-sizing: border-box;
 }	 
 
-.upfront_login-form form input {
-	height:40px;
+.upfront_login-form form input:not([type="checkbox"]) {
+	min-height: 44px;
 	background-color: #fff;
-	padding:0 10px;
+	padding: 10px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	font: inherit;
+	line-height: 1.5;
+	color: inherit;
 }
-.upfront_login-form form input:hover, .upfront_login-form form input:focus { 
-	border-color: #aec4d8;
-	outline:none;
+.upfront_login-form form input:not(.upfront-input-labels):hover {
+	border-color: #94a3b8;
+}
+.upfront_login-form form input:focus-visible,
+.upfront_login-trigger:focus-visible,
+.upfront-output-upfront-login_element a:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 3px;
 }
 .upfront_login-form form input[type="submit"] {
-	background-color: #1b7bd7;
+	background-color: #2563eb;
 	color: #fff;
 	width: 100%;
 	text-align: center;
-	font:16px/2.2 Arial;
-	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.5;
+	border-color: transparent;
+	cursor: pointer;
 }
 .upfront_login-form form input[type="submit"]:hover {
-	background-color: #1770c5;
+	background-color: #1d4ed8;
 }
 .upfront_login-form form input[type="checkbox"]{
-	height:20px;
-	position: relative;
-	top: 3px;
+	min-height: 0;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: #2563eb;
 }
 /*.upfront_login-form form label, .upfront_login-form p { color:#6486a6; }*/
 .upfront_login-form p { margin-bottom: 0; text-align: center; }
 .upfront_login-form p span { display: block; }
-.upfront_login-form p a { color:#1b7bd7; }
+.upfront_login-form p a { color: #2563eb; text-underline-offset: 3px; }
+.upfront_login-form .login-lostpassword { font-size: 13px; line-height: 1.5; }
+.upfront_login-form .login-lostpassword small { font-size: inherit; }
+.upfront-output-upfront-login_element a.logout_link { color: #2563eb; text-underline-offset: 3px; }
 
 
 /* HOVER FORM 
@@ -50,7 +74,8 @@
 .upfront_login.upfront_login-click .upfront_login-form-wrapper { 
 	position: absolute;
 	z-index: 1;
-	width:210px;
+	width:280px;
+	max-width: calc(100vw - 32px);
 	top: 0;
 	left: 0;
 }
@@ -65,14 +90,13 @@
 .upfront_login.upfront_login-click .upfront_login-form {
 	position: relative;
 	display: block;
-	background-color: rgb(232, 232, 232);
-	border-radius: 3px;
+	background-color: #fff;
+	border-radius: 12px;
 	cursor: default;
-	border:none;
+	border: 1px solid #e2e8f0;
 	top:35px;
 	left:0;
-	padding:15px;
-	padding-bottom: 5px;
+	padding: 20px;
 }
 
 /* triangular tooltip */
@@ -103,10 +127,16 @@
 
 /* login trigger default styles */
 .upfront_login-trigger {
-	font: 15px/1 Arial;
-	color: #000;
-	padding:10px;
-	background: #e8e8e8;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1;
+	color: #0f172a;
+	padding: 9px 14px;
+	background: #fff;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	cursor: pointer;
 }
 
 /* css animation */
@@ -165,9 +195,9 @@
 	animation-name: fadeInDown;
 }
 
-div.upfront-output-upfront-login_element form#loginform input:not([type=checkbox]) {
+div.upfront-output-upfront-login_element form#loginform input:not([type=checkbox]):not(.upfront-input-labels) {
   width: 100%;
-  padding:0 10px;
+  padding: 10px 12px;
   box-sizing: border-box;
 }
 
@@ -177,19 +207,25 @@ div.upfront-output-upfront-login_element form#loginform input.upfront-input-labe
 
 div.upfront-output-upfront-login_element form#loginform p {
   text-align:left;
-  line-height: 1.2;
-  margin-bottom: 10px;
+  line-height: 1.5;
+  margin-bottom: 14px;
 }
 
 div.upfront-output-upfront-login_element form#loginform label {
 	margin-bottom:0.3em;
 	display: inline-block;
-	font-weight: 100;
+	font-weight: 500;
+	font-size: 14px;
+}
+div.upfront-output-upfront-login_element form#loginform .login-remember label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
 }
 div.upfront-output-upfront-login_element form#loginform label:not(.uf-click-to-edit-text) {
 	cursor: pointer;
 }
-input#rememberme {
+.upfront_login-form input#rememberme {
   width:18px;
   height:18px;  
 }
