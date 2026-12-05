@@ -201,6 +201,10 @@ DragDrop.prototype = {
 
 		clearTimeout(this._t);
 		clearTimeout(this._focus_t);
+		// Commit the target under the final pointer, not a pending drag timer.
+		this.update_drop_timeout();
+		clearTimeout(this._focus_t);
+		this.update_siblings_position();
 
 		if ( !this.drop.is_me ) {
 			this.render_drop();
@@ -1153,6 +1157,7 @@ DragDrop.prototype = {
 
 		//adjust_bottom = false;
 		adjust_bottom = true;
+		this.update_drop_preview();
 
 		if ( ed.show_debug_element ){
 			$('#upfront-compare-area').css({
@@ -1165,6 +1170,27 @@ DragDrop.prototype = {
 				'('+this.compare_area.top+','+this.compare_area.bottom+')'
 			);
 		}
+	},
+
+	update_drop_preview: function () {
+		var labels = Upfront.Settings.l10n.global.behaviors,
+			drop = this.drop,
+			action = drop.is_me ? labels.drop_current :
+				(drop.type === 'inside' ? labels.drop_inside :
+					(drop.insert[0] === 'before' ? labels.drop_before : labels.drop_after)),
+			target = this.is_parent_group || this.is_object ? labels.drop_group :
+				labels.drop_region.replace('%s', this.current_region_model.get('title') || this.current_region.region),
+			description = target + ' · ' + action + ' · ' + labels.drop_columns.replace('%d', this.drop_col),
+			$preview = $('#upfront-drop-preview');
+		if (!$preview.length) {
+			$preview = $('<div id="upfront-drop-preview" class="upfront-ui" role="status" aria-live="polite">').appendTo('body');
+		}
+		if ($preview.text() !== description) $preview.text(description);
+		$('.upfront-drop-use').attr({'aria-label': description, 'data-drop-columns': this.drop_col});
+		$preview.css({
+			left: Math.max(8, Math.min(this.event.pageX - $(window).scrollLeft() + 16, $(window).width() - $preview.outerWidth() - 8)),
+			top: Math.max(8, Math.min(this.event.pageY - $(window).scrollTop() + 20, $(window).height() - $preview.outerHeight() - 8))
+		});
 	},
 
 	/**
@@ -1691,6 +1717,7 @@ DragDrop.prototype = {
 
 	clean_elements: function () {
 		$('.upfront-drop').remove();
+		$('#upfront-drop-preview').remove();
 		$('.upfront-drop-view').remove();
 		$('#upfront-compare-area').remove();
 		if ( this.$wrap_move && this.$wrap_move.length > 0 ) this.$wrap_move.remove();

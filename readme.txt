@@ -41,6 +41,14 @@ OpenFreeMap funktioniert mit Koordinaten ohne Schlüssel; für die Adresssuche m
 
 == ChangeLog ==
 
+= 1.4.2 =
+* Verbesserung: Umschalt-Klick wählt Elemente auch über ihren Inhalten aus und wieder ab; eine kompakte Aktionsleiste bietet „Gruppieren“ und „Auswahl aufheben“. Aktive Textbearbeitung und Eingabefelder bleiben davon ausgenommen.
+* Fix: Gruppen behalten die ursprüngliche Modulreihenfolge. Auswahllücken werden vor dem Gruppieren gekennzeichnet, statt dazwischenliegende Elemente unbemerkt zu verschieben.
+* Neu: „Gruppe duplizieren“ im vorhandenen Gruppenmenü kopiert die komplette Baugruppe mit eigenen Element- und Wrapper-IDs; Inhalte, Rasteranordnung und Preset-Zuordnungen bleiben erhalten.
+* Verbesserung: Die vorhandene „Fertig“-Aktion für Gruppen ist per Tastatur bedienbar; die gewohnte Elementbearbeitung bleibt unverändert.
+* Fix: Beim Loslassen wird das letzte Drop-Ziel einschließlich der benachbarten Elemente berechnet. Die Drop-Rückmeldung zeigt Zielregion beziehungsweise Gruppe, Einfügeposition und native Spaltenbreite.
+* Fix: Die Passwortstärke-Bibliothek wird im Editor über RequireJS geladen, damit ihr anonymes AMD-Modul keinen Konflikt beim Editorstart auslöst.
+
 = 1.4.1 =
 * Fix: Anführungszeichen und Sonderzeichen in Editorfeldwerten bleiben beim erneuten Öffnen der Einstellungen erhalten.
 * Neu: Registrierte Plugin-Elemente werden beim Editorstart mitgeladen und können den Plugin-Tab sowie eigene CSS-Selektoren und Typbezeichnungen nutzen.

@@ -1,6 +1,15 @@
 Change Log
 ==========
 
+1.4.2 - 2026-12-05
+-------------------------------------------------------------------------------
+- Improvement: Shift-click selects and deselects elements through their contents; a compact toolbar provides grouping and clearing the selection. Active text editing and form fields remain unaffected.
+- Fix: Grouping preserves the original module order. Gaps in the selection are identified before grouping instead of silently moving intervening elements.
+- New: “Duplicate group” in the existing group menu copies the complete assembly with independent element and wrapper IDs, preserving content, grid arrangement, and preset assignments.
+- Improvement: The existing group “Done” action is keyboard-accessible; normal element editing remains unchanged.
+- Fix: Releasing a drag calculates the final drop target and neighboring elements. Drop feedback identifies the target region or group, insertion position, and native column width.
+- Fix: The editor loads the password-strength library through RequireJS, preventing its anonymous AMD module from conflicting with editor startup.
+
 1.4.1 - 2026-12-04
 -------------------------------------------------------------------------------
 - Fix: Quotes and special characters in editor field values are preserved when reopening settings.

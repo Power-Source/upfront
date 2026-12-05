@@ -311,6 +311,12 @@ div#page .upfront-object.upfront-image .swap-image-overlay p:before,
 .upfront-module-group .upfront-icon.upfront-icon-region-ungroup:before {
 	background-position: -442px -71px;
 }
+.upfront-module-group .upfront-icon.upfront-icon-region-clone:before {
+	background-image: none;
+	content: "\f105";
+	font: 18px/28px dashicons;
+	text-align: center;
+}
 
 /* Slider inline panel icons */
 

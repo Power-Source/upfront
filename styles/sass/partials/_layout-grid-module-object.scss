@@ -297,6 +297,46 @@
 	z-index: 5;
 }
 
+#upfront-selection-toolbar button {
+	border: 1px solid #ccc;
+	border-radius: 1px;
+	background: #fff;
+	color: #212121;
+	padding: 5px 9px;
+	font: inherit;
+	cursor: pointer;
+	white-space: nowrap;
+}
+#upfront-selection-toolbar button:focus-visible {
+	outline: 3px solid #f2b530;
+	outline-offset: 2px;
+}
+#upfront-selection-toolbar {
+	position: fixed;
+	right: 16px;
+	bottom: 24px;
+	z-index: 1999999;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	max-width: calc(100vw - 300px);
+	padding: 8px;
+	border: 1px solid #ccc;
+	border-radius: 1px;
+	background: #fff;
+	color: #212121;
+	box-shadow: 0 1px 2px #e2e2e2;
+	font: 11px/1.5 'Open Sans', sans-serif;
+}
+#upfront-selection-toolbar [role="status"] {
+	flex: 1 1 220px;
+}
+#upfront-selection-toolbar button:disabled {
+	opacity: .55;
+	cursor: default;
+}
+
 .upfront-module {
 	position: relative;
 	z-index: 2;
@@ -595,6 +635,7 @@ body.upfront-disable-selection * {
 	right: auto;
 	display: block;
 	z-index: 10;
+	pointer-events: none;
 }
 .upfront-wrapper-module-group-on-edit .upfront-selected-border,
 .upfront-module-group-active > .upfront-selected-border {

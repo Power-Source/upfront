@@ -179,6 +179,11 @@ var LayoutEditor = {
 				ed._debug_manual_mergeable('start ignored: non-left button (' + button + ')', 'warn');
 				return;
 			}
+			if (ed._get_shift_selection_target(ev).length) {
+				ev.preventDefault();
+				ev.stopImmediatePropagation();
+				return;
+			}
 			if ($target.closest(cancel).length) {
 				ed._debug_manual_mergeable('start blocked by cancel selector on ' + (target && target.className ? target.className : target.tagName), 'warn');
 				return;
@@ -309,7 +314,15 @@ var LayoutEditor = {
 		};
 
 		entry._manualDownType = 'mouse';
+		entry._manualClick = function (ev) {
+			var $module = ed._get_shift_selection_target(ev);
+			if (!$module.length) return;
+			ev.preventDefault();
+			ev.stopImmediatePropagation();
+			ed.toggle_selection($module);
+		};
 		view.el.addEventListener('mousedown', entry._manualStart, true);
+		view.el.addEventListener('click', entry._manualClick, true);
 		window.addEventListener('mousemove', entry._manualMove, true);
 		window.addEventListener('mouseup', entry._manualEnd, true);
 
@@ -321,6 +334,7 @@ var LayoutEditor = {
 
 		if (entry._manualDownType === 'mouse') {
 			entry.view.el.removeEventListener('mousedown', entry._manualStart, true);
+			entry.view.el.removeEventListener('click', entry._manualClick, true);
 			window.removeEventListener('mousemove', entry._manualMove, true);
 			window.removeEventListener('mouseup', entry._manualEnd, true);
 		}
@@ -331,6 +345,7 @@ var LayoutEditor = {
 		this._clear_debug_manual_mergeable();
 		$('body').removeClass('upfront-disable-selection');
 		entry._manualStart = null;
+		entry._manualClick = null;
 		entry._manualMove = null;
 		entry._manualEnd = null;
 		entry._manualDownType = null;
@@ -373,8 +388,50 @@ var LayoutEditor = {
 		this.mergeable_selectors = [];
 	},
 
+	_get_shift_selection_target: function (event) {
+		var $target = $(event.target),
+			$module = $target.closest('.upfront-module');
+		if (!event.shiftKey || !Upfront.Application.user_can_modify_layout()) return $();
+		if ($('#element-settings-sidebar').html() || $('#settings').html()) return $();
+		if ($target.closest('.upfront-ui, .upfront-entity_meta, input, textarea, select, button, [contenteditable="true"]').length) return $();
+		if ($module.closest('.upfront-module-group').length || $module.is('.upfront-module-spacer, .upfront-module-disabled-all')) return $();
+		return $module;
+	},
+
+	toggle_selection: function ($module) {
+		var ed = this,
+			$region = $module.closest('.upfront-region'),
+			current = Upfront.data.currentEntity,
+			$current = current ? current.$el.closest('.upfront-module') : $();
+		if (!$module.length || !$region.length) return;
+		if (ed.selection.length && $(ed.selection[0]).closest('.upfront-region')[0] !== $region[0]) {
+			ed.remove_selections();
+		}
+		if ($module.hasClass('upfront-ui-selected')) {
+			ed._remove_selection($module[0]);
+		}
+		else {
+			if (!ed.selection.length && $current.length && !$current.closest('.upfront-module-group').length &&
+				!$current.hasClass('upfront-module-spacer') && $current.closest('.upfront-region')[0] === $region[0]) {
+				ed._add_selection($current[0]);
+			}
+			if (!ed.selection.length) ed._add_selection($module[0]);
+			else ed._add_selections($module,
+				$region.find('.upfront-module').not('.upfront-ui-selected, .upfront-module-parent-group'),
+				$region.find('.upfront-module-group'));
+		}
+		if (current) {
+			current.trigger('deactivated');
+			current.$el.removeClass('upfront-active_entity');
+			Upfront.Events.trigger('entity:deactivated');
+			Upfront.data.currentEntity = false;
+		}
+		ed._update_selection_outline();
+		ed.parse_selections();
+	},
+
 	parse_selections: function () {
-		$('.upfront-module-group-group').remove();
+		$('#upfront-selection-toolbar').remove();
 		if ( !$(".upfront-ui-selected").length )
 			return false;
 
@@ -387,61 +444,25 @@ var LayoutEditor = {
 			region = regions.get_by_name($region.data('name')),
 			region_modules = (region ? region.get("modules") : false),
 			region_wrappers = (region ? region.get("wrappers") : false),
-			unselect = function(){
-				$(this).find('.upfront-selected-border').remove();
-				$(this).removeClass('upfront-ui-selected ui-selected');
-			},
 			$selected = $('.upfront-ui-selected').not('.upfront-module-spacer, .upfront-object-spacer');
 
 		$('.upfront-ui-selected.upfront-module-spacer, .upfront-ui-selected.upfront-object-spacer').each(function(){
 			ed._remove_selection(this);
 		});
-		if ($selected.length < 2){
-			$selected.each(function(){
-				ed._remove_selection(this);
-			});
-			$('#upfront-group-selection').remove();
-			$('.upfront-module-group-group').remove();
-			return false;
-		}
-		var $group = $('<div class="upfront-module-group-toggle upfront-module-group-group">' + Upfront.Settings.l10n.global.behaviors.group + '</div>'),
-			sel_top = sel_left = sel_right = sel_bottom = false,
-			wrap_top = wrap_left = wrap_right = wrap_bottom = false,
-			group_top = group_left = 0;
-		$('body').append($group);
-		$selected.each(function(){
-			var off = $(this).offset(),
-				width = $(this).outerWidth(),
-				height = $(this).outerHeight(),
-				$wrap = $(this).closest('.upfront-wrapper'),
-				wrap_off = $wrap.offset(),
-				wrap_width = $wrap.outerWidth(),
-				wrap_height = $wrap.outerHeight()
-			;
-			off.right = off.left + width;
-			off.bottom = off.top + height;
-			sel_top = ( sel_top === false || off.top < sel_top ) ? off.top : sel_top;
-			sel_bottom = ( sel_bottom === false || off.bottom > sel_bottom ) ? off.bottom : sel_bottom;
-			sel_left = ( sel_left === false || off.left < sel_left ) ? off.left : sel_left;
-			sel_right = ( sel_right === false || off.right > sel_right ) ? off.right : sel_right;
-			if (typeof wrap_off === 'undefined') return;
-			wrap_off.right = wrap_off.left + wrap_width;
-			wrap_off.bottom = wrap_off.top + wrap_height;
-			wrap_top = ( wrap_top === false || wrap_off.top < wrap_top ) ? wrap_off.top : wrap_top;
-			wrap_bottom = ( wrap_bottom === false || wrap_off.bottom > wrap_bottom ) ? wrap_off.bottom : wrap_bottom;
-			wrap_left = ( wrap_left === false || wrap_off.left < wrap_left ) ? wrap_off.left : wrap_left;
-			wrap_right = ( wrap_right === false || wrap_off.right > wrap_right ) ? wrap_off.right : wrap_right;
-		});
-		group_top = sel_top + Math.round( (sel_bottom-sel_top)/2 ) - Math.round( $group.outerHeight()/2 );
-		group_left = sel_left + Math.round( (sel_right-sel_left)/2 ) - Math.round( $group.outerWidth()/2 );
-		$group.css({
-			position: 'absolute',
-			zIndex: 999999,
-			top: group_top,
-			left: group_left
-		});
-		setTimeout(function(){ ed.selecting = false; }, 1000);
-		$group.on('mousedown', function (e) {
+		var labels = Upfront.Settings.l10n.global.behaviors,
+			$toolbar = $('<div id="upfront-selection-toolbar" class="upfront-ui" role="toolbar">').attr('aria-label', labels.selection_actions),
+			$status = $('<span role="status" aria-live="polite">'),
+			$group = $('<button type="button" class="upfront-module-group-group">').text(labels.group_selection),
+			$clear = $('<button type="button">').text(labels.clear_selection),
+			$unselected = $region.find('.upfront-module').not('.upfront-ui-selected, .upfront-module-parent-group, .upfront-module-spacer').add($region.find('.upfront-module-group')),
+			has_gap = ed._find_affected_el($unselected, ed._get_group_position($selected).element) !== false;
+		$status.text(($selected.length === 1 ? labels.selection_single : labels.selection_count.replace('%d', $selected.length)) + ' · ' + (has_gap ? labels.selection_gap : labels.selection_hint));
+		$group.prop('disabled', $selected.length < 2 || has_gap);
+		$toolbar.append($status, $group, $clear).appendTo('body');
+		$toolbar.on('mousedown click', function (event) { event.stopPropagation(); });
+		$clear.on('click', function () { ed.remove_selections(); });
+		ed.selecting = false;
+		$group.on('click', function (e) {
 			if (e.preventDefault) e.preventDefault();
 			if (e.stopImmediatePropagation) e.stopImmediatePropagation();
 			if (e.stopPropagation) e.stopPropagation();
@@ -457,9 +478,7 @@ var LayoutEditor = {
 			});
 			var breakpoint = Upfront.Views.breakpoints_storage.get_breakpoints().get_active().toJSON(),
 				grid_ed = Upfront.Behaviors.GridEditor,
-				$grid_layout = $selected.first().closest('.upfront-grid-layout'),
 				first_module_view = false,
-				max_col = Math.round((wrap_right-wrap_left)/grid_ed.get_column_size($grid_layout)),
 				lines = grid_ed.parse_modules_to_lines(region_modules, region_wrappers, breakpoint.id, breakpoint.columns),
 				group_lines = [],
 				prev_group_lines = [],
@@ -587,9 +606,10 @@ var LayoutEditor = {
 				}
 			});
 			if (!group_lines.length) {
-				$('.upfront-module-group-group').remove();
+				ed.remove_selections();
 				return false;
 			}
+			ed.create_undo();
 			grid_ed.start(first_module_view, first_module_view.model);
 
 			// Group only selected modules; split leftovers only when there are no adjacent wrappers.
@@ -600,9 +620,7 @@ var LayoutEditor = {
 			grid_ed.update_position_data($region.find('.upfront-editable_entities_container:first'));
 			grid_ed.update_wrappers(region);
 
-			$('.upfront-module-group-group').remove();
-			$('#upfront-group-selection').remove();
-			ed.selection = [];
+			ed.remove_selections();
 			return false;
 		});
 	},
@@ -623,6 +641,7 @@ var LayoutEditor = {
 			group_modules = group.get('modules'),
 			group_wrappers = group.get('wrappers'),
 			group_module_items = [],
+			module_order = region_modules.map(function (module) { return module.cid; }),
 			group_wrapper = false,
 			group_wrapper_id = false,
 			group_col = 0,
@@ -656,7 +675,7 @@ var LayoutEditor = {
 				new_wrapper.replace_class(grid_ed.grid['class'] + w.col);
 				group_wrappers.add(new_wrapper);
 				_.each(w.modules, function (m, mi) {
-					var index = region_modules.indexOf(m.model),
+					var index = module_order.indexOf(m.model.cid),
 						view = Upfront.data.module_views[m.model.cid]
 					;
 					if ( add_index === false ) {
@@ -763,6 +782,77 @@ var LayoutEditor = {
 			});
 		group.add_to(region_modules, add_index);
 		Upfront.Events.trigger("entity:module_group:group", group, region);
+	},
+
+	_prepare_group_copy: function (data) {
+		var copy = Upfront.Util.model_to_json(data),
+			ids = Object.create(null);
+		function collect(node) {
+			if (!node || typeof node !== 'object') return;
+			_.each(node.properties, function (property) {
+				if (!property.value || !/^(element_id|wrapper_id|anchor)$/.test(property.name)) return;
+				if (!ids[property.value]) {
+					ids[property.value] = Upfront.Util.get_unique_id(property.name === 'wrapper_id' ? 'wrapper' :
+						(property.name === 'anchor' ? property.value : (node.modules ? 'module-group' : (node.objects ? 'module' : 'object'))));
+				}
+			});
+			_.each(['modules', 'objects', 'wrappers'], function (key) { _.each(node[key], collect); });
+		}
+		collect(copy);
+		var references = new RegExp('([#.])(' + _.keys(ids).map(Upfront.Util.preg_quote).join('|') + ')(?=$|[^A-Za-z0-9_-])', 'g');
+		function remap(value, key) {
+			if (typeof value === 'string') {
+				if (/^(element_id|wrapper_id|anchor)$/.test(key)) return ids[value] || value;
+				if (/^(href|link|url)$/.test(key)) {
+					value = value.replace(/#([^#]+)$/, function (fragment, id) { return ids[id] ? '#' + ids[id] : fragment; });
+				}
+				if (/css|style/i.test(key)) value = value.replace(references, function (match, prefix, id) { return prefix + ids[id]; });
+				return value.replace(/\b(id|for|class|href|aria-labelledby|aria-describedby)=(["'])(.*?)\2/g, function (match, attribute, quote, content) {
+					var replacement = attribute === 'href'
+						? content.replace(/#([^#]+)$/, function (fragment, id) { return ids[id] ? '#' + ids[id] : fragment; })
+						: content.split(/\s+/).map(function (id) { return ids[id] || id; }).join(' ');
+					return attribute + '=' + quote + replacement + quote;
+				});
+			}
+			if (!value || typeof value !== 'object') return value;
+			if (value.name === 'class' && typeof value.value === 'string') {
+				value.value = value.value.split(/\s+/).map(function (id) { return ids[id] || id; }).join(' ');
+				return value;
+			}
+			_.each(value, function (child, name) {
+				if (name !== 'name') value[name] = remap(child, name === 'value' ? value.name : name);
+			});
+			return value;
+		}
+		return remap(copy, '');
+	},
+
+	duplicate_group: function (view) {
+		if (!Upfront.Application.user_can_modify_layout()) return false;
+		var parent = view.group_view ? view.group_view.model : view.region,
+			modules = parent.get('modules'),
+			wrappers = parent.get('wrappers'),
+			wrapper = wrappers.get_by_wrapper_id(view.model.get_wrapper_id());
+		if (!wrapper) {
+			Upfront.Util.log('Cannot duplicate group without its native wrapper.');
+			Upfront.Views.Editor.notify(Upfront.Settings.l10n.global.behaviors.group_copy_error);
+			return false;
+		}
+		var data = this._prepare_group_copy({modules: [view.model], wrappers: [wrapper]}),
+			group = new Upfront.Models.ModuleGroup(data.modules[0]),
+			group_wrapper = new Upfront.Models.Wrapper(data.wrappers[0]),
+			index = modules.indexOf(view.model);
+		modules.each(function (module, position) {
+			if (module.get_wrapper_id() === wrapper.get_wrapper_id()) index = Math.max(index, position);
+		});
+		this.create_undo();
+		this.remove_selections();
+		group_wrapper.add_class('clr');
+		group_wrapper.add_to(wrappers, wrappers.indexOf(wrapper) + 1);
+		group.add_to(modules, index + 1);
+		view.parent_view.apply_flexbox_clear();
+		this.refresh_mergeable();
+		return group;
 	},
 
 	_do_combine: function (lines, region) {
@@ -924,6 +1014,10 @@ var LayoutEditor = {
 		var $selection = $('#upfront-group-selection'),
 			group = this._get_group_position($(this.selection));
 
+		if (!this.selection.length) {
+			$selection.remove();
+			return;
+		}
 		if ( !$selection.length ){
 			$selection = $('<div id="upfront-group-selection" />');
 			$selection.appendTo('body');
@@ -992,15 +1086,16 @@ var LayoutEditor = {
 
 	remove_selections: function () {
 		var ed = Upfront.Behaviors.LayoutEditor;
-		$('.upfront-ui-selected').each(function(){
+		$(ed.selection).add('.upfront-ui-selected').each(function(){
 			ed._remove_selection(this);
 		});
+		ed.selection = [];
 		ed._update_selection_outline();
-		$('.upfront-module-group-group').remove();
+		$('#upfront-selection-toolbar').remove();
 	},
 
 	create_undo: function () {
-		this.layout.store_undo_state();
+		Upfront.Application.layout.store_undo_state();
 	},
 	apply_history_change: function () {
 		var regions = Upfront.Application.layout.get("regions"),
