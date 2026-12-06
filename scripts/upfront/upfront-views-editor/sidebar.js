@@ -26,6 +26,27 @@
 		CommandSavePost,
 		perfectScrollbar
     ) {
+        var Command_TouchSelection = Commands.Command.extend({
+            className: 'command-touch-selection',
+            render: function () {
+                var button = $('<button type="button" class="sidebar-commands-small-button upfront-selection-mode-toggle"></button>')
+                    .text(l10n.selection_mode_grouping)
+                    .attr('title', l10n.selection_mode_hint);
+                this.$el.empty().append(button);
+                this.stopListening(Upfront.Events, 'selection:mode:changed');
+                this.listenTo(Upfront.Events, 'selection:mode:changed', this.update_selection_mode);
+                this.update_selection_mode(Upfront.Behaviors.LayoutEditor.selection_mode);
+            },
+            on_click: function (event) {
+                event.preventDefault();
+                var editor = Upfront.Behaviors.LayoutEditor;
+                editor.set_selection_mode(!editor.selection_mode);
+            },
+            update_selection_mode: function (active) {
+                this.$el.find('button').attr('aria-pressed', active ? 'true' : 'false').toggleClass('active', !!active);
+            }
+        });
+
         var SidebarCommands_Control = Commands.Commands.extend({
             className: function() {
                 var className = "sidebar-commands sidebar-commands-control";
@@ -36,6 +57,7 @@
                 return className;
             },
             initialize: function () {
+                var touch_added = false;
                 if (Upfront.Application.user_can_modify_layout()) {
 										if ( false === Upfront.plugins.isForbiddenByPlugin('show undo redo and responsive commands') ) {
                         this.commands = _([
@@ -44,8 +66,10 @@
                         ]);
 												if (Upfront.Application.user_can("RESPONSIVE_MODE")) {
                             this.commands.push(
-                                new Commands.Command_StartResponsiveMode({model: this.model})
+                                new Commands.Command_StartResponsiveMode({model: this.model}),
+                                new Command_TouchSelection({"model": this.model})
                             );
+                            touch_added = true;
                         }
                         this.commands.push(new Commands.Command_ToggleGrid({"model": this.model}));
                     } else {
@@ -59,6 +83,9 @@
 
                 if (Upfront.Application.user_can("RESPONSIVE_MODE")) {
 									Upfront.plugins.call('insert-responsive-buttons', {commands: this.commands, model: this.model});
+                }
+                if (Upfront.Application.user_can_modify_layout() && !touch_added) {
+                    this.commands.push(new Command_TouchSelection({"model": this.model}));
                 }
 
 								Upfront.plugins.call('insert-save-buttons', {commands: this.commands, model: this.model});
@@ -215,6 +242,7 @@
 										//new Commands.Command_ResponsiveUndo({"model": this.model}),
 										//new Commands.Command_ResponsiveRedo({"model": this.model}),
 										new Commands.Command_StopResponsiveMode({"model": this.model}),
+										new Command_TouchSelection({"model": this.model}),
 										new Commands.Command_ToggleGrid({"model": this.model})
 									];
 
@@ -283,7 +311,8 @@
 										primary: new SidebarCommands_PrimaryPostType({"model": this.model}), // DEPRECATED
 										additional: false,
                     control: new SidebarCommands_Control({"model": this.model}),
-                    responsive: new SidebarCommands_Responsive({"model": this.model})
+                    responsive: new SidebarCommands_Responsive({"model": this.model}),
+                    responsive_control: false
                 };
                 this.sidebar_panels = new SidebarPanels({"model": this.model});
 
@@ -381,7 +410,10 @@
                     output.append('<div id="preventUsageOverlay"><span></span></div>');
                 } else if (is_responsive_app) {
                     // Responsvie Control
-                    var responsive_controls = new SidebarCommands_ResponsiveControl({"model": this.model});
+                    var responsive_controls = this.sidebar_commands.responsive_control;
+                    if (!responsive_controls) {
+                        responsive_controls = this.sidebar_commands.responsive_control = new SidebarCommands_ResponsiveControl({"model": this.model});
+                    }
                     responsive_controls.render();
                     output.append(responsive_controls.el);
                 }

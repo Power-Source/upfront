@@ -1,6 +1,19 @@
 Change Log
 ==========
 
+1.4.4 - 2026-12-06
+-------------------------------------------------------------------------------
+- Fix: New icon presets show their default colors in the settings; saved icon colors also apply on the frontend.
+- Fix: When dragging elements and groups from the sidebar, snapping uses the destination grid so the available width is used correctly.
+
+1.4.3 - 2026-12-05
+-------------------------------------------------------------------------------
+- Fix: The existing group action appears directly on the selection again instead of an additional group toolbar.
+- Improvement: Shift-click adds or removes individual elements; Shift-drag starts a selection marquee directly on images and buttons.
+- Improvement: The marquee selects elements by their center and ignores existing groups. The group action explains actual group overlaps or gaps.
+- Fix: Elements within a grid area can be grouped without including neighboring groups or moving elements during selection.
+- New: The Grouping button next to the responsive controls enables selection by tapping and dragging; dragging near the screen edge scrolls automatically.
+
 1.4.2 - 2026-12-05
 -------------------------------------------------------------------------------
 - New: Save global groups with custom or sequential names and reuse them from the Groups tab. Linked instances update together; Unlink creates an independent local copy.

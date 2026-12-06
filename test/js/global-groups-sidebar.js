@@ -8,14 +8,19 @@ function fixture(bootstrapping) {
 		var target = this;
 		names.split(' ').forEach(function (name) { (target.handlers[name] || (target.handlers[name] = [])).push({callback: callback, context: context}); });
 	}
-	function trigger(name) { (this.handlers[name] || []).slice().forEach(function (item) { item.callback.call(item.context); }); }
+	function trigger(name) {
+		var args = Array.prototype.slice.call(arguments, 1);
+		(this.handlers[name] || []).slice().forEach(function (item) { item.callback.apply(item.context, args); });
+	}
 	function off(context) {
 		var target = this;
 		Object.keys(this.handlers).forEach(function (name) { target.handlers[name] = target.handlers[name].filter(function (item) { return item.context !== context; }); });
 	}
 	function View(options) {
 		this.options = options || {}; this.model = this.options.model; this.cid = 'section-' + ++sequence;
-		this.$el = $('<div>'); this.el = this.$el[0]; this.handlers = {}; this.listening = [];
+		this.$el = $('<' + (this.tagName || 'div') + '>');
+		if (typeof this.className === 'string') this.$el.addClass(this.className);
+		this.el = this.$el[0]; this.handlers = {}; this.listening = [];
 		if (this.initialize) this.initialize(this.options);
 	}
 	View.extend = function (definition) {
@@ -115,7 +120,7 @@ function fixture(bootstrapping) {
 	}]);
 	panel.remove();
 	panel.$el.appendTo('#sidebar-ui'); panel.render();
-	return {window: window, $: $, panel: panel, layout: layout, pending: pending, modules: modules, wrappers: wrappers, upfront: upfront, nativeStarts: function () { return nativeStarts; }};
+	return {window: window, $: $, panel: panel, layout: layout, pending: pending, modules: modules, wrappers: wrappers, upfront: upfront, View: View, load: load, nativeStarts: function () { return nativeStarts; }};
 }
 
 function definition() {
@@ -126,6 +131,75 @@ function definition() {
 }
 
 describe('Native global-groups sidebar', function () {
+	it('keeps grouping beside responsive controls synchronized across editor modes and rerenders', function () {
+		this.timeout(10000);
+		var f = fixture(), editor = f.upfront.Behaviors.LayoutEditor, mode = 'layout',
+			Dummy = f.View.extend({render: function () {}}),
+			Command = f.View.extend({tagName: 'li', events: {click: 'on_click'}}),
+			Responsive = Command.extend({className: 'command-create-responsive-layouts', render: function () { this.$el.text('Responsive'); }}),
+			CommandList = f.View.extend({
+				render: function () { this.$el.empty(); this.commands.each(this.add_command, this); },
+				add_command: function (command) { command.remove(); command.render(); this.$el.append(command.el); }
+			}),
+			commands = {Command: Command, Commands: CommandList}, breakpoint = {handlers: {}, on: f.upfront.Events.on, off: f.upfront.Events.off},
+			Sidebar, sidebar, control, toggle, button;
+		['Undo', 'Redo', 'ToggleGrid', 'Trash', 'SaveLayout', 'PreviewLayout', 'Logo', 'Menu', 'StopResponsiveMode', 'BreakpointDropdown', 'AddCustomBreakpoint'].forEach(function (name) {
+			commands['Command_' + name] = Dummy;
+		});
+		f.upfront.Settings.l10n.global.views.selection_mode = 'Auswahlmodus';
+		f.upfront.Settings.l10n.global.views.selection_mode_grouping = 'Gruppierung';
+		f.upfront.Settings.l10n.global.views.selection_mode_hint = 'Umschalt-Klick oder Umschalt-Ziehen';
+		f.upfront.Settings.Application = {NO_SAVE: true, PERMS: {OPTIONS: false, REVISIONS: false}, MODE: {CONTENT: 'content', RESPONSIVE: 'responsive'}};
+		f.upfront.Settings.Debug = {dev: false};
+		f.upfront.Application.user_can_modify_layout = function () { return true; };
+		f.upfront.Application.user_can = function () { return true; };
+		f.upfront.Application.get_current = function () { return mode; };
+		f.upfront.data = {currentUser: {}};
+		f.upfront.plugins.call = function (name, args) {
+			if (name === 'insert-responsive-buttons') args.commands.push(new Responsive());
+			return {};
+		};
+		Sidebar = f.load('upfront-views-editor/sidebar.js', [Dummy, Dummy, commands, Dummy, Dummy, Dummy,
+			{storage: {get_breakpoints: function () { return breakpoint; }}}, Dummy, Dummy, {}]).Sidebar;
+		sidebar = new Sidebar({model: f.layout});
+		sidebar.sidebar_commands.responsive.render = function () {};
+		sidebar.render();
+		control = sidebar.sidebar_commands.control;
+		toggle = control.commands.find(function (item) { return item.className === 'command-touch-selection'; });
+		button = function () { return sidebar.$el.find('.upfront-selection-mode-toggle'); };
+		assert.strictEqual(f.panel.$el.find('.upfront-selection-mode-toggle').length, 0);
+		assert.strictEqual(button().text(), 'Gruppierung');
+		assert.strictEqual(button().attr('aria-pressed'), 'false');
+		assert.strictEqual(button().parent().prev().hasClass('command-create-responsive-layouts'), true);
+		toggle.on_click({preventDefault: function () {}});
+		assert.strictEqual(editor.selection_mode, true);
+		assert.strictEqual(button().attr('aria-pressed'), 'true');
+		sidebar.render();
+		assert.strictEqual(button().attr('aria-pressed'), 'true');
+		mode = 'responsive';
+		sidebar.render();
+		assert.strictEqual(button().attr('aria-pressed'), 'true');
+		toggle = sidebar.sidebar_commands.responsive_control.commands.find(function (item) { return item.className === 'command-touch-selection'; });
+		toggle.on_click({preventDefault: function () {}});
+		assert.strictEqual(editor.selection_mode, false);
+		assert.strictEqual(button().attr('aria-pressed'), 'false');
+		mode = 'layout';
+		sidebar.render();
+		assert.strictEqual(button().attr('aria-pressed'), 'false');
+		f.upfront.plugins.isForbiddenByPlugin = function () { return false; };
+		f.upfront.plugins.call = function () { return {}; };
+		commands.Command_StartResponsiveMode = Responsive;
+		var nativeSidebar = new Sidebar({model: f.layout});
+		nativeSidebar.render();
+		assert.strictEqual(nativeSidebar.$el.find('.upfront-selection-mode-toggle').length, 1);
+		assert.strictEqual(nativeSidebar.$el.find('.upfront-selection-mode-toggle').parent().prev().hasClass('command-create-responsive-layouts'), true);
+		f.upfront.Application.user_can_modify_layout = function () { return false; };
+		var restrictedSidebar = new Sidebar({model: f.layout});
+		restrictedSidebar.render();
+		assert.strictEqual(restrictedSidebar.$el.find('.upfront-selection-mode-toggle').length, 0);
+		f.window.close();
+	});
+
 	it('waits for the Builder to replace its raw bootstrap layout before loading shared groups', function () {
 		var f = fixture(true);
 		assert.strictEqual(f.pending.length, 0);

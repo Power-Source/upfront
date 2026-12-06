@@ -893,7 +893,7 @@ DragDrop.prototype = {
 		}
 	},
 
-	prepare_drag: function () {
+	prepare_drag: function ($target_grid_layout) {
 		var ed = this.ed,
 			breakpoint = this.breakpoint
 		;
@@ -902,7 +902,7 @@ DragDrop.prototype = {
 		// remove position which might be set to the module view
 		this.view.$el.css("position", "");
 
-		ed.start(this.view, this.model);
+		ed.start(this.view, this.model, false, $target_grid_layout);
 		ed.normalize(ed.els, ed.wraps);
 		ed.update_position_data(ed.containment.$el);
 		this.update_vars();
@@ -1017,6 +1017,25 @@ DragDrop.prototype = {
 		}
 		else {
 			this.set_current_region();
+		}
+		var $target_grid_layout = this.current_region.$el.closest('.upfront-grid-layout');
+		if ( this.region.$el.hasClass('upfront-region-shadow') && $target_grid_layout.length &&
+			$target_grid_layout.get(0) !== this.ed.grid_layout.$el.get(0) ) {
+			// All drop coordinates must be rebuilt together in the target grid.
+			$('.upfront-drop, .upfront-drop-view, #upfront-compare-area').remove();
+			$('.upfront-group-drop-target').removeClass('upfront-group-drop-target');
+			this.drops = [];
+			this.drop = false;
+			this.drop_areas_created = [];
+			this.prepare_drag($target_grid_layout);
+			this.update_drop_group();
+			this.update_compare_area();
+			if ( this.target_group_view ) {
+				this.set_current_region(this.ed.get_region(this.target_group_view.$el.closest('.upfront-region')));
+			}
+			else {
+				this.update_current_region();
+			}
 		}
 		this.update_current_drop_point();
 	},

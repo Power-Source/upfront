@@ -6,15 +6,15 @@ var assert = require('assert'),
 
 function fixture() {
 	var window = new (require('jsdom').JSDOM)('<!doctype html><body><main><div class="upfront-region" data-name="main"><div class="upfront-wrapper" style="width:300px;height:40px">' +
-		'<div id="a" class="upfront-module" style="width:100px;height:40px"><span>Text</span></div>' +
-		'<div id="b" class="upfront-module" style="width:100px;height:40px"><span>Bild</span></div>' +
-		'<div id="c" class="upfront-module" style="width:100px;height:40px"><span>Icon</span></div>' +
+		'<div id="a" class="upfront-editable_entity upfront-module" style="width:100px;height:40px"><span>Text</span></div>' +
+		'<div id="b" class="upfront-editable_entity upfront-module" style="width:100px;height:40px"><span>Bild</span></div>' +
+		'<div id="c" class="upfront-editable_entity upfront-module" style="width:100px;height:40px"><span>Icon</span></div>' +
 		'</div></div></main></body>').window,
 		$ = require('jquery')(window),
 		Upfront = {
 			Settings: {l10n: {global: {behaviors: {
-				selection_actions: 'Auswahl', group_selection: 'Gruppieren', clear_selection: 'Aufheben',
-				selection_count: '%d ausgewählt', selection_single: '1 ausgewählt', selection_hint: 'Umschalt-Klick', selection_gap: 'Lücke',
+				group: 'Gruppe', selection_gap: 'Lücke', selection_group_collision: 'Gruppenkollision', selection_container_error: 'Rasterbereich',
+				selection_shortcut_hint: 'Umschalt-Klick oder Umschalt-Ziehen', group_selection_error: 'Auswahl erneut versuchen',
 				drop_columns: '%d Spalten', drop_before: 'Davor', drop_after: 'Danach',
 				drop_inside: 'Zeile', drop_current: 'Beibehalten', drop_group: 'Gruppe', drop_region: 'Region: %s',
 				drop_span: 'Freie Rasterbreite nutzen'
@@ -173,6 +173,90 @@ describe('Native group interaction', function () {
 	beforeEach(function () { f = fixture(); });
 	afterEach(function () { f.editor.destroy_mergeable(); f.window.close(); });
 
+	it('measures region and partial widths using the selected target grid', function () {
+		var $ = f.$, grid = f.load('grid-editor.js', [f.DragDrop]),
+			$layout = $('<div class="upfront-layout"></div>').appendTo('main'),
+			$target = $('<div class="upfront-grid-layout upfront-grid-layout-content-width"><div class="upfront-region"><div class="upfront-modules_container"></div></div><div class="partial"></div></div>').appendTo($layout),
+			$shadow = $('<div class="upfront-grid-layout" style="width:1080px"><div class="upfront-editable_entities_container"><div class="upfront-editable_entity upfront-module" style="width:270px;height:20px"></div></div></div>').appendTo($layout),
+			view = {$el: $shadow.find('.upfront-editable_entity')};
+		f.Upfront.Behaviors.GridEditor = grid;
+		f.Upfront.Util = {
+			isRTL: function () { return false; },
+			grid: {get_column_width: function ($el) {
+				return $el.hasClass('upfront-grid-layout-content-width') ? $el.innerWidth() / grid.grid.size : 45;
+			}}
+		};
+		grid.main.$el = $('main');
+		grid.baseline = 5;
+		grid.grid = {size: 24};
+		grid.update_position_data = function () {};
+		grid.start(view, {});
+		assert.strictEqual(grid.grid_layout.$el[0], $shadow[0]);
+		assert.strictEqual(grid.col_size, 45);
+		[
+			{columns: 24, width: 1325, partial: 8},
+			{columns: 12, width: 570, partial: 4},
+			{columns: 7, width: 315, partial: 3}
+		].forEach(function (item) {
+			grid.grid.size = item.columns;
+			$target.width(item.width);
+			$target.find('.upfront-modules_container').width(item.width).height(100);
+			$target.find('.partial').width(item.width * item.partial / item.columns).height(20);
+			grid.start(view, {}, false, $target);
+			assert.strictEqual(grid.grid_layout.$el[0], $target[0]);
+			assert.strictEqual(grid.col_size, item.width / item.columns);
+			assert.strictEqual(grid.get_region_position($target.find('.upfront-region')).col, item.columns);
+			assert.strictEqual(grid.get_position($target.find('.partial')).col, item.partial);
+		});
+	});
+
+	it('rebuilds shadow drag geometry when the target grid changes, including group targets', function () {
+		var $ = f.$, drag = Object.create(f.DragDrop.prototype), prepared = [],
+			$source = $('<div class="upfront-grid-layout"><div class="upfront-region upfront-region-shadow"></div></div>').appendTo('main'),
+			$target = $('<div class="upfront-grid-layout"><div class="upfront-region"><div class="upfront-module-group"></div></div></div>').appendTo('main'),
+			$other = $('<div class="upfront-grid-layout"><div class="upfront-region"></div></div>').appendTo('main'),
+			source = {$el: $source.find('.upfront-region')},
+			target = {$el: $target.find('.upfront-region')},
+			other = {$el: $other.find('.upfront-region')},
+			group = {$el: $target.find('.upfront-module-group')},
+			destination = target, useGroup = false, selected = 0;
+		drag.ed = {
+			grid_layout: {$el: $source},
+			get_region: function () { return target; }
+		};
+		drag.region = source;
+		drag.current_region = source;
+		drag.breakpoint = {default: true};
+		drag.update_drop_group = function () { this.target_group_view = useGroup ? group : false; };
+		drag.update_compare_area = function () {};
+		drag.update_focus_state = function () {};
+		drag.set_current_region = function (region) { this.current_region = region || source; };
+		drag.update_current_region = function () { this.current_region = destination; };
+		drag.update_current_drop_point = function () { selected++; };
+		drag.prepare_drag = function ($grid) {
+			prepared.push($grid[0]);
+			this.ed.grid_layout.$el = $grid;
+			this.current_region = source;
+		};
+		drag.update_drop_timeout();
+		assert.strictEqual(prepared.length, 1);
+		assert.strictEqual(prepared[0], $target[0]);
+		assert.strictEqual(drag.current_region, target);
+		drag.update_drop_timeout();
+		assert.strictEqual(prepared.length, 1);
+		destination = other;
+		drag.update_drop_timeout();
+		assert.strictEqual(prepared.length, 2);
+		assert.strictEqual(prepared[1], $other[0]);
+		assert.strictEqual(drag.current_region, other);
+		useGroup = true;
+		drag.update_drop_timeout();
+		assert.strictEqual(prepared.length, 3);
+		assert.strictEqual(drag.target_group_view, group);
+		assert.strictEqual(drag.current_region, target);
+		assert.strictEqual(selected, 4);
+	});
+
 	it('captures Shift-click on object contents, toggles selection, and cleans up its listeners', function () {
 		var $ = f.$, editor = f.editor,
 			entry = {view: {el: $('main')[0], $el: $('main')}, cancel: '.upfront-object-content'},
@@ -183,15 +267,15 @@ describe('Native group interaction', function () {
 			$(id + ' span')[0].dispatchEvent(new f.window.MouseEvent('click', {shiftKey: true, bubbles: true}));
 		}
 		click('#a');
-		assert.strictEqual($('#upfront-selection-toolbar button').first().prop('disabled'), true);
+		assert.strictEqual($('.upfront-module-group-group').length, 0);
 		click('#b');
 		assert.strictEqual(editor.selection.length, 2);
-		assert.strictEqual($('#upfront-selection-toolbar button').first().prop('disabled'), false);
+		assert.strictEqual($('.upfront-module-group-group').text(), 'Gruppe');
 		assert.strictEqual(contentClicks, 0);
 		click('#a');
 		assert.deepStrictEqual(editor.selection.map(function (el) { return el.id; }), ['b']);
 		click('#b');
-		assert.strictEqual($('#upfront-selection-toolbar, #upfront-group-selection').length, 0);
+		assert.strictEqual($('.upfront-module-group-group, #upfront-group-selection').length, 0);
 		editor._unbind_manual_mergeable(entry);
 		click('#a');
 		assert.strictEqual(contentClicks, 1);
@@ -200,28 +284,194 @@ describe('Native group interaction', function () {
 
 	it('leaves actual text editing, fields, grouped children, controls and permissions alone', function () {
 		var $ = f.$, editor = f.editor;
-		$('#a').append('<input><button>OK</button><div contenteditable="true">Bearbeiten</div><div class="upfront-ui">Kontrolle</div>');
+		$('#a').append('<input><button>OK</button><img alt=""><div contenteditable="true">Bearbeiten</div><div class="upfront-ui">Kontrolle</div>');
 		$('#b').wrap('<div class="upfront-module-group"></div>');
-		$('#a input, #a button, #a [contenteditable], #a .upfront-ui, #b span').each(function () {
+		$('#a input, #a [contenteditable], #a .upfront-ui, #b span').each(function () {
 			assert.strictEqual(editor._get_shift_selection_target({shiftKey: true, target: this}).length, 0);
 		});
+		assert.strictEqual(editor._get_shift_selection_target({shiftKey: true, target: $('#a button')[0]})[0], $('#a')[0]);
+		assert.strictEqual(editor._get_shift_selection_target({shiftKey: true, target: $('#a img')[0]})[0], $('#a')[0]);
 		f.Upfront.Application.user_can_modify_layout = function () { return false; };
 		assert.strictEqual(editor._get_shift_selection_target({shiftKey: true, target: $('#c span')[0]}).length, 0);
 	});
 
-	it('includes intervening modules, but blocks grouping after deselecting a module in the middle', function () {
-		var $ = f.$, editor = f.editor;
+	it('selects only the clicked modules and explains why a selection gap cannot be grouped', function () {
+		var $ = f.$, editor = f.editor, notices = [];
+		f.Upfront.Views = {Editor: {notify: function (message) { notices.push(message); }}};
 		editor.toggle_selection($('#a'));
 		editor.toggle_selection($('#c'));
-		assert.strictEqual(editor.selection.length, 3);
-		assert.strictEqual($('#upfront-selection-toolbar button').first().prop('disabled'), false);
-		editor.toggle_selection($('#b'));
+		assert.deepStrictEqual(Array.from(editor.selection, function (el) { return el.id; }), ['a', 'c']);
+		assert.strictEqual($('.upfront-module-group-group').length, 1);
+		$('.upfront-module-group-group').trigger('mousedown');
+		assert.deepStrictEqual(notices, ['Lücke']);
 		assert.strictEqual(editor.selection.length, 2);
-		assert.strictEqual($('#upfront-selection-toolbar button').first().prop('disabled'), true);
-		assert.ok($('#upfront-selection-toolbar [role="status"]').text().indexOf('Lücke') !== -1);
-		$('#upfront-selection-toolbar button').last().trigger('click');
+		editor.toggle_selection($('#b'));
+		assert.strictEqual(editor.selection.length, 3);
+		editor.toggle_selection($('#b'));
+		editor.remove_selections();
 		assert.strictEqual(editor.selection.length, 0);
-		assert.strictEqual($('#upfront-selection-toolbar, #upfront-group-selection').length, 0);
+		assert.strictEqual($('.upfront-module-group-group, #upfront-group-selection').length, 0);
+	});
+
+	it('uses a midpoint marquee from button content and ignores an adjacent group', function () {
+		var $ = f.$, editor = f.editor,
+			entry = {view: {el: $('main')[0], $el: $('main')}, cancel: '.upfront-object-content'},
+			nativeDown = 0;
+		$('#a').html('<button><span>Button</span></button>');
+		$('#c').wrap('<div class="upfront-module-group"></div>');
+		$('#a button').on('mousedown', function () { nativeDown++; });
+		editor._bind_manual_mergeable(entry);
+		function mouse(target, type, x, y, shift) {
+			target.dispatchEvent(new f.window.MouseEvent(type, {bubbles: true, cancelable: true, shiftKey: shift, clientX: x, clientY: y, button: 0}));
+		}
+		mouse($('#a button')[0], 'mousedown', 5, 5, false);
+		mouse(f.window, 'mouseup', 5, 5, false);
+		assert.strictEqual(nativeDown, 1);
+		mouse($('#a button')[0], 'mousedown', 5, 5, true);
+		mouse(f.window, 'mousemove', 245, 35, true);
+		mouse(f.window, 'mouseup', 245, 35, true);
+		assert.deepStrictEqual(Array.from(editor.selection, function (el) { return el.id; }), ['a', 'b']);
+		assert.strictEqual(nativeDown, 1);
+		assert.strictEqual($('.upfront-module-group-group').length, 1);
+		editor._unbind_manual_mergeable(entry);
+	});
+
+	it('blocks competing pointer drags only for selection gestures', function () {
+		var $ = f.$, editor = f.editor, received = 0,
+			entry = {view: {el: $('main')[0], $el: $('main')}, cancel: '.upfront-object-content'};
+		$('#a').append('<button>Inhalt</button><input>');
+		editor._bind_manual_mergeable(entry);
+		f.window.document.addEventListener('pointerdown', function () { received++; });
+		function pointer(target, shift) {
+			target.dispatchEvent(new f.window.MouseEvent('pointerdown', {bubbles: true, shiftKey: shift}));
+		}
+		pointer($('#a button')[0], false);
+		pointer($('#a button')[0], true);
+		assert.strictEqual(received, 1);
+		pointer($('#a input')[0], true);
+		assert.strictEqual(received, 2);
+		editor.set_selection_mode(true);
+		pointer($('#a button')[0], false);
+		assert.strictEqual(received, 2);
+		editor._unbind_manual_mergeable(entry);
+		pointer($('#a button')[0], true);
+		assert.strictEqual(received, 3);
+	});
+
+	it('selects and deselects touch taps and drags only while selection mode is active', function () {
+		var $ = f.$, editor = f.editor,
+			entry = {view: {el: $('main')[0], $el: $('main')}, cancel: '.upfront-object-content'};
+		$('#a').html('<button>Button</button>');
+		editor._bind_manual_mergeable(entry);
+		function touch(target, type, x, y) {
+			var point = {pageX: x, pageY: y},
+				ev = new f.window.Event(type, {bubbles: true, cancelable: true});
+			Object.defineProperties(ev, {
+				touches: {value: type === 'touchend' ? [] : [point]},
+				changedTouches: {value: [point]}
+			});
+			target.dispatchEvent(ev);
+			return ev;
+		}
+		assert.strictEqual(touch($('#a button')[0], 'touchstart', 5, 5).defaultPrevented, false);
+		editor.set_selection_mode(true);
+		assert.strictEqual(touch($('#a button')[0], 'touchstart', 5, 5).defaultPrevented, true);
+		touch(f.window, 'touchend', 5, 5);
+		assert.deepStrictEqual(Array.from(editor.selection, function (el) { return el.id; }), ['a']);
+		touch($('#a button')[0], 'touchstart', 5, 5);
+		touch(f.window, 'touchend', 5, 5);
+		assert.strictEqual(editor.selection.length, 0);
+		touch($('#a button')[0], 'touchstart', 5, 5);
+		touch(f.window, 'touchmove', 160, 35);
+		touch(f.window, 'touchend', 160, 35);
+		assert.deepStrictEqual(Array.from(editor.selection, function (el) { return el.id; }), ['a', 'b']);
+		editor.set_selection_mode(false);
+		assert.strictEqual(editor.selection.length, 0);
+		editor._unbind_manual_mergeable(entry);
+	});
+
+	it('cancels touch gestures without changing the prior selection', function () {
+		var $ = f.$, editor = f.editor,
+			entry = {view: {el: $('main')[0], $el: $('main')}, cancel: '.upfront-object-content'};
+		editor._bind_manual_mergeable(entry);
+		editor.mergeable_selectors.push(entry);
+		editor.set_selection_mode(true);
+		editor.toggle_selection($('#c'));
+		function touch(target, type, points) {
+			var ev = new f.window.Event(type, {bubbles: true, cancelable: true});
+			Object.defineProperties(ev, {touches: {value: points}, changedTouches: {value: points}});
+			target.dispatchEvent(ev);
+		}
+		var start = {pageX: 5, pageY: 5}, move = {pageX: 160, pageY: 35};
+		touch($('#a')[0], 'touchstart', [start]);
+		touch(f.window, 'touchmove', [move]);
+		assert.strictEqual($('.upfront-manual-select-box').length, 1);
+		touch(f.window, 'touchcancel', [move]);
+		assert.deepStrictEqual(Array.from(editor.selection, function (el) { return el.id; }), ['c']);
+		assert.strictEqual($('.upfront-manual-select-box, .upfront-disable-selection').length, 0);
+		touch($('#a')[0], 'touchstart', [start]);
+		touch(f.window, 'touchmove', [move, start]);
+		touch(f.window, 'touchend', []);
+		assert.deepStrictEqual(Array.from(editor.selection, function (el) { return el.id; }), ['c']);
+		touch($('#a')[0], 'touchstart', [start]);
+		touch(f.window, 'touchmove', [move]);
+		editor.set_selection_mode(false);
+		assert.strictEqual(entry.manualState.active, false);
+		assert.strictEqual($('.upfront-manual-select-box, .upfront-disable-selection').length, 0);
+		touch(f.window, 'touchend', []);
+		assert.strictEqual(editor.selection.length, 0);
+		entry.selector = {stop: function () {}};
+	});
+
+	it('scrolls a touch marquee at the viewport edge and stops scrolling on cancellation', function (done) {
+		var $ = f.$, editor = f.editor, y = 0, calls = 0,
+			entry = {view: {el: $('main')[0], $el: $('main')}, cancel: '.upfront-object-content'};
+		Object.defineProperty(f.window, 'pageYOffset', {get: function () { return y; }});
+		f.window.scrollBy = function (x, amount) { y += amount; calls++; };
+		editor._bind_manual_mergeable(entry);
+		editor.set_selection_mode(true);
+		function touch(target, type, point) {
+			var ev = new f.window.Event(type, {bubbles: true, cancelable: true});
+			Object.defineProperties(ev, {touches: {value: [point]}, changedTouches: {value: [point]}});
+			target.dispatchEvent(ev);
+		}
+		touch($('#a')[0], 'touchstart', {pageX: 5, pageY: 700, clientX: 5, clientY: 700});
+		touch(f.window, 'touchmove', {pageX: 100, pageY: 760, clientX: 100, clientY: 760});
+		setTimeout(function () {
+			try {
+				assert.ok(calls > 0);
+				assert.ok(parseFloat($('.upfront-manual-select-box').css('height')) > 60);
+				touch(f.window, 'touchcancel', {pageX: 100, pageY: 760});
+				var stopped = calls;
+				setTimeout(function () {
+					try {
+						assert.strictEqual(calls, stopped);
+						editor._unbind_manual_mergeable(entry);
+						done();
+					}
+					catch (error) { done(error); }
+				}, 80);
+			}
+			catch (error) { done(error); }
+		}, 80);
+	});
+
+	it('warns about a group collision but not a neighboring edge', function () {
+		var $ = f.$, editor = f.editor, notices = [], left = 199,
+			offset = $.fn.offset,
+			$group = $('<div class="upfront-module-group" style="width:100px;height:40px"></div>').appendTo('.upfront-region');
+		$.fn.offset = function () {
+			return this[0] === $group[0] ? {left: left, top: 0} : offset.call(this);
+		};
+		f.Upfront.Views = {Editor: {notify: function (message) { notices.push(message); }}};
+		editor.toggle_selection($('#a'));
+		editor.toggle_selection($('#b'));
+		$('.upfront-module-group-group').trigger('mousedown');
+		assert.deepStrictEqual(notices, ['Auswahl erneut versuchen']);
+		left = 198;
+		$('.upfront-module-group-group').trigger('mousedown');
+		assert.deepStrictEqual(notices, ['Auswahl erneut versuchen', 'Gruppenkollision']);
+		assert.deepStrictEqual(Array.from(editor.selection, function (el) { return el.id; }), ['a', 'b']);
 	});
 
 	it('starts a new selection when changing regions instead of grouping across them', function () {
@@ -234,6 +484,19 @@ describe('Native group interaction', function () {
 		assert.strictEqual($('#a').hasClass('upfront-ui-selected'), false);
 	});
 
+	it('explains why elements from different raster spans cannot be grouped together', function () {
+		var $ = f.$, editor = f.editor, notices = [];
+		$('#a').parent().wrap('<div class="upfront-layout-group"></div>');
+		$('#c').appendTo('.upfront-region');
+		f.Upfront.Views = {Editor: {notify: function (message) { notices.push(message); }}};
+		f.Upfront.Behaviors.GridEditor = {get_el_model: function () { return false; }};
+		editor.toggle_selection($('#a'));
+		editor.toggle_selection($('#c'));
+		$('.upfront-module-group-group').trigger('mousedown');
+		assert.deepStrictEqual(notices, ['Rasterbereich']);
+		assert.strictEqual(editor.selection.length, 2);
+	});
+
 	it('clears selection references even when grouping or rerendering has detached the selected elements', function () {
 		var $ = f.$, editor = f.editor;
 		editor.toggle_selection($('#a'));
@@ -242,7 +505,80 @@ describe('Native group interaction', function () {
 		editor.remove_selections();
 		assert.strictEqual(editor.selection.length, 0);
 		assert.strictEqual($detached.filter('.upfront-ui-selected').length, 0);
-		assert.strictEqual($('#upfront-selection-toolbar, #upfront-group-selection').length, 0);
+		assert.strictEqual($('.upfront-module-group-group, #upfront-group-selection').length, 0);
+	});
+
+	[{event: 'mousedown', layout: false}, {event: 'keydown', layout: false}, {event: 'mousedown', layout: true}].forEach(function (testCase) {
+	it('groups the selected models with the native selection action using ' + testCase.event + (testCase.layout ? ' inside a raster span' : ''), function () {
+		var $ = f.$, serial = 0, events = [], notices = [];
+		function Collection(items) { this.models = items || []; }
+		Collection.prototype.map = function (callback) { return this.models.map(callback); };
+		Collection.prototype.remove = function (model) { this.models.splice(this.models.indexOf(model), 1); };
+		Collection.prototype.add = function (model, options) { this.models.splice(options ? options.at : this.models.length, 0, model); };
+		function Model(id) { this.cid = id || 'model-' + (++serial); this.properties = {}; }
+		Model.prototype.set_property = function (key, value) { this.properties[key] = value; };
+		Model.prototype.get_property_value_by_name = function (key) { return this.properties[key]; };
+		Model.prototype.get_element_id = function () { return this.cid; };
+		Model.prototype.replace_class = function (value) { this.properties.class = value; };
+		Model.prototype.get_wrapper_id = function () { return this.cid; };
+		Model.prototype.add_to = function (collection, index) { collection.add(this, {at: index}); };
+		function Group() { Model.call(this); this.modules = new Collection(); this.wrappers = new Collection(); }
+		Group.prototype = Object.create(Model.prototype);
+		Group.prototype.get = function (key) { return this[key]; };
+		var a = new Model('a'), b = new Model('b'), wrapper = new Model('wrapper'),
+			modules = new Collection([a, b]), wrappers = new Collection([wrapper]),
+			region = {get: function (key) { return key === 'modules' ? modules : wrappers; }},
+			lines = [{wrappers: [{model: wrapper, col: 24, modules: [{model: a}, {model: b}]}]}];
+		if (testCase.layout) $('.upfront-wrapper').wrap('<div class="upfront-layout-group"></div>');
+		f.Upfront.Application.layout = {
+			get: function () { return {get_by_name: function () { return testCase.layout ? {get: function () { return new Collection(); }} : region; }}; },
+			store_undo_state: function () { events.push('undo'); }
+		};
+		f.Upfront.Models = {ModuleGroup: Group, Wrapper: Model};
+		f.Upfront.Util = {get_unique_id: function () { return 'id-' + (++serial); }};
+		f.Upfront.Views = {
+			Editor: {notify: function (message) { notices.push(message); }},
+			breakpoints_storage: {get_breakpoints: function () { return {
+				get_active: function () { return {toJSON: function () { return {id: 'desktop', columns: 24}; }}; },
+				get_enabled: function () { return []; }
+			}; }}
+		};
+		f.Upfront.Behaviors.GridEditor = {
+			grid: {class: 'c'},
+			get_el_model: function ($el) { assert.strictEqual($el.hasClass('upfront-layout-group'), true); return region; },
+			parse_modules_to_lines: function () { return lines; },
+			start: function () { events.push('start'); },
+			update_position_data: function () { events.push('position'); },
+			update_wrappers: function () { events.push('wrappers'); }
+		};
+		f.Upfront.data.wrapper_views = {wrapper: {$el: $('<div>')}};
+		f.Upfront.data.module_views = {
+			a: {model: a, $el: $('#a')},
+			b: {model: b, $el: $('#b')}
+		};
+		f.Upfront.Events.trigger = function (name) { events.push(name); };
+		f.editor.toggle_selection($('#a'));
+		f.editor.toggle_selection($('#b'));
+		assert.strictEqual($('#upfront-selection-toolbar').length, 0);
+		assert.strictEqual($('.upfront-module-group-group').length, 1);
+		if (testCase.event === 'mousedown' && !testCase.layout) {
+			lines[0].wrappers[0].modules.pop();
+			$('.upfront-module-group-group').trigger('mousedown');
+			assert.deepStrictEqual(modules.models.map(function (model) { return model.cid; }), ['a', 'b']);
+			assert.deepStrictEqual(notices, ['Auswahl erneut versuchen']);
+			assert.deepStrictEqual(events, []);
+			lines[0].wrappers[0].modules.push({model: b});
+			notices.length = 0;
+		}
+		$('.upfront-module-group-group').trigger($.Event(testCase.event, {which: 13}));
+		assert.strictEqual(modules.models.length, 1);
+		assert.ok(modules.models[0] instanceof Group);
+		assert.deepStrictEqual(modules.models[0].modules.models.map(function (model) { return model.cid; }), ['a', 'b']);
+		assert.deepStrictEqual(events, ['undo', 'start', 'entity:module_group:group', 'position', 'wrappers']);
+		assert.deepStrictEqual(notices, []);
+		assert.strictEqual(f.editor.selection.length, 0);
+		assert.strictEqual($('.upfront-module-group-group').length, 0);
+	});
 	});
 
 	[false, true].forEach(function (layout) {

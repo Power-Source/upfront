@@ -154,6 +154,8 @@ Den Mauszeiger knapp unter die gemeinsame Unterkante führen. Die Rückmeldung
 **Freie Rasterbreite nutzen** und die Einfügemarkierung zeigen die tatsächlich
 verfügbare Spaltenzahl. Es gibt keine feste Vorgabe von acht oder zwölf Spalten.
 Für die gesamte Reihe bleibt das bisherige Ziel für eine volle Zeile erhalten.
+Beim Einfügen neuer Elemente richtet sich die Einfügemarkierung auch bei
+unterschiedlichen Regionsbreiten nach dem Raster der Zielregion.
 
 ![Text über die freie Breite unter zwei Icon-Button-Spalten](portal-10-freie-rasterbreite.png)
 

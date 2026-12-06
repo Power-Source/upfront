@@ -166,6 +166,7 @@ abstract class Upfront_Container extends Upfront_Entity {
 				'UcontactModel' => Upfront_Contact_Presets_Server::get_instance()->get_presets_ids(),
 				'UgalleryModel' => Upfront_Gallery_Presets_Server::get_instance()->get_presets_ids(),
 				'UyoutubeModel' => Upfront_Uyoutube_Presets_Server::get_instance()->get_presets_ids(),
+				'UiconModel' => Upfront_Icon_Presets_Server::get_instance()->get_presets_ids(),
 				'SocialMediaModel' => Upfront_SocialMedia_Presets_Server::get_instance()->get_presets_ids(),
 				'LikeBox' => Upfront_Community_Presets_Server::get_instance()->get_presets_ids(),
 				'USliderModel' => Upfront_Slider_Presets_Server::get_instance()->get_presets_ids(),

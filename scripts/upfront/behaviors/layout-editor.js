@@ -5,6 +5,7 @@ define(['dragselect'], function (DragSelect) {
 var LayoutEditor = {
 	selection: [], // store selection
 	selecting: false, // true when selecting start, false when stopped
+	selection_mode: false,
 	mergeable_selectors: [],
 	manual_mergeable_ns: 0,
 	_import_image_ignore_key: function () {
@@ -165,57 +166,62 @@ var LayoutEditor = {
 			startY: 0,
 			regionEl: null,
 			boxEl: null,
-			hasMoved: false
+			hasMoved: false,
+			suppressClick: false
 		};
 
 		entry._manualStart = function (ev) {
-			var target = ev.target && ev.target.nodeType === 3 ? ev.target.parentNode : ev.target,
+			var touch = ev.type === 'touchstart',
+				point = touch && ev.touches.length === 1 ? ev.touches[0] : ev,
+				target = ev.target && ev.target.nodeType === 3 ? ev.target.parentNode : ev.target,
 				$target = $(target),
 				state = entry.manualState,
-				button = typeof ev.button === 'number' ? ev.button : 0
+				button = typeof ev.button === 'number' ? ev.button : 0,
+				selection_gesture = ed.selection_mode || ev.shiftKey,
+				region = $target.closest('.upfront-region')
 			;
 
-			if (button !== 0) {
-				ed._debug_manual_mergeable('start ignored: non-left button (' + button + ')', 'warn');
+			if (state.active) {
+				if (touch && ev.touches.length !== 1) entry._manualCancel();
 				return;
 			}
-			if (ed._get_shift_selection_target(ev).length) {
-				ev.preventDefault();
-				ev.stopImmediatePropagation();
-				return;
+			if (button !== 0 || !region.length || !Upfront.Application.user_can_modify_layout()) return;
+			if (touch && (!ed.selection_mode || ev.touches.length !== 1)) return;
+			if ($('#element-settings-sidebar').html() || $('#settings').html()) return;
+			if (selection_gesture) {
+				if ($target.closest('.upfront-ui, .upfront-entity_meta, .upfront-inline-panel, .upfront-control, input, textarea, select, option, [contenteditable="true"]').length) return;
 			}
-			if ($target.closest(cancel).length) {
-				ed._debug_manual_mergeable('start blocked by cancel selector on ' + (target && target.className ? target.className : target.tagName), 'warn');
-				return;
-			}
-			if ($target.closest('.upfront-editable_entity').length) {
-				ed._debug_manual_mergeable('start blocked inside editable entity', 'warn');
-				return;
-			}
-			if ($target.closest('.upfront-module-group').length) {
-				ed._debug_manual_mergeable('start inside module group (allowed)', 'ok');
-			}
+			else if ($target.closest(cancel).length || $target.closest('.upfront-editable_entity').length) return;
 
 			state.active = true;
 			state.dragActive = false;
-			state.startX = ev.pageX;
-			state.startY = ev.pageY;
-			state.regionEl = $target.closest('.upfront-region').get(0);
+			state.startX = point.pageX;
+			state.startY = point.pageY;
+			state.regionEl = region.get(0);
 			state.hasMoved = false;
+			state.selectionGesture = selection_gesture;
+			state.touch = touch;
+			state.target = target;
 			state.boxEl = null;
 			$('.ui-selectable-helper').remove();
-			ed._debug_manual_mergeable('start ok at ' + state.startX + ',' + state.startY + ' [mouse]', 'ok');
-			// Do not prevent default yet: keep normal clicks/menu interactions intact.
+			if (selection_gesture || touch) ev.preventDefault();
+			ev.stopImmediatePropagation();
 		};
 
 		entry._manualMove = function (ev) {
-			var state = entry.manualState;
+			var state = entry.manualState, point;
 			if (!state.active) return;
+			if (state.touch !== (ev.type === 'touchmove')) return;
+			if (state.touch && ev.touches.length !== 1) {
+				entry._manualCancel();
+				return;
+			}
+			point = state.touch ? ev.touches[0] : ev;
 
-			var left = Math.min(state.startX, ev.pageX),
-				top = Math.min(state.startY, ev.pageY),
-				width = Math.abs(ev.pageX - state.startX),
-				height = Math.abs(ev.pageY - state.startY)
+			var left = Math.min(state.startX, point.pageX),
+				top = Math.min(state.startY, point.pageY),
+				width = Math.abs(point.pageX - state.startX),
+				height = Math.abs(point.pageY - state.startY)
 			;
 
 			state.hasMoved = state.hasMoved || width > 4 || height > 4;
@@ -228,14 +234,18 @@ var LayoutEditor = {
 					height: 0,
 					display: 'block'
 				}).appendTo('body');
-				ed.remove_selections();
-				ed.selection = [];
+				$('.upfront-module-group-group').hide();
 				ed.selecting = true;
 				$('body').addClass('upfront-disable-selection');
 				if (window.getSelection) window.getSelection().removeAllRanges();
 			}
 
 			if (state.dragActive) {
+				if (state.touch && typeof point.clientY === 'number') {
+					state.clientY = point.clientY;
+					state.clientX = point.clientX;
+					entry._manualAutoScroll();
+				}
 				ed._debug_manual_mergeable('move ' + width + 'x' + height, 'move');
 				if (state.boxEl) state.boxEl.css({ left: left, top: top, width: width, height: height });
 				if (ev.preventDefault) ev.preventDefault();
@@ -244,16 +254,26 @@ var LayoutEditor = {
 		};
 
 		entry._manualEnd = function (ev) {
-			var state = entry.manualState;
+			var state = entry.manualState, point;
 			if (!state.active) return;
+			if (state.touch !== (ev.type === 'touchend')) return;
+			if (state.touch && ev.touches.length) {
+				entry._manualCancel();
+				return;
+			}
+			if (state.touch && !ev.changedTouches.length) return;
+			point = state.touch ? ev.changedTouches[0] : ev;
 
-			var left = Math.min(state.startX, ev.pageX),
-				top = Math.min(state.startY, ev.pageY),
-				right = Math.max(state.startX, ev.pageX),
-				bottom = Math.max(state.startY, ev.pageY),
+			var endX = state.touch && typeof point.clientX === 'number' ? point.clientX + window.pageXOffset : point.pageX,
+				endY = state.touch && typeof point.clientY === 'number' ? point.clientY + window.pageYOffset : point.pageY,
+				left = Math.min(state.startX, endX),
+				top = Math.min(state.startY, endY),
+				right = Math.max(state.startX, endX),
+				bottom = Math.max(state.startY, endY),
 				$modules
 			;
 
+			clearTimeout(state.scrollTimer);
 			if (state.boxEl) state.boxEl.remove();
 			state.boxEl = null;
 			$('.ui-selectable-helper').remove();
@@ -264,6 +284,13 @@ var LayoutEditor = {
 			if (window.getSelection) window.getSelection().removeAllRanges();
 
 			if (!state.hasMoved) {
+				if (state.touch && state.selectionGesture) {
+					var $tapped = ed._get_shift_selection_target({target: state.target, shiftKey: true});
+					if ($tapped.length) ed.toggle_selection($tapped);
+					ev.preventDefault();
+					ev.stopImmediatePropagation();
+					return;
+				}
 				ed._debug_manual_mergeable('end without drag (click only)', 'warn');
 				if ($('.upfront-ui-selected').length > 1) {
 					ed._suppress_next_layout_click_clear = true;
@@ -279,7 +306,7 @@ var LayoutEditor = {
 			$modules = view.$el.find('.upfront-module').filter(function () {
 				var $module = $(this);
 				if (state.regionEl && $module.closest('.upfront-region').get(0) !== state.regionEl) return false;
-				if ($module.hasClass('upfront-module-spacer') || $module.hasClass('upfront-object-spacer')) return false;
+				if ($module.closest('.upfront-module-group').length || $module.is('.upfront-module-spacer, .upfront-object-spacer, .upfront-module-disabled-all')) return false;
 				return true;
 			});
 
@@ -289,13 +316,10 @@ var LayoutEditor = {
 			$modules.each(function () {
 				var $module = $(this),
 					off = $module.offset(),
-					mLeft = off.left,
-					mTop = off.top,
-					mRight = mLeft + $module.outerWidth(),
-					mBottom = mTop + $module.outerHeight(),
-					intersects = left < mRight && right > mLeft && top < mBottom && bottom > mTop
+					centerX = off.left + $module.outerWidth() / 2,
+					centerY = off.top + $module.outerHeight() / 2
 				;
-				if (intersects) ed._add_selection(this);
+				if (centerX >= left && centerX <= right && centerY >= top && centerY <= bottom) ed._add_selection(this);
 			});
 
 			ed._debug_manual_mergeable('end ok, selected ' + ed.selection.length + ' module(s)', ed.selection.length > 1 ? 'ok' : 'warn');
@@ -308,23 +332,86 @@ var LayoutEditor = {
 			$('.upfront-module-group-group').remove();
 			ed.parse_selections();
 			ed.selecting = false;
+			state.suppressClick = true;
+			setTimeout(function () { state.suppressClick = false; }, 0);
 
 			if (ev.preventDefault) ev.preventDefault();
-			if (ev.stopPropagation) ev.stopPropagation();
+			if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
 		};
 
 		entry._manualDownType = 'mouse';
+		entry._manualPointerDown = function (ev) {
+			var $target = $(ev.target);
+			if (!(ed.selection_mode || ev.shiftKey) || !view.el.contains(ev.target) ||
+				!$target.closest('.upfront-region').length || !Upfront.Application.user_can_modify_layout()) return;
+			if (ev.pointerType !== 'touch' && ev.button !== 0) return;
+			if ($('#element-settings-sidebar').html() || $('#settings').html()) return;
+			if ($target.closest('.upfront-ui, .upfront-entity_meta, .upfront-inline-panel, .upfront-control, input, textarea, select, option, [contenteditable="true"]').length) return;
+			ev.stopImmediatePropagation();
+		};
 		entry._manualClick = function (ev) {
+			if (entry.manualState.suppressClick) {
+				ev.preventDefault();
+				ev.stopImmediatePropagation();
+				return;
+			}
 			var $module = ed._get_shift_selection_target(ev);
-			if (!$module.length) return;
+			if (!$module.length && ed.selection_mode) $module = ed._get_shift_selection_target({target: ev.target, shiftKey: true});
+			if (!$module.length) {
+				if ((ev.shiftKey || ed.selection_mode) && Upfront.Application.user_can_modify_layout() &&
+					$(ev.target).closest('.upfront-module-group').length &&
+					!$(ev.target).closest('.upfront-ui, .upfront-entity_meta, .upfront-inline-panel, .upfront-control, input, textarea, select, option, [contenteditable="true"]').length) {
+					ev.preventDefault();
+					ev.stopImmediatePropagation();
+				}
+				return;
+			}
 			ev.preventDefault();
 			ev.stopImmediatePropagation();
 			ed.toggle_selection($module);
 		};
+		window.addEventListener('pointerdown', entry._manualPointerDown, true);
 		view.el.addEventListener('mousedown', entry._manualStart, true);
 		view.el.addEventListener('click', entry._manualClick, true);
 		window.addEventListener('mousemove', entry._manualMove, true);
 		window.addEventListener('mouseup', entry._manualEnd, true);
+		entry._manualAutoScroll = function () {
+			var state = entry.manualState,
+				step = state.clientY < 48 ? -16 : (state.clientY > window.innerHeight - 48 ? 16 : 0);
+			clearTimeout(state.scrollTimer);
+			if (!step) return;
+			state.scrollTimer = setTimeout(function () {
+				if (!state.active || !state.dragActive) return;
+				var before = window.pageYOffset;
+				window.scrollBy(0, step);
+				if (window.pageYOffset === before) return;
+				var x = state.clientX + window.pageXOffset,
+					y = state.clientY + window.pageYOffset;
+				state.boxEl.css({
+					left: Math.min(state.startX, x),
+					top: Math.min(state.startY, y),
+					width: Math.abs(x - state.startX),
+					height: Math.abs(y - state.startY)
+				});
+				entry._manualAutoScroll();
+			}, 40);
+		};
+		entry._manualCancel = function (ev) {
+			if (!entry.manualState.active) return;
+			if (ev && ev.type === 'touchcancel' && !entry.manualState.touch) return;
+			clearTimeout(entry.manualState.scrollTimer);
+			if (entry.manualState.boxEl) entry.manualState.boxEl.remove();
+			entry.manualState.boxEl = null;
+			entry.manualState.active = false;
+			entry.manualState.dragActive = false;
+			ed.selecting = false;
+			$('body').removeClass('upfront-disable-selection');
+			$('.upfront-module-group-group').show();
+		};
+		view.el.addEventListener('touchstart', entry._manualStart, {capture: true, passive: false});
+		window.addEventListener('touchmove', entry._manualMove, {capture: true, passive: false});
+		window.addEventListener('touchend', entry._manualEnd, {capture: true, passive: false});
+		window.addEventListener('touchcancel', entry._manualCancel, true);
 
 		entry.manualBound = true;
 	},
@@ -333,19 +420,25 @@ var LayoutEditor = {
 		if (!entry || !entry.view || !entry._manualStart) return;
 
 		if (entry._manualDownType === 'mouse') {
+			window.removeEventListener('pointerdown', entry._manualPointerDown, true);
 			entry.view.el.removeEventListener('mousedown', entry._manualStart, true);
 			entry.view.el.removeEventListener('click', entry._manualClick, true);
 			window.removeEventListener('mousemove', entry._manualMove, true);
 			window.removeEventListener('mouseup', entry._manualEnd, true);
+			entry.view.el.removeEventListener('touchstart', entry._manualStart, true);
+			window.removeEventListener('touchmove', entry._manualMove, true);
+			window.removeEventListener('touchend', entry._manualEnd, true);
+			window.removeEventListener('touchcancel', entry._manualCancel, true);
 		}
 
-		if (entry.manualState && entry.manualState.boxEl) {
-			entry.manualState.boxEl.remove();
-		}
+		if (entry._manualCancel) entry._manualCancel();
 		this._clear_debug_manual_mergeable();
 		$('body').removeClass('upfront-disable-selection');
 		entry._manualStart = null;
+		entry._manualPointerDown = null;
 		entry._manualClick = null;
+		entry._manualCancel = null;
+		entry._manualAutoScroll = null;
 		entry._manualMove = null;
 		entry._manualEnd = null;
 		entry._manualDownType = null;
@@ -388,12 +481,23 @@ var LayoutEditor = {
 		this.mergeable_selectors = [];
 	},
 
+	set_selection_mode: function (enabled) {
+		this.selection_mode = !!enabled;
+		if (!this.selection_mode) {
+			_.each(this.mergeable_selectors, function (entry) {
+				if (entry._manualCancel) entry._manualCancel();
+			});
+			this.remove_selections();
+		}
+		Upfront.Events.trigger('selection:mode:changed', this.selection_mode);
+	},
+
 	_get_shift_selection_target: function (event) {
 		var $target = $(event.target),
 			$module = $target.closest('.upfront-module');
 		if (!event.shiftKey || !Upfront.Application.user_can_modify_layout()) return $();
 		if ($('#element-settings-sidebar').html() || $('#settings').html()) return $();
-		if ($target.closest('.upfront-ui, .upfront-entity_meta, input, textarea, select, button, [contenteditable="true"]').length) return $();
+		if ($target.closest('.upfront-ui, .upfront-entity_meta, .upfront-inline-panel, .upfront-control, input, textarea, select, option, [contenteditable="true"]').length) return $();
 		if ($module.closest('.upfront-module-group').length || $module.is('.upfront-module-spacer, .upfront-module-disabled-all')) return $();
 		return $module;
 	},
@@ -401,8 +505,7 @@ var LayoutEditor = {
 	toggle_selection: function ($module) {
 		var ed = this,
 			$region = $module.closest('.upfront-region'),
-			current = Upfront.data.currentEntity,
-			$current = current ? current.$el.closest('.upfront-module') : $();
+			current = Upfront.data.currentEntity;
 		if (!$module.length || !$region.length) return;
 		if (ed.selection.length && $(ed.selection[0]).closest('.upfront-region')[0] !== $region[0]) {
 			ed.remove_selections();
@@ -411,14 +514,7 @@ var LayoutEditor = {
 			ed._remove_selection($module[0]);
 		}
 		else {
-			if (!ed.selection.length && $current.length && !$current.closest('.upfront-module-group').length &&
-				!$current.hasClass('upfront-module-spacer') && $current.closest('.upfront-region')[0] === $region[0]) {
-				ed._add_selection($current[0]);
-			}
-			if (!ed.selection.length) ed._add_selection($module[0]);
-			else ed._add_selections($module,
-				$region.find('.upfront-module').not('.upfront-ui-selected, .upfront-module-parent-group'),
-				$region.find('.upfront-module-group'));
+			ed._add_selection($module[0]);
 		}
 		if (current) {
 			current.trigger('deactivated');
@@ -431,7 +527,7 @@ var LayoutEditor = {
 	},
 
 	parse_selections: function () {
-		$('#upfront-selection-toolbar').remove();
+		$('.upfront-module-group-group').remove();
 		if ( !$(".upfront-ui-selected").length )
 			return false;
 
@@ -442,30 +538,55 @@ var LayoutEditor = {
 			regions = Upfront.Application.layout.get('regions'),
 			$region = $(".upfront-ui-selected:first").closest('.upfront-region'),
 			region = regions.get_by_name($region.data('name')),
-			region_modules = (region ? region.get("modules") : false),
-			region_wrappers = (region ? region.get("wrappers") : false),
+			$layout_group = $(".upfront-ui-selected:first").closest('.upfront-layout-group'),
+			$container = $layout_group.length ? $layout_group : $region,
+			container = $layout_group.length ? Upfront.Behaviors.GridEditor.get_el_model($layout_group) : region,
+			region_modules = (container ? container.get("modules") : false),
+			region_wrappers = (container ? container.get("wrappers") : false),
 			$selected = $('.upfront-ui-selected').not('.upfront-module-spacer, .upfront-object-spacer');
 
 		$('.upfront-ui-selected.upfront-module-spacer, .upfront-ui-selected.upfront-object-spacer').each(function(){
 			ed._remove_selection(this);
 		});
+		if ($selected.length < 2) return false;
+
 		var labels = Upfront.Settings.l10n.global.behaviors,
-			$toolbar = $('<div id="upfront-selection-toolbar" class="upfront-ui" role="toolbar">').attr('aria-label', labels.selection_actions),
-			$status = $('<span role="status" aria-live="polite">'),
-			$group = $('<button type="button" class="upfront-module-group-group">').text(labels.group_selection),
-			$clear = $('<button type="button">').text(labels.clear_selection),
-			$unselected = $region.find('.upfront-module').not('.upfront-ui-selected, .upfront-module-parent-group, .upfront-module-spacer').add($region.find('.upfront-module-group')),
-			has_gap = ed._find_affected_el($unselected, ed._get_group_position($selected).element) !== false;
-		$status.text(($selected.length === 1 ? labels.selection_single : labels.selection_count.replace('%d', $selected.length)) + ' · ' + (has_gap ? labels.selection_gap : labels.selection_hint));
-		$group.prop('disabled', $selected.length < 2 || has_gap);
-		$toolbar.append($status, $group, $clear).appendTo('body');
-		$toolbar.on('mousedown click', function (event) { event.stopPropagation(); });
-		$clear.on('click', function () { ed.remove_selections(); });
+			$group = $('<div class="upfront-module-group-toggle upfront-module-group-group" role="button" tabindex="0">').text(labels.group),
+			$unselected = $container.find('.upfront-module').not('.upfront-ui-selected, .upfront-module-spacer').filter(function () {
+				return $(this).closest('.upfront-layout-group')[0] === $layout_group[0] && !$(this).closest('.upfront-module-group').length;
+			}),
+			$groups = $container.find('.upfront-module-group, .upfront-layout-group').filter(function () {
+				return $(this).parent().closest('.upfront-layout-group')[0] === $layout_group[0];
+			}),
+			position = ed._get_group_position($selected).element;
+		$group.attr('title', labels.selection_shortcut_hint);
+		$group.appendTo('body').css({
+			position: 'absolute',
+			zIndex: 999999,
+			top: position.top + Math.round((position.bottom - position.top - $group.outerHeight()) / 2),
+			left: position.left + Math.round((position.right - position.left - $group.outerWidth()) / 2)
+		});
 		ed.selecting = false;
-		$group.on('click', function (e) {
+		function group_selection(e) {
 			if (e.preventDefault) e.preventDefault();
 			if (e.stopImmediatePropagation) e.stopImmediatePropagation();
 			if (e.stopPropagation) e.stopPropagation();
+			if ($selected.filter(function () { return $(this).closest('.upfront-layout-group')[0] !== $layout_group[0]; }).length) {
+				Upfront.Views.Editor.notify(labels.selection_container_error);
+				return false;
+			}
+			if (ed._find_affected_el($groups, position, 1) !== false) {
+				Upfront.Views.Editor.notify(labels.selection_group_collision);
+				return false;
+			}
+			if (ed._find_affected_el($unselected, position, 1) !== false) {
+				Upfront.Views.Editor.notify(labels.selection_gap);
+				return false;
+			}
+			if (!region_modules || !region_wrappers) {
+				Upfront.Views.Editor.notify(labels.group_selection_error);
+				return false;
+			}
 			var selected_ids = {};
 			$selected.each(function () {
 				var $item = $(this),
@@ -479,6 +600,8 @@ var LayoutEditor = {
 			var breakpoint = Upfront.Views.breakpoints_storage.get_breakpoints().get_active().toJSON(),
 				grid_ed = Upfront.Behaviors.GridEditor,
 				first_module_view = false,
+				matched_count = 0,
+				missing_view = false,
 				lines = grid_ed.parse_modules_to_lines(region_modules, region_wrappers, breakpoint.id, breakpoint.columns),
 				group_lines = [],
 				prev_group_lines = [],
@@ -521,6 +644,8 @@ var LayoutEditor = {
 							(entity_id && selected_ids[entity_id])
 						);
 						if ( found ) {
+							matched_count++;
+							if (!module_view) missing_view = true;
 							if ( first_module_view === false ) {
 								first_module_view = module_view;
 							}
@@ -605,8 +730,8 @@ var LayoutEditor = {
 					}
 				}
 			});
-			if (!group_lines.length) {
-				ed.remove_selections();
+			if (!group_lines.length || !first_module_view || missing_view || matched_count !== $selected.length) {
+				Upfront.Views.Editor.notify(labels.group_selection_error);
 				return false;
 			}
 			ed.create_undo();
@@ -614,14 +739,21 @@ var LayoutEditor = {
 
 			// Group only selected modules; split leftovers only when there are no adjacent wrappers.
 			do_split = ( prev_group_lines.length == 0 && next_group_lines.length == 0 );
-			ed._do_group(group_lines, region, false, do_split, false);
+			if (!ed._do_group(group_lines, container, false, do_split, false)) {
+				Upfront.Views.Editor.notify(labels.group_selection_error);
+				return false;
+			}
 
 			// now normalize the wrappers
-			grid_ed.update_position_data($region.find('.upfront-editable_entities_container:first'));
-			grid_ed.update_wrappers(region);
+			grid_ed.update_position_data($container.find('.upfront-editable_entities_container:first'));
+			grid_ed.update_wrappers(container, $layout_group.length ? $layout_group : undefined);
 
 			ed.remove_selections();
 			return false;
+		}
+		$group.on('mousedown', group_selection);
+		$group.on('keydown', function (event) {
+			if (event.which === 13 || event.which === 32) group_selection(event);
 		});
 	},
 
@@ -1138,9 +1270,10 @@ var LayoutEditor = {
 		};
 	},
 
-	_find_affected_el: function ($els, pos) {
+	_find_affected_el: function ($els, pos, tolerance) {
 		if ( this.selection.length == 0 ) return false;
 		var $affected = false;
+		tolerance = tolerance || 0;
 		$els.each(function(){
 			var off = $(this).offset(),
 				width = Math.round(parseFloat($(this).css('width'))),
@@ -1150,7 +1283,7 @@ var LayoutEditor = {
 				bottom = top + height,
 				right = left + width
 			;
-			if ( pos.top < bottom && pos.bottom > top && pos.left < right && pos.right > left ) {
+			if ( pos.top + tolerance < bottom && pos.bottom - tolerance > top && pos.left + tolerance < right && pos.right - tolerance > left ) {
 				$affected = $affected !== false ? $affected.add($(this)) : $(this);
 			}
 		});
@@ -1238,7 +1371,7 @@ var LayoutEditor = {
 		});
 		ed.selection = [];
 		ed._update_selection_outline();
-		$('#upfront-selection-toolbar').remove();
+		$('.upfront-module-group-group').remove();
 	},
 
 	create_undo: function () {

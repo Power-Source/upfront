@@ -367,4 +367,60 @@ describe('Icon element', function () {
 		assert.ok(serverCss.indexOf('color: #123456;') !== -1);
 		assert.ok(serverCss.indexOf('background-color: #abcdef;') !== -1);
 	});
+
+	it('uses visible default colors and retains saved icon presets in frontend output', function () {
+		var containerSource = fs.readFileSync(path.join(root, 'library/output/class_upfront_container.php'), 'utf8'),
+			serverNames = _.uniq((containerSource.match(/Upfront_\w+_Presets_Server::get_instance/g) || []).map(function (match) {
+				return match.replace('::get_instance', '');
+			})).filter(function (name) { return name !== 'Upfront_Icon_Presets_Server'; }),
+			script = [
+				'class Upfront_Server { protected function __construct() {} }',
+				'class Upfront_Entity {}',
+				'class Upfront { static function get_root_dir() { return getcwd(); } }',
+				'class Upfront_Plugin_Presets_Server {}',
+				'class Upfront_PresetServer_Registry { static function get_instance() { return new self; } function set($name, $server) {} function get_all() { return array(); } }',
+				'class Upfront_Permissions { const BOOT = 1; const SAVE = 2; static function current($permission) { return false; } }',
+				'class Upfront_Cache_Utils { static $value = "[]"; static function get_option($key, $default = false) { return self::$value; } }',
+				'class Upfront_ChildTheme { static function get_settings() { return false; } }',
+				'function get_stylesheet() { return "test"; }',
+				'function get_stylesheet_directory_uri() { return "http://example.test"; }',
+				'function __($value, $domain) { return $value; }',
+				'function add_filter() {}',
+				'function apply_filters($name, $value) { return $value; }',
+				'require "library/servers/class_upfront_presets_server.php";',
+				'require "elements/upfront-icon/lib/class_upfront_icon_presets_server.php";',
+				serverNames.map(function (name) {
+					return 'class ' + name + ' { static function get_instance() { return new self; } function get_presets_ids() { return array(); } }';
+				}).join(' '),
+				'require "library/output/class_upfront_container.php";',
+				'class TestContainer extends Upfront_Container {}',
+				'Upfront_Icon_Presets_Server::serve();',
+				'$server = Upfront_Icon_Presets_Server::get_instance();',
+				'$defaults = json_decode($server->get_presets_javascript_server(), true);',
+				'$default_css = $server->get_presets_styles();',
+				'Upfront_Cache_Utils::$value = json_encode(array(array("id" => "custom", "icon-color" => "#123456", "icon-background" => "#abcdef")));',
+				'$presets = json_decode($server->get_presets_javascript_server(), true);',
+				'$container = new TestContainer();',
+				'$custom_id = $container->preset_exist("custom", "UiconModel");',
+				'$missing_id = $container->preset_exist("missing", "UiconModel");',
+				'$custom_css = $server->get_presets_styles();',
+				'Upfront_Cache_Utils::$value = json_encode(array(array("id" => "default", "icon-color" => "#fedcba", "icon-background" => "")));',
+				'$saved_default = json_decode($server->get_presets_javascript_server(), true);',
+				'echo json_encode(array($defaults, $default_css, $presets, $custom_id, $missing_id, $custom_css, $saved_default, $server->get_presets_styles()));'
+			].join(' '),
+			result = JSON.parse(php(script));
+		assert.strictEqual(result[0][0]['icon-color'], 'rgb(0, 0, 0)');
+		assert.strictEqual(result[0][0]['icon-background'], 'rgba(0, 0, 0, 0)');
+		assert.ok(result[1].includes('color: rgb(0, 0, 0)'));
+		assert.ok(result[1].includes('background-color: rgba(0, 0, 0, 0)'));
+		assert.strictEqual(result[2][0].id, 'default');
+		assert.strictEqual(result[2][1]['icon-color'], '#123456');
+		assert.strictEqual(result[3], 'custom');
+		assert.strictEqual(result[4], 'default');
+		assert.ok(result[5].includes('color: #123456'));
+		assert.ok(result[5].includes('background-color: #abcdef'));
+		assert.strictEqual(result[6][0]['icon-color'], '#fedcba');
+		assert.strictEqual(result[6][0]['icon-background'], '');
+		assert.ok(result[7].includes('color: #fedcba'));
+	});
 });

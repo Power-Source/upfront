@@ -1,6 +1,19 @@
 Change Log
 ============
 
+1.4.4 - 2026-12-06
+-------------------------------------------------------------------------------
+- Fix: Neue Icon-Presets zeigen die Standardfarben in den Einstellungen; gespeicherte Icon-Farben werden auch im Frontend angewendet.
+- Fix: Beim Einfügen von Elementen und Gruppen aus der Seitenleiste richtet sich das Einrasten nach dem Raster des Zielbereichs, damit die verfügbare Breite korrekt genutzt wird.
+
+1.4.3 - 2026-12-05
+-------------------------------------------------------------------------------
+- Fix: Die vorhandene Gruppenaktion erscheint wieder direkt an der Auswahl statt einer zusätzlichen Gruppenleiste.
+- Verbesserung: Elemente lassen sich mit Umschalt-Klick einzeln auswählen oder abwählen; Umschalt-Ziehen beginnt den Auswahlrahmen auch direkt auf Bildern und Schaltflächen.
+- Verbesserung: Der Auswahlrahmen erfasst Elemente anhand ihres Mittelpunkts und ignoriert bestehende Gruppen. Bei tatsächlichen Überschneidungen oder Lücken erklärt die vorhandene Gruppenaktion das Problem.
+- Fix: Elemente innerhalb eines Rasterbereichs lassen sich über die vorhandene Gruppenaktion gruppieren, ohne benachbarte Gruppen einzubeziehen oder Elemente beim Auswählen zu verschieben.
+- Neu: Der Button „Gruppierung“ neben den Responsive-Einstellungen aktiviert die Auswahl durch Tippen und Ziehen; beim Ziehen am Bildschirmrand scrollt die Ansicht automatisch.
+
 1.4.2 - 2026-12-05
 -------------------------------------------------------------------------------
 - Neu: Globale Gruppen mit eigenen oder fortlaufenden Namen speichern und im Tab „Gruppen“ wiederverwenden. Verknüpfte Instanzen werden gemeinsam aktualisiert; „Verknüpfung lösen“ macht eine Kopie unabhängig.

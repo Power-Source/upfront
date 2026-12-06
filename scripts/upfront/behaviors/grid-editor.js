@@ -934,13 +934,13 @@ var GridEditor = {
 	 *
 	 * @param {Object} view
 	 */
-	start: function(view, model, $cont){
+	start: function(view, model, $cont, $target_grid_layout){
 		this.time_start('fn start');
 		var app = Upfront.Application,
 			ed = Upfront.Behaviors.GridEditor,
 			main_pos = ed.main.$el.offset(),
 			$layout = ed.main.$el.find('.upfront-layout'),
-			$grid_layout = view.$el.closest('.upfront-grid-layout'),
+			$grid_layout = $target_grid_layout || view.$el.closest('.upfront-grid-layout'),
 			layout_pos = $layout.offset(),
 			$el = view.$el.find(".upfront-editable_entity").eq(0),
 			is_object = ( $el.is(".upfront-object") || $el.is(".upfront-object-group") ),
@@ -960,6 +960,7 @@ var GridEditor = {
 			? $grid_layout.offset().left
 			: layout_pos.left + ($layout.outerWidth() - (ed.grid.size*ed.col_size))/2;
 		ed.grid_layout = {
+			$el: $grid_layout,
 			top: layout_pos.top,
 			bottom: layout_pos.top + $layout.outerHeight(),
 			left: grid_layout_left,

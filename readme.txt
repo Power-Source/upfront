@@ -6,7 +6,7 @@ Requires at least: 5.0
 Requires CP: 2.7
 Tested up to: 7.1.4
 ClassicPress: 2.7.4
-Stable tag: 1.4.2
+Stable tag: 1.4.4
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -40,6 +40,17 @@ Karten mit OpenFreeMap, Geoapify oder MapTiler statt Google Maps, eigene Videos 
 OpenFreeMap funktioniert mit Koordinaten ohne Schlüssel; für die Adresssuche mit Geoapify oder MapTiler ist ein eigener API-Schlüssel erforderlich. Karteninhalte werden vom gewählten Anbieter geladen.
 
 == ChangeLog ==
+
+= 1.4.4 =
+* Fix: Neue Icon-Presets zeigen die Standardfarben in den Einstellungen; gespeicherte Icon-Farben werden auch im Frontend angewendet.
+* Fix: Beim Einfügen von Elementen und Gruppen aus der Seitenleiste richtet sich das Einrasten nach dem Raster des Zielbereichs, damit die verfügbare Breite korrekt genutzt wird.
+
+= 1.4.3 =
+* Fix: Die vorhandene Gruppenaktion erscheint wieder direkt an der Auswahl statt einer zusätzlichen Gruppenleiste.
+* Verbesserung: Elemente lassen sich mit Umschalt-Klick einzeln auswählen oder abwählen; Umschalt-Ziehen beginnt den Auswahlrahmen auch direkt auf Bildern und Schaltflächen.
+* Verbesserung: Der Auswahlrahmen erfasst Elemente anhand ihres Mittelpunkts und ignoriert bestehende Gruppen. Bei tatsächlichen Überschneidungen oder Lücken erklärt die vorhandene Gruppenaktion das Problem.
+* Fix: Elemente innerhalb eines Rasterbereichs lassen sich über die vorhandene Gruppenaktion gruppieren, ohne benachbarte Gruppen einzubeziehen oder Elemente beim Auswählen zu verschieben.
+* Neu: Der Button „Gruppierung“ neben den Responsive-Einstellungen aktiviert die Auswahl durch Tippen und Ziehen; beim Ziehen am Bildschirmrand scrollt die Ansicht automatisch.
 
 = 1.4.2 =
 * Neu: Globale Gruppen mit eigenen oder fortlaufenden Namen speichern und im Tab „Gruppen“ wiederverwenden. Verknüpfte Instanzen werden gemeinsam aktualisiert; „Verknüpfung lösen“ macht eine Kopie unabhängig.

@@ -650,6 +650,42 @@
 	height: 262px;
 }
 
+#sidebar-ui .sidebar-commands-control .command-touch-selection {
+	height: 22px;
+	padding: 0;
+	margin: 5px 2px;
+}
+
+#sidebar-ui .sidebar-commands.sidebar-commands-control li.command-create-responsive-layouts {
+	padding-left: 5px;
+	padding-right: 5px;
+}
+
+#sidebar-ui .sidebar-commands-control .command-start-responsive,
+#sidebar-ui .sidebar-commands-control .exit-responsive {
+	margin-left: 5px !important;
+	margin-right: 4px !important;
+}
+
+#sidebar-ui .sidebar-commands-control .upfront-selection-mode-toggle {
+	margin: 0;
+	padding: 0 6px;
+	font-size: 12px;
+}
+
+#sidebar-ui .sidebar-commands-control .upfront-selection-mode-toggle.active {
+	background: #354758;
+	color: #fff;
+	opacity: 1;
+}
+
+@media (pointer: coarse) {
+	#sidebar-ui .sidebar-commands-control .command-touch-selection,
+	#sidebar-ui .sidebar-commands-control .upfront-selection-mode-toggle {
+		height: 32px;
+	}
+}
+
 #sidebar-ui .sidebar-panel-elements.expanded + .sidebar-panel {
 	margin-top: -5px;
 }
