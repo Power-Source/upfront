@@ -70,6 +70,7 @@ abstract class Upfront_ChildTheme implements IUpfront_Server {
 		add_filter('upfront_get_contact_presets', array($this, 'getContactPresets'), 10, 2);
 		add_filter('upfront_get_gallery_presets', array($this, 'getGalleryPresets'), 10, 2);
 		add_filter('upfront_get_image_presets', array($this, 'getImagePresets'), 10, 2);
+		add_filter('upfront_get_icon_presets', array($this, 'get_icon_presets'), 10, 2);
 		add_filter('upfront_get_nav_presets', array($this, 'getNavPresets'), 10, 2);
 		add_filter('upfront_get_slider_presets', array($this, 'getSliderPresets'), 10, 2);
 		add_filter('upfront_get_module_group_presets', array($this, 'get_module_group_presets'), 10, 2);
@@ -745,6 +746,11 @@ abstract class Upfront_ChildTheme implements IUpfront_Server {
 	public function get_module_group_presets ($presets, $args) {
 		if (empty($presets) === false) return $presets;
 		return $this->_get_prepared_presets('module_group_presets', $args);
+	}
+
+	public function get_icon_presets ($presets, $args) {
+		if (empty($presets) === false && $presets !== '[]') return $presets;
+		return $this->_get_prepared_presets('icon_presets', $args);
 	}
 
 	public function get_author_presets ($presets, $args) {

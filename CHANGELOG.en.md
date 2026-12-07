@@ -1,6 +1,10 @@
 Change Log
 ==========
 
+1.4.5 - 2026-12-07
+-------------------------------------------------------------------------------
+- Fix: Exported icon presets reload in the Theme Builder.
+
 1.4.4 - 2026-12-06
 -------------------------------------------------------------------------------
 - Fix: New icon presets show their default colors in the settings; saved icon colors also apply on the frontend.

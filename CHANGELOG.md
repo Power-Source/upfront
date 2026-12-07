@@ -1,6 +1,10 @@
 Change Log
 ============
 
+1.4.5 - 2026-12-07
+-------------------------------------------------------------------------------
+- Fix: Exportierte Icon-Presets werden im Theme Builder wieder geladen.
+
 1.4.4 - 2026-12-06
 -------------------------------------------------------------------------------
 - Fix: Neue Icon-Presets zeigen die Standardfarben in den Einstellungen; gespeicherte Icon-Farben werden auch im Frontend angewendet.

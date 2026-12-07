@@ -423,4 +423,43 @@ describe('Icon element', function () {
 		assert.strictEqual(result[6][0]['icon-background'], '');
 		assert.ok(result[7].includes('color: #fedcba'));
 	});
+
+	it('loads exported theme icon presets through the native editor and frontend paths', function () {
+		var script = [
+			'interface IUpfront_Server {}',
+			'class Upfront_Server { protected function __construct() {} }',
+			'class Upfront { static function get_root_dir() { return getcwd(); } }',
+			'class Upfront_Theme_Settings { static $data = array(); function __construct($path) {} function get($key) { return self::$data[$key] ?? null; } }',
+			'class Upfront_PresetServer_Registry { static function get_instance() { return new self; } function set($name, $server) {} }',
+			'class Upfront_Permissions { const BOOT = 1; const SAVE = 2; static function current($permission) { return false; } }',
+			'class Upfront_Cache_Utils { static $value = "[]"; static function get_option($key, $default = false) { return self::$value; } }',
+			'$hooks = array();',
+			'function add_filter($name, $callback, $priority = 10, $args = 1) { global $hooks; $hooks[$name][] = $callback; }',
+			'function add_action() {}',
+			'function apply_filters($name, $value, ...$args) { global $hooks; foreach ($hooks[$name] ?? array() as $callback) $value = $callback($value, ...$args); return $value; }',
+			'function wp_get_theme() { return (object) array("version" => "1"); }',
+			'function get_stylesheet_directory() { return getcwd(); }',
+			'function get_stylesheet_directory_uri() { return "http://example.test"; }',
+			'function get_stylesheet() { return "test"; }',
+			'function __($value, $domain) { return $value; }',
+			'require "library/theme/class_upfront_child_theme.php";',
+			'class TestChildTheme extends Upfront_ChildTheme { public function __construct() { parent::__construct(); } public function initialize() {} public function get_prefix() { return "test"; } protected function checkMenusExist() {} }',
+			'require "library/servers/class_upfront_presets_server.php";',
+			'require "elements/upfront-icon/lib/class_upfront_icon_presets_server.php";',
+			'Upfront_Theme_Settings::$data["icon_presets"] = json_encode(array(array("id" => "exported", "name" => "Exported", "icon-color" => "#e21d37", "preset_style" => "")));',
+			'new TestChildTheme(); Upfront_Icon_Presets_Server::serve();',
+			'$server = Upfront_Icon_Presets_Server::get_instance();',
+			'$editor = json_decode($server->get_presets_javascript_server(), true);',
+			'$frontend = $server->get_presets_styles();',
+			'Upfront_Cache_Utils::$value = json_encode(array(array("id" => "override", "name" => "Override", "icon-color" => "#123456")));',
+			'$override = $server->get_presets();',
+			'echo json_encode(array($editor, $frontend, $override));'
+		].join(' '),
+			result = JSON.parse(php(script));
+		assert.strictEqual(result[0].find(function (preset) { return preset.id === 'exported'; })['icon-color'], '#e21d37');
+		assert.ok(result[1].includes('.upfront-output-object.exported .upfront-icon-content'));
+		assert.ok(result[1].includes('color: #e21d37'));
+		assert.strictEqual(result[2].find(function (preset) { return preset.id === 'override'; })['icon-color'], '#123456');
+		assert.strictEqual(result[2].some(function (preset) { return preset.id === 'exported'; }), false);
+	});
 });

@@ -6,7 +6,7 @@ Requires at least: 5.0
 Requires CP: 2.7
 Tested up to: 7.1.4
 ClassicPress: 2.7.4
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -40,6 +40,9 @@ Karten mit OpenFreeMap, Geoapify oder MapTiler statt Google Maps, eigene Videos 
 OpenFreeMap funktioniert mit Koordinaten ohne Schlüssel; für die Adresssuche mit Geoapify oder MapTiler ist ein eigener API-Schlüssel erforderlich. Karteninhalte werden vom gewählten Anbieter geladen.
 
 == ChangeLog ==
+
+= 1.4.5 =
+* Fix: Exportierte Icon-Presets werden im Theme Builder wieder geladen.
 
 = 1.4.4 =
 * Fix: Neue Icon-Presets zeigen die Standardfarben in den Einstellungen; gespeicherte Icon-Farben werden auch im Frontend angewendet.
