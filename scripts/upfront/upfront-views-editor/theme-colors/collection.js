@@ -10,13 +10,14 @@
                 return this.pluck("color") ? this.pluck("color") : [];
             },
             is_theme_color : function(color){
+                if (typeof tinycolor === "function" && tinycolor(color).getAlpha() < 1) return false;
                 color = this.color_to_hex( color );
                 return _.indexOf(this.get_colors(), color) !== -1 ? _.indexOf(this.get_colors(), color) + 1 /* <== indexOf can easily return 0 :( */ : false;
             },
             get_css_class : function(color, bg){
-                color = this.color_to_hex( color );
                 var prefix = _.isUndefined( bg ) || bg === false ? "upfront_theme_color_" : "upfront_theme_bg_color_";
                 if( this.is_theme_color(color) ){
+                    color = this.color_to_hex( color );
                     var model = this.findWhere({
                         color : color
                     });

@@ -318,11 +318,11 @@ abstract class Upfront_Container extends Upfront_Entity {
 		}
 		
 		
-		// Display role on region container
 		$role = "";
-		
 		$region_role = $this->_get_property('region_role');
-		if ( !empty( $region_role ) ) {
+		$semantic_region = ($this instanceof Upfront_Region || $this instanceof Upfront_Region_Container)
+			&& in_array($region_role, array('banner', 'contentinfo'), true);
+		if ( !empty( $region_role ) && !$semantic_region ) {
 			$role = "role='{$region_role}'";
 		}
 		

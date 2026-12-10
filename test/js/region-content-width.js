@@ -31,4 +31,25 @@ describe('Region content width', function () {
 		assert.equal(outputSource.indexOf("$layout_classes[] = 'upfront-grid-layout-fullwidth'"), -1);
 		assert.notEqual(editorSource.indexOf("this.$layout.removeClass('upfront-grid-layout-fullwidth')"), -1);
 	});
+
+	it('edits the region role globally even when a responsive breakpoint is active', function () {
+		var source = fs.readFileSync(path.join(__dirname, '../../scripts/upfront/upfront-views-editor/region/region-bg-setting.js'), 'utf8'),
+			start = source.indexOf('aria_role = new Fields.Select({'),
+			end = source.indexOf('\n\t\t\t\t\t$region_padding_type,', start),
+			definition = source.slice(start + 'aria_role = '.length, end).replace(/,\s*$/, ''),
+			model = {
+				role: 'banner',
+				get_property_value_by_name: function () { return this.role; },
+				set_property: function (name, value) { this.role = value; }
+			},
+			Fields = {Select: function (options) { return options; }},
+			l10n = {roles: {}},
+			create = new Function('Fields', 'l10n', 'return function () { return ' + definition + '; };')(Fields, l10n),
+			field = create.call({model: model});
+
+		assert.strictEqual(field.default_value, 'banner');
+		assert.notStrictEqual(field.use_breakpoint_property, true);
+		field.change.call({model: model, get_value: function () { return 'contentinfo'; }});
+		assert.strictEqual(model.role, 'contentinfo');
+	});
 });

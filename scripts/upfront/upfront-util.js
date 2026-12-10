@@ -684,6 +684,7 @@ define([
 			get_ufc: function(color){
 				if(_.isEmpty(color)) return false;
 				color = tinycolor(color);
+				if (color.getAlpha() < 1) return false;
 				var	theme_colors = Upfront.Views.Theme_Colors.colors.pluck("color"),
 					this_ufc;
 

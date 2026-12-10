@@ -368,6 +368,19 @@ describe('Icon element', function () {
 		assert.ok(serverCss.indexOf('background-color: #abcdef;') !== -1);
 	});
 
+	it('retains a translucent preset color in the rendered frontend stylesheet', function () {
+		var serverCss = php([
+				'$properties = array("id" => "custom", "icon-color" => "rgba(18, 52, 86, 0.4)");',
+				'include "elements/upfront-icon/tpl/preset-style.html";'
+			].join(' ')),
+			dom = new JSDOM('<style>' + serverCss + '</style><div id="page"><div class="upfront-output-object custom"><span class="upfront-icon-content">X</span></div></div>');
+		try {
+			assert.strictEqual(dom.window.getComputedStyle(dom.window.document.querySelector('.upfront-icon-content')).color, 'rgba(18, 52, 86, 0.4)');
+		} finally {
+			dom.window.close();
+		}
+	});
+
 	it('uses visible default colors and retains saved icon presets in frontend output', function () {
 		var containerSource = fs.readFileSync(path.join(root, 'library/output/class_upfront_container.php'), 'utf8'),
 			serverNames = _.uniq((containerSource.match(/Upfront_\w+_Presets_Server::get_instance/g) || []).map(function (match) {

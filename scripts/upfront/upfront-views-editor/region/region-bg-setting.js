@@ -714,10 +714,9 @@
 					}),
 					aria_role = new Fields.Select({
 						model: this.model,
-						use_breakpoint_property: true,
 						property: 'region_role',
 						label: l10n.roles_select_label,
-						default_value: this.model.get_breakpoint_property_value('region_role'),
+						default_value: this.model.get_property_value_by_name('region_role'),
 						values: [
 							{label: l10n.roles.none, value: ""},
 							{label: l10n.roles.banner, value: "banner"},
@@ -727,7 +726,7 @@
 						],
 						change: function () {
 							var value = this.get_value();
-							this.model.set_breakpoint_property('region_role', value);
+							this.model.set_property('region_role', value);
 						}
 					}),
 					$region_padding_type,

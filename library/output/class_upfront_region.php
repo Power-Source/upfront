@@ -17,7 +17,10 @@ class Upfront_Region extends Upfront_Container {
 				$overlay .= $this->_get_background_overlay($breakpoint->get_id());
 			}
 		}
-		return parent::wrap( "<div class='upfront-region-wrapper'>{$out}</div>\n{$overlay}" );
+		$role = $this->_get_property('region_role');
+		$tag = 'banner' === $role ? 'header' : ('contentinfo' === $role ? 'footer' : 'div');
+		$role_attr = 'div' === $tag ? '' : " role='{$role}'";
+		return parent::wrap( "<{$tag} class='upfront-region-wrapper'{$role_attr}>{$out}</{$tag}>\n{$overlay}" );
 	}
 
 	public function instantiate_child ($child_data, $idx) {

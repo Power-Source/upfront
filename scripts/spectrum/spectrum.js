@@ -1357,7 +1357,7 @@
                 return false;
             }
 
-            var ufc = util.get_ufc(this.toHexString());
+            var ufc = util.get_ufc(this);
             if (!ufc) {
                 this.theme_color = false;
                 this.is_theme_color = false;

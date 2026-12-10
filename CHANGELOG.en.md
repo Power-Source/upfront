@@ -1,6 +1,12 @@
 Change Log
 ==========
 
+1.4.6 - 2026-12-10
+-------------------------------------------------------------------------------
+- Fix: Partially transparent colors are no longer mistaken for opaque theme colors.
+- Improvement: Regions marked as headers or footers use the corresponding HTML elements. The wp_body_open hook is supported.
+- Note: PS Toolkit can place header and footer content in the wrong element when other plugins also output header or footer elements.
+
 1.4.5 - 2026-12-07
 -------------------------------------------------------------------------------
 - Fix: Exported icon presets reload in the Theme Builder.

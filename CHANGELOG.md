@@ -1,6 +1,12 @@
 Change Log
 ============
 
+1.4.6 - 2026-12-10
+-------------------------------------------------------------------------------
+- Fix: Teiltransparente Farben werden nicht mehr mit deckenden Theme-Farben verwechselt.
+- Verbesserung: Als Kopf- oder Fußzeile gekennzeichnete Regionen erhalten die passenden HTML-Elemente. Der Hook wp_body_open wird unterstützt.
+- Hinweis: PS Toolkit kann Kopf- und Fußzeileninhalte falsch zuordnen, wenn andere Plugins ebenfalls Header- oder Footer-Elemente ausgeben.
+
 1.4.5 - 2026-12-07
 -------------------------------------------------------------------------------
 - Fix: Exportierte Icon-Presets werden im Theme Builder wieder geladen.
